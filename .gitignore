@@ -1,0 +1,41 @@
+# Python and editor state
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Personal files, local credentials, raw conversations
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.netrc
+private/
+conversations/
+chats/
+transcripts/
+*.log
+# Local dependencies, generated raw files and large inputs
+vendor/
+runs/
+data/
+cache/
+.dattri/
+models/
+weights/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.zip
+*.tar*
+*.pdf

@@ -1,0 +1,20 @@
+# PLAN-A
+
+用于复现 dattri 的 MNIST + MLP 训练数据归因基准。当前从 TRAK 与 LDS 的实现核验开始。
+
+## 从这里开始
+
+- 本轮任务见 [CODEX_NEXT.md](CODEX_NEXT.md)，交接记录见 [HANDOFF.md](HANDOFF.md)。
+- 执行约定见 [AGENTS.md](AGENTS.md)，正式复现步骤见 [tools/CAPTURE.md](tools/CAPTURE.md)。
+- 新环境先运行离线检查。下面的命令从仓库根目录执行。
+
+```bash
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s tools -v
+```
+
+离线测试使用合成数组，不下载权重。正式运行另需 PyTorch、torchvision 及对应版本的 dattri。未验证的官方结果一律标记为未测。
+
+## 来源
+
+[作者论文](https://proceedings.neurips.cc/paper_files/paper/2024/file/f732683302d91e47610b2416b4977a66-Paper-Datasets_and_Benchmarks_Track.pdf) · [作者代码](https://github.com/TRAIS-Lab/dattri) · [公开基准数据](https://huggingface.co/datasets/trais-lab/dattri-benchmark/tree/main/mnist_mlp)

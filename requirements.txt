@@ -1,0 +1,4 @@
+# Offline diagnostics only. See tools/CAPTURE.md for the official benchmark.
+numpy>=1.25
+scipy>=1.11
+threadpoolctl>=3.1
