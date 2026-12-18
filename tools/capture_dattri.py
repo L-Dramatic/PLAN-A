@@ -9,6 +9,7 @@ import hashlib
 import importlib.metadata
 import json
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -169,26 +170,36 @@ def capture(out, mode, m, cfg, details, train, test, gt, extra, keep):
     audit = {"train": [], "test": []}
     attr, params = tasks(model, ckpts, cfg, audit)
     attr.cache(train)
+    # 数值稳定性诊断不需要完整基准，只对探索列求梯度、打分。
+    if cfg.stable_logodds:
+        test = torch.utils.data.DataLoader(test.dataset, batch_size=test.batch_size,
+                                           sampler=np.flatnonzero(keep).tolist())
+        gt = (gt[0][:, torch.from_numpy(keep)], gt[1])
+        keep = np.ones(int(keep.sum()), dtype=bool)
+    n = len(keep)
     with torch.no_grad():
         score = attr.attribute(test)
-    check(tuple(score.shape) == (5000, 500), "Unexpected TRAK score matrix")
+    check(tuple(score.shape) == (5000, n), "Unexpected TRAK score matrix")
     truth, indices = gt
     # Per-target computation is in memory. Never write holdout per-target values.
-    official = as_np(lds(score, gt)[0])
-    check(official.shape == (500,), "Unexpected LDS vector")
+    official_tensor = lds(score, gt)[0]
+    official = as_np(official_tensor)
+    check(official.shape == (n,), "Unexpected LDS vector")
     finite = np.isfinite(official)
     grad_train = np.concatenate(audit["train"]).reshape(m, 5000, 2)
-    grad_test = np.concatenate(audit["test"]).reshape(m, 500, 2)[:, keep, :]
+    grad_test = np.concatenate(audit["test"]).reshape(m, n, 2)[:, keep, :]
     w = as_np(score)[:, keep]
     path = out / "cache.npz"
     np.savez_compressed(path, score=w, truth=as_np(truth)[:, keep], indices=as_np(indices),
                         official_lds=official[keep], grad_nonfinite_count=grad_test[:, :, 0].sum(0),
                         grad_zero_count=grad_test[:, :, 1].sum(0), **extra)
+    scope = "explore_baseline" if cfg.stable_logodds else "full_baseline"
     aggregate = {
         "mode": mode, "m": m, "projection": params, "regularization": float(attr.regularization),
         "reference_sha256_or_init_seeds": identifiers, "stable_logodds": cfg.stable_logodds,
-        "full_baseline": {"n": 500, "valid": int(finite.sum()),
-                          "mean": float(official[finite].mean()) if finite.any() else None},
+        scope: {"n": n, "valid": int(finite.sum()),
+                          "mean": float(official_tensor[torch.isfinite(official_tensor)].mean())
+                          if finite.any() else None},
         "train_nonfinite_and_zero_grad_counts_per_model": grad_train.sum(1).tolist(),
         "explore_nonfinite_and_zero_grad_counts_per_model": grad_test.sum(1).tolist(),
         "explore_zero_score_columns": int(np.all(w == 0, axis=0).sum()),
@@ -196,7 +207,7 @@ def capture(out, mode, m, cfg, details, train, test, gt, extra, keep):
         "cache_sha256": digest(path), "elapsed_s": time.monotonic() - start,
     }
     write_json(out / "run.json", aggregate)
-    print(out.name, aggregate["full_baseline"], flush=True)
+    print(out.name, scope, aggregate[scope], flush=True)
 
 
 def main(cfg):
@@ -286,6 +297,20 @@ def main(cfg):
                         indices=as_np(gt[1]), **extra)
     for m in cfg.counts:
         for mode in (["trained", "init"] if cfg.with_init else ["trained"]):
+            if cfg.reuse_one and m == 1 and mode == "trained":
+                previous = json.loads((cfg.reuse_one / "protocol.json").read_text(encoding="utf-8"))
+                for key in protocol.keys() - {"counts", "with_init", "script_sha256"}:
+                    check(previous[key] == protocol[key], f"Incompatible cached protocol: {key}")
+                src = cfg.reuse_one / "trained_1"
+                record = json.loads((src / "run.json").read_text(encoding="utf-8"))
+                check(record["reference_sha256_or_init_seeds"] == [digest(paths[0])]
+                      and digest(src / "cache.npz") == record["cache_sha256"], "Cache mismatch")
+                dest = cfg.out / "trained_1"
+                dest.mkdir()
+                shutil.copyfile(src / "cache.npz", dest / "cache.npz")
+                record["reused_from_script_sha256"] = previous["script_sha256"]
+                write_json(dest / "run.json", record)
+                continue
             capture(cfg.out / f"{mode}_{m}", mode, m, cfg, details, train, test, gt, extra, keep)
 
 
@@ -297,6 +322,7 @@ if __name__ == "__main__":
     p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     p.add_argument("--counts", nargs="+", type=int, choices=[1, 10, 20, 50], default=[1, 10])
     p.add_argument("--with-init", action="store_true")
+    p.add_argument("--reuse-one", type=Path, help="Reuse a verified trained_1 from this capture root")
     p.add_argument("--stable-logodds", action="store_true")
     p.add_argument("--dim", choices=[512, 2048], type=int, default=512)
     p.add_argument("--salt", default="dattri-mnist-A-20261219-v1")

@@ -8,6 +8,27 @@ from permute_rows import perm
 from capture_dattri import pixel_baseline
 
 class TestSwap(unittest.TestCase):
+    def test_common_pairs_without_rematching(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            x=dict(target_id=np.arange(4),train_id=np.arange(4),label=np.ones(4,dtype=int),
+                   group=np.arange(4),margin=np.arange(4,dtype=float),explore=np.ones(4,dtype=bool),
+                   score=np.eye(4),indices=np.arange(4)[:,None],truth=np.eye(4))
+            files={k:root/(k+'.npz') for k in ['a','b']}
+            np.savez(files['a'],**x)
+            x['score'][:,0]=0
+            np.savez(files['b'],**x)
+            r,ids=analyze(files,root/'out',1.,return_pair_ids=True)
+            self.assertEqual((r['eligible_pairs'],r['joint_pairs']),(2,1))
+            self.assertEqual(ids.tolist(),[[2,3]])
+
+    def test_float32_ranks(self):
+        x=np.arange(50,dtype=np.float32)[:,None]
+        from diagnose_lds import norm_ranks
+        p=norm_ranks(x)[0]
+        self.assertEqual(p.dtype,np.float64)
+        self.assertAlmostEqual(float((p*p).sum()),1.,places=14)
+
     def test_perfect_and_shared(self):
         y=standardized([[1,1],[2,2],[3,4],[4,3]])
         pairs=np.array([[0,1]])

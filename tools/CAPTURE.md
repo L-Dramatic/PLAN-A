@@ -4,6 +4,8 @@
 
 ## 作者基线
 
+第 001 轮 Windows 运行命令见[复现记录](../reports/001/REPORT.md#复现命令)。用 `python -B tools/prepare_mnist.py` 校验并准备锁定的 LDS 文件、权重和 MNIST。用 `python -B tools/run_official.py --method TRAK-1` 处理 Windows 权重路径，采集时追加 `--data-root cache/.dattri` 复用输入。已有基线可在扩展时加 `--reuse-one runs/base01`。额外的 `--stable-logodds` 仅打分探索列。
+
 ```bash
 git clone https://github.com/TRAIS-Lab/dattri.git vendor/dattri
 git -C vendor/dattri checkout ef50a35e6cdfa358ca104b7655ef15dcb9650afe

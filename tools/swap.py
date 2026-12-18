@@ -47,7 +47,7 @@ def pair_stats(y,p,pairs):
 def write_rows(path,rows):
     if not rows: raise ValueError('no rows')
     with open(path,'w',newline='',encoding='utf-8') as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]))
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
 
@@ -58,7 +58,7 @@ def mean(v):
 def sums(score,ix):
     return np.stack([score[r].sum(axis=0,dtype=np.float64) for r in ix])
 
-def analyze(files,out,gap=None):
+def analyze(files,out,gap=None,*,return_pair_ids=False):
     if not files: raise ValueError('no methods')
     ds={k:load(v) for k,v in files.items()}
     first=next(iter(ds.values()))
@@ -129,6 +129,8 @@ def analyze(files,out,gap=None):
             rows.append(r)
     write_rows(out/'pairs.csv',rows)
     (out/'summary.json').write_text(json.dumps(base,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    if return_pair_ids:
+        return base, ids[pairs[keep]]
     return base
 
 if __name__=='__main__':

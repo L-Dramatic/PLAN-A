@@ -1,0 +1,3 @@
+method,n,valid_original,valid_stable,common,original_common,stable_common,mean_absolute_change,stable_all_valid,stable_train_nonfinite,stable_explore_nonfinite
+trained_1,299,280,298,280,0.10348694259633444,0.1048699627247905,0.0176517959235103,0.10327294374341082,0,0
+trained_10,299,297,298,297,0.32828237380054764,0.33146992206310083,0.01936872993354444,0.33044065566008424,0,0

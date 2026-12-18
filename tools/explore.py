@@ -4,24 +4,26 @@ from pathlib import Path
 import numpy as np
 from threadpoolctl import threadpool_limits
 from diagnose_lds import run,load
-from swap import analyze,write_rows,pair_indices
+from swap import analyze,write_rows
 from class_offsets import measure
 from permute_rows import rows
 
 def main(paths,out,repeats=32):
     with threadpool_limits(limits=1):
         out.mkdir(exist_ok=False,parents=True)
-        result=analyze(paths,out/'swap')
+        result, pair_ids=analyze(paths,out/'swap',return_pair_ids=True)
         gap=result['gap']
         table=[]
         for name,path in paths.items():
             old=run(path,out/('original_'+name),gap)
             d=load(path)
             with np.load(path,allow_pickle=False) as z: tl=z['train_label']
-            pick=np.array([min(np.flatnonzero(d['group']==g),key=lambda j:str(d['target_id'][j]))
-                           for g in np.unique(d['group'])])
-            ids,l,m=(d[k][pick] for k in ('target_id','label','margin'))
-            pairs=pair_indices(ids,l,m,gap)
+            # 沿用原匹配中跨方法共同有效的对，不剔除后重新匹配。
+            # 置换、中心化、同类 top-k 也都只在这些对的端点上比较。
+            positions={tid:i for i,tid in enumerate(d['target_id'])}
+            pick=np.array([positions[tid] for tid in pair_ids.flat],dtype=int)
+            pairs=np.arange(len(pick)).reshape(-1,2)
+            l=d['label'][pick]
             a=d['score'][:,pick]
             arg=(a,tl,l,d['indices'],d['truth'][:,pick],pairs)
             row=dict(method=name,original_joint_targets=old['coverage']['joint']['targets'],
@@ -31,9 +33,10 @@ def main(paths,out,repeats=32):
                 original_cross=old['joint_group_weighted']['cross']['mean'],
                 official_max_error=old.get('official_check',{}).get('max_abs_error'),
                 official_status_mismatch=old.get('official_check',{}).get('invalid_status_disagreements'),
-                pair_joint=result['joint_pairs'],D=result['methods'][name]['D'],
+                pair_eligible=result['eligible_pairs'],pair_joint=result['joint_pairs'],
+                top10_targets=len(pick),D=result['methods'][name]['D'],
                 centered_D=None,perm_own=None,perm_D=None,top10_kept=None,status='audit_invalid_columns')
-            if np.isfinite(a).all() and result['joint_pairs']==len(pairs):
+            if len(pairs) and np.isfinite(a).all():
                 offset=measure(*arg)
                 write_rows(out/('offset_'+name+'.csv'),[offset])
                 pp=rows(*arg,num=repeats)

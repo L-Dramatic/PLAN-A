@@ -56,7 +56,8 @@ def load(path):
 
 def norm_ranks(x):
     ok = np.isfinite(x).all(axis=0)
-    r = rankdata(np.where(ok[None, :], x, 0), axis=0, method="average")
+    # 新版 SciPy 对 float32 输入可能返回 float32 秩，统一用双精度中心化和归一化。
+    r = rankdata(np.where(ok[None, :], x, 0), axis=0, method="average").astype(np.float64)
     r -= r.mean(axis=0)
     den = np.linalg.norm(r, axis=0)
     ok &= den > 0

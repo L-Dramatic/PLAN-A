@@ -4,6 +4,8 @@
 
 ## 从这里开始
 
+- [第 001 轮实验报告](reports/001/REPORT.md) · [结果汇总](reports/001/summary.csv) · [数值稳定性检查](reports/001/stability.csv)
+
 - 本轮任务见 [CODEX_NEXT.md](CODEX_NEXT.md)，交接记录见 [HANDOFF.md](HANDOFF.md)。
 - 执行约定见 [AGENTS.md](AGENTS.md)，正式复现步骤见 [tools/CAPTURE.md](tools/CAPTURE.md)。
 - 新环境先运行离线检查。下面的命令从仓库根目录执行。

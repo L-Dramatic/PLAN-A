@@ -1,0 +1,411 @@
+{
+  "audit": {
+    "init_1": {
+      "finite_truth": 14950,
+      "first_valid_id": 2,
+      "first_valid_max_fsum_error": 0.0,
+      "first_valid_max_torch_error": 4.889761839876883e-08,
+      "first_valid_official": 0.037791118025779724,
+      "first_valid_rho": 0.037791116446578635,
+      "max_sum_roundoff": 2.00641466108209e-07,
+      "max_torch_lds_error": 1.4876117226947372e-08,
+      "n": 299,
+      "near_gap_columns": 0,
+      "rank_changed_columns": 0,
+      "subsets": 50,
+      "ties64_columns": 0,
+      "truth_max": -0.0,
+      "truth_min": -20.76546287536621,
+      "truth_tied_columns": 127,
+      "valid": 298
+    },
+    "init_10": {
+      "finite_truth": 14950,
+      "first_valid_id": 2,
+      "first_valid_max_fsum_error": 0.0,
+      "first_valid_max_torch_error": 4.126403041482263e-08,
+      "first_valid_official": 0.049603842198848724,
+      "first_valid_rho": 0.049603841536614644,
+      "max_sum_roundoff": 1.1219765383430058e-07,
+      "max_torch_lds_error": 2.701027768114983e-08,
+      "n": 299,
+      "near_gap_columns": 0,
+      "rank_changed_columns": 0,
+      "subsets": 50,
+      "ties64_columns": 0,
+      "truth_max": -0.0,
+      "truth_min": -20.76546287536621,
+      "truth_tied_columns": 127,
+      "valid": 298
+    },
+    "trained_1": {
+      "finite_truth": 14950,
+      "first_valid_id": 2,
+      "first_valid_max_fsum_error": 4.163336342344337e-17,
+      "first_valid_max_torch_error": 6.774798742836818e-09,
+      "first_valid_official": 0.15659064054489136,
+      "first_valid_rho": 0.15659063625450179,
+      "max_sum_roundoff": 3.8854836867038833e-08,
+      "max_torch_lds_error": 1.7347599245987055e-08,
+      "n": 299,
+      "near_gap_columns": 0,
+      "rank_changed_columns": 0,
+      "subsets": 50,
+      "ties64_columns": 19,
+      "truth_max": -0.0,
+      "truth_min": -20.76546287536621,
+      "truth_tied_columns": 127,
+      "valid": 280
+    },
+    "trained_10": {
+      "finite_truth": 14950,
+      "first_valid_id": 2,
+      "first_valid_max_fsum_error": 1.0408340855860843e-17,
+      "first_valid_max_torch_error": 2.9188676232971833e-09,
+      "first_valid_official": 0.4556542634963989,
+      "first_valid_rho": 0.4556542617046819,
+      "max_sum_roundoff": 2.342530230209361e-08,
+      "max_torch_lds_error": 2.9374428334172364e-08,
+      "n": 299,
+      "near_gap_columns": 0,
+      "rank_changed_columns": 0,
+      "subsets": 50,
+      "ties64_columns": 2,
+      "truth_max": -0.0,
+      "truth_min": -20.76546287536621,
+      "truth_tied_columns": 127,
+      "valid": 297
+    }
+  },
+  "eligible_pairs": 111,
+  "joint_pairs": 105,
+  "protocol": {
+    "batch_size": 500,
+    "counts": [
+      1,
+      10
+    ],
+    "cuda_version": "12.6",
+    "dattri_commit": "ef50a35e6cdfa358ca104b7655ef15dcb9650afe",
+    "device": "cuda",
+    "difficulty_checkpoint_sha256": "71156bd099d98cf1c1cfcb4949b9c9688deb195fb6eff2b546d877e64a075bcb",
+    "dim": 512,
+    "explore_columns": 299,
+    "explore_groups": 299,
+    "full_manifest_digest": "7032546e6900e5749707bdd21766699c6fea881d1601393cd51ea3b4cca419e3",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "hf_lds_reference_revision": "00fb060433b9106f62f91e1cbb21164d693f8ed5",
+    "init_seed": 41000,
+    "lds_sha256": {
+      "indices_lds.pt": "c2492e83c043d6acbd3441729a6b973d851a730747c6604576fc9f2dbbe9f2d3",
+      "target_values_lds.pt": "dd024da209cf80a396c72dacdb63534e592a60ea3e29445ad1cb3240d2b49b57"
+    },
+    "max_gap": 0.6596215963363647,
+    "numpy": "2.5.5",
+    "proj_seed": 0,
+    "python": "3.13.4",
+    "q1": 7.271035432815552,
+    "q3": 13.8672513961792,
+    "run_seed": 0,
+    "salt": "dattri-mnist-A-20261219-v1",
+    "scipy": "1.18.1",
+    "script_sha256": "03da05b1e123880764ed19e92dff027f837598d61000b53c71254e56eb742516",
+    "stable_logodds": false,
+    "test_range": [
+      0,
+      500
+    ],
+    "torch": "2.6.0+cu126",
+    "torchvision": "0.21.0+cu126",
+    "train_group_digest": "b1e144d6077df70756278950386742628a352af5c2f0f18842aa196d88ed1e06",
+    "train_range": [
+      0,
+      5000
+    ],
+    "with_init": true
+  },
+  "runs": {
+    "init_1": {
+      "cache_sha256": "f9dff616f5cda93800b587eae5f293a6179ca7b651e5f4a50a84b217e096d7bb",
+      "explore_nonfinite_and_zero_grad_counts_per_model": [
+        [
+          0,
+          0
+        ]
+      ],
+      "explore_nonfinite_score_columns": 0,
+      "explore_zero_score_columns": 0,
+      "reference_sha256_or_init_seeds": [
+        41000
+      ],
+      "train_nonfinite_and_zero_grad_counts_per_model": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "init_10": {
+      "cache_sha256": "5251dbd6795abe8cd53bb08f295400d5091b889269d15d70c23dffe846b58aff",
+      "explore_nonfinite_and_zero_grad_counts_per_model": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "explore_nonfinite_score_columns": 0,
+      "explore_zero_score_columns": 0,
+      "reference_sha256_or_init_seeds": [
+        41000,
+        41001,
+        41002,
+        41003,
+        41004,
+        41005,
+        41006,
+        41007,
+        41008,
+        41009
+      ],
+      "train_nonfinite_and_zero_grad_counts_per_model": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "trained_1": {
+      "cache_sha256": "7c1235912cafdb15b9e18eb36527a1a1359eea39c9e628dc36ac9492e2b2074d",
+      "explore_nonfinite_and_zero_grad_counts_per_model": [
+        [
+          19,
+          0
+        ]
+      ],
+      "explore_nonfinite_score_columns": 0,
+      "explore_zero_score_columns": 19,
+      "reference_sha256_or_init_seeds": [
+        "6dd1f466f606dfa15958e3a53c42534f41127ba82a17488559bd52bb3314711c"
+      ],
+      "train_nonfinite_and_zero_grad_counts_per_model": [
+        [
+          398,
+          0
+        ]
+      ]
+    },
+    "trained_10": {
+      "cache_sha256": "f2ae2b11720bd541df85d9ea2c99e44532ffe83305fcb201d8fb931927479871",
+      "explore_nonfinite_and_zero_grad_counts_per_model": [
+        [
+          19,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          21,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          16,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          17,
+          0
+        ]
+      ],
+      "explore_nonfinite_score_columns": 0,
+      "explore_zero_score_columns": 2,
+      "reference_sha256_or_init_seeds": [
+        "6dd1f466f606dfa15958e3a53c42534f41127ba82a17488559bd52bb3314711c",
+        "55bc77f38889f20d456db1f251a2bd2e018a127b0d1a860e9265021f8db52cd6",
+        "77506dbd1a0cd315433888c52d0e9b5947fd803704883256fc6f5f8236161bf8",
+        "f8372abc6633ed0efea66a8861d6286275633483cfcaf342aa2388c080364f27",
+        "1f16bef8b12719f9e8000aad95260a7ad44d49c4060b346083b3d97f7fc0f7da",
+        "e277f948910f57e85b32e7ee37cfff0b837a358efde839059b0d6c60d8377afc",
+        "596d56a8a917d8d629185425cdde83c3fba9dd2288cc7954c607e50668f22759",
+        "588317e8774bf78d89debdc3e879d59a159df0d8bb20b1fa485af64bceb92410",
+        "702816ecd983362c3346dd40afc0c73af398d3de42ed5aba5e32c240d69739cc",
+        "f1311cfb046affbfebf9e1f1baf1b48e3c8714c8b7c633200b5685d727d5976a"
+      ],
+      "train_nonfinite_and_zero_grad_counts_per_model": [
+        [
+          398,
+          0
+        ],
+        [
+          253,
+          0
+        ],
+        [
+          326,
+          0
+        ],
+        [
+          469,
+          0
+        ],
+        [
+          476,
+          0
+        ],
+        [
+          482,
+          0
+        ],
+        [
+          388,
+          0
+        ],
+        [
+          403,
+          0
+        ],
+        [
+          443,
+          0
+        ],
+        [
+          411,
+          0
+        ]
+      ]
+    }
+  },
+  "stable_audit": {
+    "trained_1": {
+      "finite_truth": 14950,
+      "first_valid_id": 2,
+      "first_valid_max_fsum_error": 1.0408340855860843e-17,
+      "first_valid_max_torch_error": 7.807754928701449e-09,
+      "first_valid_official": 0.13920767605304718,
+      "first_valid_rho": 0.1392076830732293,
+      "max_sum_roundoff": 4.03307781060569e-08,
+      "max_torch_lds_error": 1.4433912287614703e-08,
+      "n": 299,
+      "near_gap_columns": 0,
+      "rank_changed_columns": 0,
+      "subsets": 50,
+      "ties64_columns": 0,
+      "truth_max": -0.0,
+      "truth_min": -20.76546287536621,
+      "truth_tied_columns": 127,
+      "valid": 298
+    },
+    "trained_10": {
+      "finite_truth": 14950,
+      "first_valid_id": 2,
+      "first_valid_max_fsum_error": 8.673617379884035e-18,
+      "first_valid_max_torch_error": 1.7254595113813664e-09,
+      "first_valid_official": 0.4510444104671478,
+      "first_valid_rho": 0.4510444177671068,
+      "max_sum_roundoff": 1.2632578233473524e-08,
+      "max_torch_lds_error": 2.9033830450941878e-08,
+      "n": 299,
+      "near_gap_columns": 0,
+      "rank_changed_columns": 0,
+      "subsets": 50,
+      "ties64_columns": 0,
+      "truth_max": -0.0,
+      "truth_min": -20.76546287536621,
+      "truth_tied_columns": 127,
+      "valid": 298
+    }
+  }
+}
