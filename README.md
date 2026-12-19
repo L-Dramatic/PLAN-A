@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 005 轮实验报告](reports/005/REPORT.md) · [常数迁移与 LDS](reports/005/summary.csv) · [跨权重组名单](reports/005/cross_group.csv) · [同种子对比](reports/005/direct.csv) · [SI 校准](reports/005/selection.csv) · [耗时](reports/005/costs.csv) · [核验与停止判断](reports/005/checks.json)
 - [第 004 轮实验报告](reports/004/REPORT.md) · [投影稳定性与 LDS](reports/004/summary.csv) · [同目标与互换交集](reports/004/paired.csv) · [核验与停止判断](reports/004/checks.json)
 - [第 003 轮实验报告](reports/003/REPORT.md) · [等量屏蔽](reports/003/summary.csv) · [贡献回放](reports/003/replay.csv) · [覆盖与排名间隔](reports/003/coverage.csv) · [核验摘要](reports/003/checks.json)
 - [第 002 轮实验报告](reports/002/REPORT.md) · [LDS 与交换差](reports/002/summary.csv) · [前十名变化](reports/002/topk.csv) · [方法比较](reports/002/methods.csv)
