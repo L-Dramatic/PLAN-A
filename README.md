@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 009 轮实验报告](reports/009/REPORT.md) · [原始 TRAK-10 的 LOO](reports/009/summary.csv) · [编号间距与对照](reports/009/distance.csv) · [008 描述性分解](reports/009/closeout008.csv) · [核验与判定](reports/009/checks.json)
 - [第 008 轮实验报告](reports/008/REPORT.md) · [半集预测与名单针对性](reports/008/summary.csv) · [直接比较名单](reports/008/overlap.csv) · [整行删一](reports/008/jackknife.csv) · [核验与停止判断](reports/008/checks.json)
 - [第 007 轮实验报告](reports/007/REPORT.md) · [入样平衡与未入样对照](reports/007/summary.csv) · [条件权重分布](reports/007/membership.csv) · [置换负对照](reports/007/placebo.csv) · [核验与停止判断](reports/007/checks.json)
 - [第 006 轮实验报告](reports/006/REPORT.md) · [前向 Dropout 与 LDS](reports/006/summary.csv) · [前十入选频数](reports/006/frequency.csv) · [Q 与 K 互换](reports/006/swap.csv) · [核验与停止判断](reports/006/checks.json)
