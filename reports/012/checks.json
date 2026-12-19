@@ -1,0 +1,1334 @@
+{
+  "csv_sha256": {
+    "diagnostics.csv": "259f76ace48fc6a11586805ac569ca3018006daa42398cf621bf85f6b989de75",
+    "repeat.csv": "21d17c2445e5b571b8597066a14ebf743ddab7397a86f2556c5f11f1f44e38c8",
+    "summary.csv": "0f84601df75eaecc71bf96b516d1788b3b186ee26e340c99ed654f77650987a3"
+  },
+  "decision012": {
+    "all_three": false,
+    "linear": "F"
+  },
+  "frozen": {
+    "base": "705b24518f193310844e20428c2045eb8aae117e",
+    "columns": {
+      "A": {
+        "constant": 2,
+        "nonfinite": 0,
+        "small_nonconstant": 0,
+        "valid": 297
+      },
+      "B": {
+        "constant": 0,
+        "nonfinite": 0,
+        "small_nonconstant": 0,
+        "valid": 299
+      },
+      "excluded": 2,
+      "identical": 0,
+      "neither": 0,
+      "valid": 297
+    },
+    "dattri": "ef50a35e6cdfa358ca104b7655ef15dcb9650afe",
+    "env": {
+      "numpy": "2.5.5",
+      "python": "3.13.4",
+      "scipy": "1.18.1",
+      "torch": "2.6.0+cu126",
+      "torchvision": "0.21.0+cu126"
+    },
+    "files": {
+      "runs/capture002/feature_cos_10/cache.npz": "f74458f836720c50700bc011a6dab7fe405090056757c50f9f96988bf2860b70",
+      "runs/expanded01/trained_10/cache.npz": "f2ae2b11720bd541df85d9ea2c99e44532ffe83305fcb201d8fb931927479871"
+    },
+    "hashes": {
+      "a": "fe9caa993ebd7a6302d173dfe709a8b97a1fa2b0f0b47df9bed8089664e16248",
+      "b": "e9be4a3b38f5edbfef3edb39a77c71a38fd399ea3123d1f7359479a5f2bc947f",
+      "base": "0e551d1f1fb38df421ad92e5559b26054fdc83af134194dc409df2a295eaffbf",
+      "ids": "90cdd80031a6f31bcf2d5b434433301e574e1f50267f03b6612a54cca74cd50d",
+      "labels": "cf3cff197c68163c2830ca0c1955da8b2f9f230a39c46963279f0815f7b4439d",
+      "mask": "6bee024008fa8ed254450ceb25d6d520a7d2d9e6cc25eb5d73fd2f81a814b1ec",
+      "orders": "7fe5034708baf6c33a93033fdfa11cf2a4f917064058cc46fa6b258c99b15629"
+    },
+    "layout": {
+      "budget": 480,
+      "order": "r=0..11, ascending ID, C/F",
+      "overlap010": 0,
+      "overlap011": 0,
+      "panel": "PCG64(12000), exclude 011, two per class",
+      "permutations": "PCG64(12100+r)",
+      "shared": 0
+    },
+    "metrics": {
+      "EPS": 1e-12,
+      "R": "mean target Var(G_C) / mean target Var(G_F)",
+      "auxiliary": "positive CE",
+      "confirm": "both target delta variance and mean delta SD strictly lower",
+      "covariance": "P/n + off; NA if abs gap <= 1e-15",
+      "ddof": 1,
+      "diagnostics": "negative_log_odds; separate panels; 011 retrospective",
+      "differences": "all 190 ID pairs",
+      "halves": "462 complementary pairs; common columns; Y first and d first; S^2/6",
+      "omissions": "all 12 strictly same side of 1",
+      "omit": "paired leave-one-repeat R, S ratio and D means, signs",
+      "primary": "negative true log odds",
+      "reciprocal": true,
+      "replication": "012 only: F linear and both P_F<P_C and S_F<S_C",
+      "score": "A-B",
+      "scores": "z and u, uniform permutation expectation, all 1024 class swaps",
+      "threshold": 1.5
+    },
+    "panel_scores": [
+      "6fb7657355922e621a533ca7638a5428767610dc03ce4dac6fa028e3bddf96a8",
+      "6c0edb3cd11479223dc9d1bacfb0b00c71a6177c2e78786d5cbfb139a833ed28"
+    ],
+    "previous": "641609628a361092e81f7896f71f228040c8c7b0e1a27e890676bdd71c04b6b3",
+    "previous_lock": "27c225de7d794aa269afbd98c0ad0acdc124a27ee1a28692dff3c7a64c73ca4e",
+    "scripts": {
+      "diagnostics012.py": "2d88ff8ee6e41315f3ab3c51d56a0312c973da28493b33173bdba1b857e66b84",
+      "freeze012.py": "db24ff5f64993ceccf65094f0539244cb84295a6e9433a7f7ec7843bb208ad18",
+      "summarize012.py": "1cc2c0c6081964a16012389d379c116f605f950e5e4403b9bd9f3f2ad9ab105c",
+      "test_replication012.py": "a34c6db5b3163a03f3238b0006d9a78daf64d9a3ff99a37e92a5ffd3cb95ff0b",
+      "train012.py": "8c17eeae9d39cc70502cf7d6ea84cf2a9cc1cafb175b739c80917972b6265ea0"
+    },
+    "task_sha256": "d53e6d0af2eecade5638f0c75df0ac8cbe2c577713329dca05494bd72a53483d",
+    "tensors": [
+      "2a198cc318a598575d142e0707934f2145e253237afbdfdb74299c6f3fa602e0",
+      "2b6c89a8148da2c8a0eb3c83fae84b71378ebfc34ea34ab983a22caceb2cd03b",
+      "39e5963b133ddeb97e0aa533f44c2c51a2bb4aa4a06cad21eaa01d18664c0b39",
+      "3fbcc395997b0187aaf979226eb0a7c54af155844f400c7a053fe416ed321bdb"
+    ],
+    "train": {
+      "amp": false,
+      "batch": 64,
+      "deterministic": true,
+      "device": "cpu",
+      "dropout": [
+        0.1,
+        0.1
+      ],
+      "epochs": 50,
+      "fit_offset": 2100,
+      "interop": 1,
+      "loss": "mean CE",
+      "lr": 0.01,
+      "model": "dattri mnist MLP",
+      "momentum": 0.9,
+      "optimizer": "SGD",
+      "precision": "float32",
+      "seed": "22110+r",
+      "shuffle": false,
+      "steps": 3950,
+      "tail": 7,
+      "test": 299,
+      "tf32": false,
+      "threads": 1
+    }
+  },
+  "lock_sha256": "1bf9e958bd6896e07ec71d9825bcd4010e77ee03481ad03d993317628206cad2",
+  "panels": {
+    "011": {
+      "CE": {
+        "R": 5.620912432499531,
+        "V_C_minus_F": {
+          "negative": 50,
+          "positive": 247,
+          "tie": 0
+        },
+        "gap": {
+          "V": 0.08683803831550732,
+          "covariance": 0.09376527413136773,
+          "shuffle": -0.006927235815860466
+        },
+        "omit": [
+          5.573614446552838,
+          5.499929160953889,
+          5.159142725073291,
+          5.509259011225441,
+          5.411319516531362,
+          6.396261757540412,
+          5.653635766787764,
+          5.682130644284523,
+          5.787251906231605,
+          5.302567153012465,
+          5.802433589174982,
+          5.747360953288124
+        ],
+        "paired_SE": {
+          "max": 0.6391337366035725,
+          "mean": 0.028734162535383828,
+          "median": 6.011024445116376e-05,
+          "min": 9.693411707194715e-11,
+          "n": 297,
+          "p10": 1.6344422910221507e-07,
+          "p90": 0.05257182121636905
+        },
+        "paired_difference": {
+          "max": 0.5715291915309676,
+          "mean": 7.070490670141858e-05,
+          "median": -1.4334992945434887e-08,
+          "min": -1.2346209167202862,
+          "n": 297,
+          "p10": -0.003415188771178363,
+          "p90": 0.001869146294287308
+        },
+        "pearson": {
+          "excluded": 0,
+          "invalid_by_condition": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "mean_first": {
+            "identity_error": 1.176836406102666e-13,
+            "pearson_error": 2.7755575615628914e-16
+          },
+          "mean_n": 297,
+          "n": 297,
+          "repeat": {
+            "identity_error": 5.1958437552457326e-14,
+            "pearson_error": 4.440892098500626e-16
+          }
+        },
+        "reversals": {
+          "C": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 66,
+              "one_tie": 0,
+              "opposite": 35,
+              "same": 31
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 19602,
+              "one_tie": 0,
+              "opposite": 9709,
+              "same": 9893
+            }
+          },
+          "CF": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 12,
+              "one_tie": 0,
+              "opposite": 6,
+              "same": 6
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 3564,
+              "one_tie": 0,
+              "opposite": 1734,
+              "same": 1830
+            }
+          },
+          "F": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 66,
+              "one_tie": 0,
+              "opposite": 35,
+              "same": 31
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 19602,
+              "one_tie": 0,
+              "opposite": 9791,
+              "same": 9811
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "halves": {
+          "common": 297,
+          "d_first": {
+            "C": {
+              "both_tie": 0,
+              "half_mse": 0.000210646105563241,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 258,
+              "same": 204
+            },
+            "F": {
+              "both_tie": 0,
+              "half_mse": 0.0001231710845827588,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 175,
+              "same": 287
+            },
+            "targets": 297
+          },
+          "d_first_original": {
+            "C": {
+              "both_tie": 0,
+              "half_mse": 0.000210646105563241,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 258,
+              "same": 204
+            },
+            "F": {
+              "both_tie": 0,
+              "half_mse": 0.0001231710845827588,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 175,
+              "same": 287
+            },
+            "targets": 297
+          },
+          "original": 297,
+          "y_first": {
+            "C": {
+              "both_tie": 0,
+              "half_mse": 0.0012416365936936923,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 308,
+              "same": 154
+            },
+            "F": {
+              "both_tie": 0,
+              "half_mse": 0.0007175158448048665,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 183,
+              "same": 279
+            },
+            "targets": 297
+          }
+        },
+        "leave": [
+          {
+            "C": {
+              "negative": 5,
+              "omit_D": 0.011659567899063245,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 5,
+              "omit_D": 0.008542917552772235,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.1217632502222041
+          },
+          {
+            "C": {
+              "negative": 6,
+              "omit_D": 0.004556014370818994,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 5,
+              "omit_D": 0.008450181449465797,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.3086994735671194
+          },
+          {
+            "C": {
+              "negative": 6,
+              "omit_D": -0.0005577388436673858,
+              "positive": 5,
+              "tie": 0,
+              "winner": "B"
+            },
+            "F": {
+              "negative": 5,
+              "omit_D": 0.009532674634172157,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.0352719119338893
+          },
+          {
+            "C": {
+              "negative": 5,
+              "omit_D": 0.007029012118713643,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 6,
+              "omit_D": 0.004394326502106609,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.3940767446380218
+          },
+          {
+            "C": {
+              "negative": 6,
+              "omit_D": 0.004701436708227432,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 6,
+              "omit_D": 0.0047031701166410644,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.3641814755895907
+          },
+          {
+            "C": {
+              "negative": 6,
+              "omit_D": 0.006652774430244679,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 5,
+              "omit_D": 0.008493682144478284,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.3249118651987684
+          },
+          {
+            "C": {
+              "negative": 5,
+              "omit_D": 0.00898866887418556,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 6,
+              "omit_D": 0.006106927396580716,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.2693582673610204
+          },
+          {
+            "C": {
+              "negative": 6,
+              "omit_D": 0.00324296387380049,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 6,
+              "omit_D": 0.007569263329059831,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.2550233670634827
+          },
+          {
+            "C": {
+              "negative": 6,
+              "omit_D": 0.003662833917202218,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 6,
+              "omit_D": 0.0024834533670276574,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.5833924241761164
+          },
+          {
+            "C": {
+              "negative": 5,
+              "omit_D": 0.007606075570379189,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 6,
+              "omit_D": 0.005744495347983644,
+              "positive": 5,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.3171387823608922
+          },
+          {
+            "C": {
+              "negative": 5,
+              "omit_D": 0.007816611732561358,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 5,
+              "omit_D": 0.010454860159369165,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.4201297918011833
+          },
+          {
+            "C": {
+              "negative": 5,
+              "omit_D": 0.008659082679318695,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 5,
+              "omit_D": 0.009712181515276445,
+              "positive": 6,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 1.3401830665510588
+          }
+        ],
+        "pearson_n": 297,
+        "shifted_covariance": [
+          0.13720759987736852,
+          0.011184210278729234
+        ],
+        "shifted_shuffle": [
+          1.4190295522907845,
+          0.29975659179755043
+        ],
+        "target_cov": {
+          "C": {
+            "P_over_n": 0.00035996271129944954,
+            "S2": 0.0012638766333794458,
+            "off": 0.0009039139220799966
+          },
+          "F": {
+            "P_over_n": 0.00034844256079708273,
+            "S2": 0.0007390265074965531,
+            "off": 0.0003905839466994704
+          },
+          "gap": {
+            "P_over_n": 1.1520150502366806e-05,
+            "S2": 0.0005248501258828928,
+            "off": 0.0005133299753805262
+          },
+          "n": 297,
+          "share": {
+            "P_over_n": 0.02194940981101573,
+            "off": 0.9780505901889848
+          }
+        }
+      },
+      "negative_log_odds": {
+        "R": 5.004930654891595,
+        "V_C_minus_F": {
+          "negative": 4,
+          "positive": 293,
+          "tie": 0
+        },
+        "decision": {
+          "lower_variance": "F",
+          "recommend_independent_panel": true
+        },
+        "gap": {
+          "V": 1.245296350091873,
+          "covariance": 1.0622302918666806,
+          "shuffle": 0.18306605822519373
+        },
+        "omit": [
+          4.841108051696029,
+          5.067211453940874,
+          5.105441203384751,
+          5.022627982159274,
+          4.895740568762541,
+          5.070401036106956,
+          5.039775637664693,
+          5.155240609512043,
+          4.934308164015476,
+          4.946395432697137,
+          5.21374479962712,
+          4.785474443614661
+        ],
+        "paired_SE": {
+          "max": 0.7625063239935919,
+          "mean": 0.3619468602222132,
+          "median": 0.3275114158937776,
+          "min": 0.09824049412859384,
+          "n": 297,
+          "p10": 0.21003841127450756,
+          "p90": 0.5711920762502609
+        },
+        "paired_difference": {
+          "max": 1.4256775567481104,
+          "mean": 0.020022394079149693,
+          "median": 0.01001809172337372,
+          "min": -1.3927383837221103,
+          "n": 297,
+          "p10": -0.4412049387174912,
+          "p90": 0.49046012425519964
+        },
+        "pearson": {
+          "excluded": 0,
+          "invalid_by_condition": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "mean_first": {
+            "identity_error": 1.6906268052174767e-13,
+            "pearson_error": 4.440892098500626e-16
+          },
+          "mean_n": 297,
+          "n": 297,
+          "repeat": {
+            "identity_error": 8.276712648580542e-14,
+            "pearson_error": 5.551115123125783e-16
+          }
+        },
+        "reversals": {
+          "C": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 66,
+              "one_tie": 0,
+              "opposite": 36,
+              "same": 30
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 19602,
+              "one_tie": 0,
+              "opposite": 9775,
+              "same": 9827
+            }
+          },
+          "CF": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 12,
+              "one_tie": 0,
+              "opposite": 6,
+              "same": 6
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 3564,
+              "one_tie": 0,
+              "opposite": 1781,
+              "same": 1783
+            }
+          },
+          "F": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 66,
+              "one_tie": 0,
+              "opposite": 36,
+              "same": 30
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 19602,
+              "one_tie": 0,
+              "opposite": 9858,
+              "same": 9744
+            }
+          }
+        }
+      },
+      "training": {
+        "attempts": 480,
+        "ce_error": 3.552713678800501e-15,
+        "completed": 480,
+        "failures": 0,
+        "fits": 480,
+        "initializations": 12,
+        "logits_digest": "6b3bcdbc09de83ac3596c90075d524bc5c78d6dc38f7ab3faf43559f89cab49b",
+        "pilot_seconds": [
+          3.668113599997014,
+          2.633739500073716,
+          2.60710169991944
+        ],
+        "seconds": 1309.8330356009537,
+        "within_repeat_verified": true
+      }
+    },
+    "012": {
+      "CE": {
+        "R": 5.3030165085070085,
+        "V_C_minus_F": {
+          "negative": 67,
+          "positive": 230,
+          "tie": 0
+        },
+        "gap": {
+          "V": 0.09409952270242859,
+          "covariance": 0.13071772252717093,
+          "shuffle": -0.0366181998247424
+        },
+        "omit": [
+          5.491763282610395,
+          5.16555289867793,
+          5.375394509555432,
+          5.107129145196631,
+          5.2038025465928035,
+          6.266865578945041,
+          5.453985890061041,
+          5.474119045618924,
+          5.056997380500872,
+          5.18674080160519,
+          4.928938303199479,
+          5.091398826528781
+        ],
+        "paired_SE": {
+          "max": 0.6426879625399544,
+          "mean": 0.028832458304092576,
+          "median": 4.50334960828702e-05,
+          "min": 2.3790878956170966e-10,
+          "n": 297,
+          "p10": 1.3859495797933696e-07,
+          "p90": 0.07361158672744761
+        },
+        "paired_difference": {
+          "max": 0.5487299488694035,
+          "mean": -0.0013226634792797027,
+          "median": 3.2659572832714444e-09,
+          "min": -0.7308585454024633,
+          "n": 297,
+          "p10": -0.0038719551754536887,
+          "p90": 0.0045714514970797435
+        },
+        "pearson": {
+          "excluded": 0,
+          "invalid_by_condition": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "mean_first": {
+            "identity_error": 1.657701753643437e-14,
+            "pearson_error": 6.106226635438361e-16
+          },
+          "mean_n": 297,
+          "n": 297,
+          "repeat": {
+            "identity_error": 1.765254609153999e-14,
+            "pearson_error": 5.551115123125783e-16
+          }
+        },
+        "reversals": {
+          "C": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 66,
+              "one_tie": 0,
+              "opposite": 32,
+              "same": 34
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 19602,
+              "one_tie": 0,
+              "opposite": 9656,
+              "same": 9946
+            }
+          },
+          "CF": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 12,
+              "one_tie": 0,
+              "opposite": 2,
+              "same": 10
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 3564,
+              "one_tie": 0,
+              "opposite": 1749,
+              "same": 1815
+            }
+          },
+          "F": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 66,
+              "one_tie": 0,
+              "opposite": 32,
+              "same": 34
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 19602,
+              "one_tie": 0,
+              "opposite": 9681,
+              "same": 9921
+            }
+          }
+        }
+      },
+      "diagnostics": {
+        "halves": {
+          "common": 297,
+          "d_first": {
+            "C": {
+              "both_tie": 0,
+              "half_mse": 0.00018339837403585216,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 319,
+              "same": 143
+            },
+            "F": {
+              "both_tie": 0,
+              "half_mse": 0.0002390363332741047,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 272,
+              "same": 190
+            },
+            "targets": 297
+          },
+          "d_first_original": {
+            "C": {
+              "both_tie": 0,
+              "half_mse": 0.00018339837403585216,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 319,
+              "same": 143
+            },
+            "F": {
+              "both_tie": 0,
+              "half_mse": 0.0002390363332741047,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 272,
+              "same": 190
+            },
+            "targets": 297
+          },
+          "original": 297,
+          "y_first": {
+            "C": {
+              "both_tie": 0,
+              "half_mse": 0.0007535495957080098,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 350,
+              "same": 112
+            },
+            "F": {
+              "both_tie": 0,
+              "half_mse": 0.0012170632799430683,
+              "n": 462,
+              "one_tie": 0,
+              "opposite": 219,
+              "same": 243
+            },
+            "targets": 297
+          }
+        },
+        "leave": [
+          {
+            "C": {
+              "negative": 4,
+              "omit_D": 0.003341953053319063,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 3,
+              "omit_D": 0.008786761725098928,
+              "positive": 8,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.8914716087106511
+          },
+          {
+            "C": {
+              "negative": 4,
+              "omit_D": 0.001254225367571474,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 4,
+              "omit_D": 0.006639794496598259,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.8377750540484814
+          },
+          {
+            "C": {
+              "negative": 3,
+              "omit_D": 0.0089124462093317,
+              "positive": 8,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 4,
+              "omit_D": 0.002950882037022112,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.800605809384602
+          },
+          {
+            "C": {
+              "negative": 3,
+              "omit_D": 0.009048752390023077,
+              "positive": 8,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 3,
+              "omit_D": 0.012221760334383413,
+              "positive": 8,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.8708418456599497
+          },
+          {
+            "C": {
+              "negative": 4,
+              "omit_D": 0.0033027125500178192,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 4,
+              "omit_D": 0.0033046105988308854,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.9159730866725093
+          },
+          {
+            "C": {
+              "negative": 4,
+              "omit_D": -0.001334142522084155,
+              "positive": 7,
+              "tie": 0,
+              "winner": "B"
+            },
+            "F": {
+              "negative": 4,
+              "omit_D": 0.0058185856911364435,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.7262582193373438
+          },
+          {
+            "C": {
+              "negative": 4,
+              "omit_D": 0.0028066193149699106,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 4,
+              "omit_D": 0.0036765420847472904,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.9014394691526143
+          },
+          {
+            "C": {
+              "negative": 3,
+              "omit_D": 0.006780602272578912,
+              "positive": 8,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 3,
+              "omit_D": 0.012044368614844729,
+              "positive": 8,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.9678841607476535
+          },
+          {
+            "C": {
+              "negative": 4,
+              "omit_D": 0.003976636273705158,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 4,
+              "omit_D": 0.003630432566414425,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.910221540524262
+          },
+          {
+            "C": {
+              "negative": 3,
+              "omit_D": 0.004942041960495869,
+              "positive": 8,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 3,
+              "omit_D": 0.01016878397324178,
+              "positive": 8,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.9225222428321691
+          },
+          {
+            "C": {
+              "negative": 4,
+              "omit_D": 0.003291351033042039,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 4,
+              "omit_D": 0.006484151393469442,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.8732250700880893
+          },
+          {
+            "C": {
+              "negative": 4,
+              "omit_D": 0.0022721921454395733,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "F": {
+              "negative": 4,
+              "omit_D": 0.0035252656056213444,
+              "positive": 7,
+              "tie": 0,
+              "winner": "A"
+            },
+            "omit_S_ratio": 0.8970139668027706
+          }
+        ],
+        "pearson_n": 297,
+        "shifted_covariance": [
+          0.05498019710528812,
+          0.021044236815186412
+        ],
+        "shifted_shuffle": [
+          1.4255600729099795,
+          0.3114638333375567
+        ],
+        "target_cov": {
+          "C": {
+            "P_over_n": 0.0003369693121511127,
+            "S2": 0.001100390244215113,
+            "off": 0.0007634209320640003
+          },
+          "F": {
+            "P_over_n": 0.00037910502548687533,
+            "S2": 0.0014342179996446281,
+            "off": 0.0010551129741577531
+          },
+          "gap": {
+            "P_over_n": -4.213571333576264e-05,
+            "S2": -0.00033382775542951525,
+            "off": -0.0002916920420937528
+          },
+          "n": 297,
+          "share": {
+            "P_over_n": 0.12621992225166914,
+            "off": 0.8737800777483314
+          }
+        }
+      },
+      "negative_log_odds": {
+        "R": 4.452644621031775,
+        "V_C_minus_F": {
+          "negative": 11,
+          "positive": 286,
+          "tie": 0
+        },
+        "decision": {
+          "lower_variance": "F",
+          "recommend_independent_panel": false
+        },
+        "gap": {
+          "V": 1.1480321998625247,
+          "covariance": 1.5132785303225629,
+          "shuffle": -0.36524633046003796
+        },
+        "omit": [
+          4.488166521997458,
+          4.425213113609569,
+          4.5017306180842835,
+          4.2637957031404685,
+          4.420905957310683,
+          4.488422350241098,
+          4.4985219877167415,
+          4.751883549442366,
+          4.425063807729505,
+          4.432898291891535,
+          4.396554287312355,
+          4.35830764902061
+        ],
+        "paired_SE": {
+          "max": 0.8628641185931691,
+          "mean": 0.3577195810081084,
+          "median": 0.34590793790354524,
+          "min": 0.1346628511612433,
+          "n": 297,
+          "p10": 0.19819654974679557,
+          "p90": 0.5299713413113154
+        },
+        "paired_difference": {
+          "max": 1.1531170872581116,
+          "mean": 0.003582222410541651,
+          "median": -0.005738759145044255,
+          "min": -1.192298159886615,
+          "n": 297,
+          "p10": -0.4367218914903493,
+          "p90": 0.437364233467903
+        },
+        "pearson": {
+          "excluded": 0,
+          "invalid_by_condition": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "mean_first": {
+            "identity_error": 1.8428314429996817e-13,
+            "pearson_error": 4.440892098500626e-16
+          },
+          "mean_n": 297,
+          "n": 297,
+          "repeat": {
+            "identity_error": 7.782663402622347e-14,
+            "pearson_error": 5.551115123125783e-16
+          }
+        },
+        "reversals": {
+          "C": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 66,
+              "one_tie": 0,
+              "opposite": 32,
+              "same": 34
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 19602,
+              "one_tie": 0,
+              "opposite": 9727,
+              "same": 9875
+            }
+          },
+          "CF": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 12,
+              "one_tie": 0,
+              "opposite": 2,
+              "same": 10
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 3564,
+              "one_tie": 0,
+              "opposite": 1703,
+              "same": 1861
+            }
+          },
+          "F": {
+            "global_mean": {
+              "both_tie": 0,
+              "n": 66,
+              "one_tie": 0,
+              "opposite": 32,
+              "same": 34
+            },
+            "target": {
+              "both_tie": 0,
+              "n": 19602,
+              "one_tie": 0,
+              "opposite": 9754,
+              "same": 9848
+            }
+          }
+        }
+      },
+      "training": {
+        "attempts": 480,
+        "ce_error": 3.552713678800501e-15,
+        "completed": 480,
+        "failures": 0,
+        "fits": 480,
+        "initializations": 12,
+        "logits_digest": "eb174bd5f8343438c3b6808be127f4282a705af3bfc0ae874d77040a349d25b9",
+        "pilot_seconds": [
+          4.178798099979758,
+          3.114149500033818,
+          3.1131677998928353
+        ],
+        "seconds": 1372.2133216999937,
+        "within_repeat_verified": true
+      }
+    }
+  }
+}

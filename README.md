@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 012 轮实验报告](reports/012/REPORT.md) · [独立删除面板复验](reports/012/summary.csv) · [逐重复与同步去一](reports/012/repeat.csv) · [归因分数换行](reports/012/diagnostics.csv) · [分半结果与判定](reports/012/checks.json)
 - [第 011 轮实验报告](reports/011/REPORT.md) · [两种排布的方差与 Pearson 波动](reports/011/summary.csv) · [逐重复胜负及删一结果](reports/011/repeat.csv) · [核验与判定](reports/011/checks.json)
 - [第 010 轮实验报告](reports/010/REPORT.md) · [单图删除排布实验](reports/010/summary.csv) · [Pearson 区块分解](reports/010/projection.csv) · [核验与判定](reports/010/checks.json)
 - [第 009 轮实验报告](reports/009/REPORT.md) · [原始 TRAK-10 的 LOO](reports/009/summary.csv) · [编号间距与对照](reports/009/distance.csv) · [008 描述性分解](reports/009/closeout008.csv) · [核验与判定](reports/009/checks.json)
