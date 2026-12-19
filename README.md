@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 002 轮实验报告](reports/002/REPORT.md) · [LDS 与交换差](reports/002/summary.csv) · [前十名变化](reports/002/topk.csv) · [方法比较](reports/002/methods.csv)
 - [第 001 轮实验报告](reports/001/REPORT.md) · [结果汇总](reports/001/summary.csv) · [数值稳定性检查](reports/001/stability.csv)
 
 - 本轮任务见 [CODEX_NEXT.md](CODEX_NEXT.md)，交接记录见 [HANDOFF.md](HANDOFF.md)。
