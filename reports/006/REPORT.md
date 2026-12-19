@@ -1,6 +1,6 @@
 # 第 006 轮 · 换一批参考模型，前十名单为什么会换掉三四张图？
 
-2026-12-20 · MNIST + MLP · [任务书](../../CODEX_NEXT.md) · [主表](summary.csv) · [完整频数表](frequency.csv) · [四格互换](swap.csv) · [核验与分布](checks.json)
+2026-12-20 · MNIST + MLP · [任务书](TASK.md) · [主表](summary.csv) · [完整频数表](frequency.csv) · [四格互换](swap.csv) · [核验与分布](checks.json)
 
 **名单对训练图权重 Q 更敏感。只用前向 Dropout 更新 Q 有净改善，但两次都未达继续投入的门槛。**
 

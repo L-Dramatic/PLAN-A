@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 007 轮实验报告](reports/007/REPORT.md) · [入样平衡与未入样对照](reports/007/summary.csv) · [条件权重分布](reports/007/membership.csv) · [置换负对照](reports/007/placebo.csv) · [核验与停止判断](reports/007/checks.json)
 - [第 006 轮实验报告](reports/006/REPORT.md) · [前向 Dropout 与 LDS](reports/006/summary.csv) · [前十入选频数](reports/006/frequency.csv) · [Q 与 K 互换](reports/006/swap.csv) · [核验与停止判断](reports/006/checks.json)
 - [第 005 轮实验报告](reports/005/REPORT.md) · [常数迁移与 LDS](reports/005/summary.csv) · [跨权重组名单](reports/005/cross_group.csv) · [同种子对比](reports/005/direct.csv) · [SI 校准](reports/005/selection.csv) · [耗时](reports/005/costs.csv) · [核验与停止判断](reports/005/checks.json)
 - [第 004 轮实验报告](reports/004/REPORT.md) · [投影稳定性与 LDS](reports/004/summary.csv) · [同目标与互换交集](reports/004/paired.csv) · [核验与停止判断](reports/004/checks.json)
