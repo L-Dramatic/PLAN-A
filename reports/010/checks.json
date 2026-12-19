@@ -1,0 +1,234 @@
+{
+  "csv_sha256": {
+    "projection.csv": "67abc74ad37d3ed6f43aa37328c6b3505ac0662ceb855fa108f3dce0d28dbd56",
+    "summary.csv": "f95bad1a0a2107e4926f409589a9d28cb4a9c962176aa135a8266be1ede9967b"
+  },
+  "decision": {
+    "J": 0.16062751646614926,
+    "J_r": [
+      0.06974759449236717,
+      0.12517415786131048,
+      0.17847340556741048,
+      0.2691149079435089
+    ],
+    "U_C": 0.17977326611079356,
+    "U_F": 0.0191457496446443,
+    "omit": [
+      0.1909208237907433,
+      0.17244530266776217,
+      0.15467888676572886,
+      0.12446505264036271
+    ],
+    "passed": {
+      "magnitude": true,
+      "omissions": true,
+      "positive": true,
+      "repeats": true
+    },
+    "simultaneous": 4,
+    "status": "受控实验支持删除后排布影响近远差"
+  },
+  "frozen": {
+    "aligned": "7eb91de16fd01e857396b444e070b6f0698abb3d2269f7ad13a12c16021d3544",
+    "arrays": {
+      "explore": "1e1e9672749efced00b446a5e887ec6e152c84e071355e73729c21b1433f8afc",
+      "group": "259739224932c7bdef01e4c1c67eb620d5c281338b83487047f6b712f098e347",
+      "indices": "336c9a80f81faa9547cc8c41b03c753efd48af590003591c2cc533845e700da9",
+      "label": "3fbcc395997b0187aaf979226eb0a7c54af155844f400c7a053fe416ed321bdb",
+      "margin": "b8badee086732a8bd44ca347ab95b76e48f6ffffc87610111a6cffe2e2010fd6",
+      "pixels": "a853ca5da5c224d531837eaa3fe56ac036778bb2fdfad445143b5b7d4ec1c739",
+      "rho": "446bbc0198a938c7d14dacb21f81cc91618b7faf4d2fc3c5d75962d39709d7f4",
+      "runner_up": "1079ef2f581738301bc8303ad9939b20999f95f94ba67571ce8357ea3010ee30",
+      "score": "9bb8572e9b14df716dcd92f57a226f986cd7c2b579ba6d885208885d9a3b9319",
+      "target_id": "7146adcfe6b6aa2f47f6a7c3f538b28fcf01357f636100bd2455842fdec6d432",
+      "train_id": "a3d44437f284b46e5d827df6101e63efe16f752040ad67db809c061bc367bde5",
+      "train_label": "2b6c89a8148da2c8a0eb3c83fae84b71378ebfc34ea34ab983a22caceb2cd03b",
+      "truth": "1500ad7b33c271685caceaf34473e1aab7f48bc38e7bfacb84ae71ba389ee11e"
+    },
+    "base": "7c5a581885a58d60d386290fcb6136aa9b912ec3",
+    "dattri": "ef50a35e6cdfa358ca104b7655ef15dcb9650afe",
+    "layout": {
+      "Q": "swap b and c",
+      "distance": 128,
+      "generator": "PCG64(10010+r)",
+      "order": "r,P/Q,a/b/c/d,C/F",
+      "overlap": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "positions": [
+        639,
+        1663,
+        2815,
+        4031
+      ],
+      "same_label": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "unique": 16,
+      "unique_sequences": 64
+    },
+    "metrics": {
+      "J": "mean C minus mean F",
+      "all_omit_positive": true,
+      "auxiliary": "positive CE",
+      "common": 285,
+      "epsilon": 1e-12,
+      "min_J": 0.1,
+      "positive_C": true,
+      "positive_joint": 3,
+      "primary": "log odds",
+      "projection": "raw, label residual SVD",
+      "ratio": "(far-near)/(far+near)",
+      "width": 250,
+      "zero": 0
+    },
+    "numpy": "2.5.5",
+    "ordered_hashes_digest": "27b131d1dea9d3b5beccbc856035d80fd7be020e632faa3c14bf5d501e0674d6",
+    "pearson": "51e0b9bf1b29cc2e240a9d3d95e09a16f0b52ae2731a6351157b2513242e2114",
+    "previous": "c92655a6b5804dc9ad80efe69d42671e017444fe4afa527bb38fdd107ec8c9f8",
+    "scripts": {
+      "freeze010.py": "45c9a5e194ce1d65d08dfe23e0af384ab983f46c5ec13ad4693aafc6511f2043",
+      "metrics010.py": "31496ee1ba878bff401c8b4e1f86e74e45ce8bb5cc6e4d762231d7a76c5c904f",
+      "summarize010.py": "6c2c6c4f16097106f1527ad52afc43ca853e45647401b08e5f1406cb5305cba7",
+      "test_layout010.py": "e17fabfd8b9332d37d6ed36d5cb355ad2688f940970ed3193d39af3931029830",
+      "train010.py": "ff42d89ac30c806f09c10b598e5f8bf10092b886ccf171ee8a37e964158ea701"
+    },
+    "task_sha256": "e7198294a214fa22a303765e2af6e4e3cf48b5a10163259d64744cbd91cb4d03",
+    "tensors": [
+      "2a198cc318a598575d142e0707934f2145e253237afbdfdb74299c6f3fa602e0",
+      "2b6c89a8148da2c8a0eb3c83fae84b71378ebfc34ea34ab983a22caceb2cd03b",
+      "39e5963b133ddeb97e0aa533f44c2c51a2bb4aa4a06cad21eaa01d18664c0b39",
+      "3fbcc395997b0187aaf979226eb0a7c54af155844f400c7a053fe416ed321bdb"
+    ],
+    "torch": "2.6.0+cu126",
+    "train": {
+      "amp": false,
+      "batch": 64,
+      "deterministic": true,
+      "device": "cpu",
+      "dropout": [
+        0.1,
+        0.1
+      ],
+      "epochs": 50,
+      "interop": 1,
+      "loss": "mean CE",
+      "lr": 0.01,
+      "model": "dattri mnist MLP",
+      "momentum": 0.9,
+      "optimizer": "SGD",
+      "precision": "float32",
+      "seed": "20010+r",
+      "shuffle": false,
+      "steps": 3950,
+      "tail": 7,
+      "test": 299,
+      "tf32": false,
+      "threads": 1
+    }
+  },
+  "projection": {
+    "label": {
+      "common": 285,
+      "n": 285,
+      "rank": 19,
+      "reconstruction_max": 6.938893903907228e-14,
+      "small_x": 0,
+      "small_y": 0
+    },
+    "lock": "8c629d89553d859fae0fa3eee1004352865bfe19e990409b9ae68a5e09ecf2c5",
+    "raw": {
+      "common": 285,
+      "max_vs009": 5.551115123125783e-17,
+      "n": 285,
+      "rank": 20,
+      "reconstruction_max": 7.127631818093505e-14,
+      "small_x": 0,
+      "small_y": 0
+    }
+  },
+  "results": {
+    "CE": {
+      "J_r": [
+        0.0581354806630098,
+        0.12367500609511989,
+        0.16366929378517114,
+        0.2515332536592685
+      ],
+      "U_C": [
+        0.08694195894085922,
+        0.17197525740134775,
+        0.20111118356193333,
+        0.21523611546462101
+      ],
+      "U_F": [
+        0.02880647827784942,
+        0.04830025130622786,
+        0.0374418897767622,
+        -0.0362971381946475
+      ],
+      "independent_max": 4.440892098500626e-16,
+      "omit_J": [
+        0.1796258511798532,
+        0.15777934270248314,
+        0.14444791347246608,
+        0.11515992684776695
+      ]
+    },
+    "log_odds": {
+      "J_r": [
+        0.06974759449236717,
+        0.12517415786131048,
+        0.17847340556741048,
+        0.2691149079435089
+      ],
+      "U_C": [
+        0.09504955436790109,
+        0.17746628644262852,
+        0.21656038293894267,
+        0.23001684069370198
+      ],
+      "U_F": [
+        0.025301959875533915,
+        0.05229212858131803,
+        0.038086977371532174,
+        -0.039098067249806925
+      ],
+      "independent_max": 8.881784197001252e-16,
+      "omit_J": [
+        0.1909208237907433,
+        0.17244530266776217,
+        0.15467888676572886,
+        0.12446505264036271
+      ]
+    }
+  },
+  "training": {
+    "completed": 64,
+    "logits_digest": "c515f91f62e46dce804895674075c17cc1b65df16834db12fc4b59e1ebd12211",
+    "matching_traces_per_repeat": true,
+    "max_ce_error": 1.7763568394002505e-15,
+    "unique_initializations": 4,
+    "verified_sizes": 252800
+  }
+}
