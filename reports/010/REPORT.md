@@ -1,6 +1,6 @@
 # 第 010 轮 · 同一对图换到远处后，单图删除的读出会怎样变化？
 
-2026-12-20 · MNIST + MLP · [任务书](../../CODEX_NEXT.md) · [近远距离与反例](summary.csv) · [Pearson 分解](projection.csv) · [冻结与核验](checks.json)
+2026-12-20 · MNIST + MLP · [任务书](TASK.md) · [近远距离与反例](summary.csv) · [Pearson 分解](projection.csv) · [冻结与核验](checks.json)
 
 **J = 0.16063，四项预设条件全部通过。受控实验支持删除后排布影响近远差。** 将同一对训练图从相邻位置移到相隔 128 个位置后，分别删除两图所得模型的读出平均更不相似。这个近远差在保序压紧 C 下比在末图补位 F 下更强。主读出为真类 log odds，四次重复覆盖全部 64 次训练。
 

@@ -1,0 +1,414 @@
+{
+  "csv_sha256": {
+    "repeat.csv": "857e9480963f17a96558f26cfbd661aeea2a50d2b24fa8b07c4dc3f27769c715",
+    "summary.csv": "662904edb03cb2369da95bacbe8fe62e863d71ada61f43eb64e74923b703af5e"
+  },
+  "frozen": {
+    "base": "d831768e529ae5104c984b9ebccb5c7fd56d770f",
+    "columns": {
+      "A": {
+        "constant": 2,
+        "nonfinite": 0,
+        "small_nonconstant": 0,
+        "valid": 297
+      },
+      "B": {
+        "constant": 0,
+        "nonfinite": 0,
+        "small_nonconstant": 0,
+        "valid": 299
+      },
+      "excluded": 2,
+      "identical": 0,
+      "neither": 0,
+      "valid": 297
+    },
+    "dattri": "ef50a35e6cdfa358ca104b7655ef15dcb9650afe",
+    "env": {
+      "numpy": "2.5.5",
+      "python": "3.13.4",
+      "scipy": "1.18.1",
+      "torch": "2.6.0+cu126",
+      "torchvision": "0.21.0+cu126"
+    },
+    "files": {
+      "runs/capture002/feature_cos_10/cache.npz": "f74458f836720c50700bc011a6dab7fe405090056757c50f9f96988bf2860b70",
+      "runs/expanded01/trained_10/cache.npz": "f2ae2b11720bd541df85d9ea2c99e44532ffe83305fcb201d8fb931927479871"
+    },
+    "hashes": {
+      "a": "0ad722bc1beb883a5b2e8b02d2ad57311f0f6bb8938379f72f711640b0282bbb",
+      "b": "f4007deb53d4ff76367e56703b12db41a062f130d3954ecf78b6c35fdac2b44f",
+      "base": "d45c0768563faf67e90062dd80981cc1b3521d6d97c94a1364a466eb53d3a52f",
+      "ids": "16b9fcf306dabc03d8174154b8595db86de137d137ebbcf0c13a8967b2dc6025",
+      "mask": "6bee024008fa8ed254450ceb25d6d520a7d2d9e6cc25eb5d73fd2f81a814b1ec",
+      "orders": "d275f65d2f89b94d10e350c78bf6a76b6eb76de465c11f3d3796fb538fee6f2d",
+      "positions": "ee01d2e00159fb34a78d8afa8ea90d802191669fce017d0cbbaa7fa9593b6c2d"
+    },
+    "layout": {
+      "conditions": 480,
+      "overlap010": 0,
+      "panel": "PCG64(11000), two per class",
+      "permutations": "PCG64(11100+r)",
+      "run_order": "r=0..11, ascending ID, C/F",
+      "shared": 0
+    },
+    "metrics": {
+      "EPS": 1e-12,
+      "R": "mean target Var(G_C) / mean target Var(G_F)",
+      "auxiliary": "positive CE",
+      "confirm": "both target delta variance and mean delta SD strictly lower",
+      "ddof": 1,
+      "omissions": "all 12 strictly same side of 1",
+      "primary": "negative true log odds",
+      "reciprocal": true,
+      "score": "A-B",
+      "threshold": 1.5
+    },
+    "panel_scores": [
+      "9eb94b78a7507d23a041d00ac10006288aa3ca969ed549e6fb28a007d5eb5e78",
+      "ac161979eb345932b22615135b26029dd54ddedb89726cdd120445f8be7075a2"
+    ],
+    "previous": "93bae7ff3b6d2cef29b3a93c140b8ef04b0d8963711a6d690df2a371e453bf87",
+    "scripts": {
+      "freeze011.py": "98acfc0c3a427b40f2ff3a5da9685788b672bf9ab68673ffe4784ceb56941432",
+      "metrics011.py": "a4e389650195d4a3ce51d6b8c2257421d3ebf6fc62649c0b62ae765cd4408e2e",
+      "summarize011.py": "5765f55aa985d49e92bf2e1b24c0a7bea0c72b634d012a8ede7dc25800ca3ac4",
+      "test_variance011.py": "47fb5765292c4e203caf98edb7e267b7c4087abc815bdc40f911d9f429f5a644",
+      "train011.py": "fe80a49d51bef3ae0ff8868472d925f4164a3525e7fb674223d42b2818e7bd9d"
+    },
+    "task_sha256": "4eae021e0ac6c1ba9d84d99b35d4f7a45bf80a9e2f77e29cd78a0d0d0ce09291",
+    "tensors": [
+      "2a198cc318a598575d142e0707934f2145e253237afbdfdb74299c6f3fa602e0",
+      "2b6c89a8148da2c8a0eb3c83fae84b71378ebfc34ea34ab983a22caceb2cd03b",
+      "39e5963b133ddeb97e0aa533f44c2c51a2bb4aa4a06cad21eaa01d18664c0b39",
+      "3fbcc395997b0187aaf979226eb0a7c54af155844f400c7a053fe416ed321bdb"
+    ],
+    "train": {
+      "amp": false,
+      "batch": 64,
+      "deterministic": true,
+      "device": "cpu",
+      "dropout": [
+        0.1,
+        0.1
+      ],
+      "epochs": 50,
+      "interop": 1,
+      "loss": "mean CE",
+      "lr": 0.01,
+      "model": "dattri mnist MLP",
+      "momentum": 0.9,
+      "optimizer": "SGD",
+      "precision": "float32",
+      "seed": "21110+r",
+      "shuffle": false,
+      "steps": 3950,
+      "tail": 7,
+      "test": 299,
+      "tf32": false,
+      "threads": 1
+    }
+  },
+  "lock_sha256": "27c225de7d794aa269afbd98c0ad0acdc124a27ee1a28692dff3c7a64c73ca4e",
+  "results": {
+    "CE": {
+      "R": 5.620912432499531,
+      "V_C_minus_F": {
+        "negative": 50,
+        "positive": 247,
+        "tie": 0
+      },
+      "gap": {
+        "V": 0.08683803831550732,
+        "covariance": 0.09376527413136773,
+        "shuffle": -0.006927235815860466
+      },
+      "omit": [
+        5.573614446552838,
+        5.499929160953889,
+        5.159142725073291,
+        5.509259011225441,
+        5.411319516531362,
+        6.396261757540412,
+        5.653635766787764,
+        5.682130644284523,
+        5.787251906231605,
+        5.302567153012465,
+        5.802433589174982,
+        5.747360953288124
+      ],
+      "paired_SE": {
+        "max": 0.6391337366035725,
+        "mean": 0.028734162535383828,
+        "median": 6.011024445116376e-05,
+        "min": 9.693411707194715e-11,
+        "n": 297,
+        "p10": 1.6344422910221507e-07,
+        "p90": 0.05257182121636905
+      },
+      "paired_difference": {
+        "max": 0.5715291915309676,
+        "mean": 7.070490670141858e-05,
+        "median": -1.4334992945434887e-08,
+        "min": -1.2346209167202862,
+        "n": 297,
+        "p10": -0.003415188771178363,
+        "p90": 0.001869146294287308
+      },
+      "pearson": {
+        "excluded": 0,
+        "invalid_by_condition": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "mean_first": {
+          "identity_error": 1.176836406102666e-13,
+          "pearson_error": 2.7755575615628914e-16
+        },
+        "mean_n": 297,
+        "n": 297,
+        "repeat": {
+          "identity_error": 5.1958437552457326e-14,
+          "pearson_error": 4.440892098500626e-16
+        }
+      },
+      "reversals": {
+        "C": {
+          "global_mean": {
+            "both_tie": 0,
+            "n": 66,
+            "one_tie": 0,
+            "opposite": 35,
+            "same": 31
+          },
+          "target": {
+            "both_tie": 0,
+            "n": 19602,
+            "one_tie": 0,
+            "opposite": 9709,
+            "same": 9893
+          }
+        },
+        "CF": {
+          "global_mean": {
+            "both_tie": 0,
+            "n": 12,
+            "one_tie": 0,
+            "opposite": 6,
+            "same": 6
+          },
+          "target": {
+            "both_tie": 0,
+            "n": 3564,
+            "one_tie": 0,
+            "opposite": 1734,
+            "same": 1830
+          }
+        },
+        "F": {
+          "global_mean": {
+            "both_tie": 0,
+            "n": 66,
+            "one_tie": 0,
+            "opposite": 35,
+            "same": 31
+          },
+          "target": {
+            "both_tie": 0,
+            "n": 19602,
+            "one_tie": 0,
+            "opposite": 9791,
+            "same": 9811
+          }
+        }
+      }
+    },
+    "negative_log_odds": {
+      "R": 5.004930654891595,
+      "V_C_minus_F": {
+        "negative": 4,
+        "positive": 293,
+        "tie": 0
+      },
+      "decision": {
+        "lower_variance": "F",
+        "recommend_independent_panel": true
+      },
+      "gap": {
+        "V": 1.245296350091873,
+        "covariance": 1.0622302918666806,
+        "shuffle": 0.18306605822519373
+      },
+      "omit": [
+        4.841108051696029,
+        5.067211453940874,
+        5.105441203384751,
+        5.022627982159274,
+        4.895740568762541,
+        5.070401036106956,
+        5.039775637664693,
+        5.155240609512043,
+        4.934308164015476,
+        4.946395432697137,
+        5.21374479962712,
+        4.785474443614661
+      ],
+      "paired_SE": {
+        "max": 0.7625063239935919,
+        "mean": 0.3619468602222132,
+        "median": 0.3275114158937776,
+        "min": 0.09824049412859384,
+        "n": 297,
+        "p10": 0.21003841127450756,
+        "p90": 0.5711920762502609
+      },
+      "paired_difference": {
+        "max": 1.4256775567481104,
+        "mean": 0.020022394079149693,
+        "median": 0.01001809172337372,
+        "min": -1.3927383837221103,
+        "n": 297,
+        "p10": -0.4412049387174912,
+        "p90": 0.49046012425519964
+      },
+      "pearson": {
+        "excluded": 0,
+        "invalid_by_condition": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "mean_first": {
+          "identity_error": 1.6906268052174767e-13,
+          "pearson_error": 4.440892098500626e-16
+        },
+        "mean_n": 297,
+        "n": 297,
+        "repeat": {
+          "identity_error": 8.276712648580542e-14,
+          "pearson_error": 5.551115123125783e-16
+        }
+      },
+      "reversals": {
+        "C": {
+          "global_mean": {
+            "both_tie": 0,
+            "n": 66,
+            "one_tie": 0,
+            "opposite": 36,
+            "same": 30
+          },
+          "target": {
+            "both_tie": 0,
+            "n": 19602,
+            "one_tie": 0,
+            "opposite": 9775,
+            "same": 9827
+          }
+        },
+        "CF": {
+          "global_mean": {
+            "both_tie": 0,
+            "n": 12,
+            "one_tie": 0,
+            "opposite": 6,
+            "same": 6
+          },
+          "target": {
+            "both_tie": 0,
+            "n": 3564,
+            "one_tie": 0,
+            "opposite": 1781,
+            "same": 1783
+          }
+        },
+        "F": {
+          "global_mean": {
+            "both_tie": 0,
+            "n": 66,
+            "one_tie": 0,
+            "opposite": 36,
+            "same": 30
+          },
+          "target": {
+            "both_tie": 0,
+            "n": 19602,
+            "one_tie": 0,
+            "opposite": 9858,
+            "same": 9744
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "ce_error": 3.552713678800501e-15,
+    "completed": 480,
+    "failures": 0,
+    "fits": 480,
+    "initializations": 12,
+    "logits_digest": "6b3bcdbc09de83ac3596c90075d524bc5c78d6dc38f7ab3faf43559f89cab49b",
+    "pilot_seconds": [
+      3.668113599997014,
+      2.633739500073716,
+      2.60710169991944
+    ],
+    "seconds": 1309.8330356009537,
+    "within_repeat_verified": true
+  }
+}
