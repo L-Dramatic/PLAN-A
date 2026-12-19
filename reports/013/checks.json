@@ -1,0 +1,114 @@
+{
+  "csv_sha256": {
+    "digit_diagnostics.csv": "29f42597ad86cb8f2b283d4a7830488c2799edcf126bf96bdd6988f2b867a75f",
+    "leave_one.csv": "e08e33453ba75c6089c7d9fd442fa60fb3aad08e3401e0b26c0be2e5eaff8546",
+    "split_summary.csv": "4a91ad0e6b74c00499ee3b931bfc06fb167b3d208c702fc3d052a973b06dc8ee",
+    "subsets.csv": "4432a997bf14c774db33fac48f4c0c4aa6e76ebf8cbbb9ce58bd205beffd405c",
+    "summary.csv": "5c2c432f3c9f5fcd641c30daf4ef92fcb2f07d4fde188ee427cbbb3732e27f85"
+  },
+  "digit01_share": {
+    "change": 0.5642310641512741,
+    "net012": 0.8590942348179575
+  },
+  "frozen": {
+    "base": "9ef60af78bb6ed7ffd5fe1e0b14b9f35c11bede6",
+    "env": {
+      "numpy": "2.5.5",
+      "python": "3.13.4",
+      "scipy": "1.18.1",
+      "system": "Windows",
+      "torch": "2.6.0+cu126",
+      "torchvision": "0.21.0+cu126"
+    },
+    "experiments": "c595b7425bfd28ead98d0c22c9de92011928d18f",
+    "input": {
+      "011": {
+        "lock_sha256": "27c225de7d794aa269afbd98c0ad0acdc124a27ee1a28692dff3c7a64c73ca4e",
+        "logits_digest": "6b3bcdbc09de83ac3596c90075d524bc5c78d6dc38f7ab3faf43559f89cab49b",
+        "mask": "6bee024008fa8ed254450ceb25d6d520a7d2d9e6cc25eb5d73fd2f81a814b1ec",
+        "source_sha256": "641609628a361092e81f7896f71f228040c8c7b0e1a27e890676bdd71c04b6b3",
+        "supplement_sha256": "922688e14d5649800c6f2581aba2eb636553dc1c2d9d63921735ea2d1e4aa842"
+      },
+      "012": {
+        "lock_sha256": "1bf9e958bd6896e07ec71d9825bcd4010e77ee03481ad03d993317628206cad2",
+        "logits_digest": "eb174bd5f8343438c3b6808be127f4282a705af3bfc0ae874d77040a349d25b9",
+        "mask": "6bee024008fa8ed254450ceb25d6d520a7d2d9e6cc25eb5d73fd2f81a814b1ec",
+        "source_sha256": "e3d0fe24b1f3f4497cee0c15c78606136e3ab65897550fba7027f1172f6510cf",
+        "supplement_sha256": "1e9740c31e7ceffffdc1cbfbf6773d68d0e39e045ef3ba8cca4f06a7f660bb36"
+      }
+    },
+    "rules": {
+      "analysis": "post hoc; separate panels",
+      "concentration": "top 5/10 absolute mass and minimum count to offset net direction",
+      "digits": "true test digit, 0-1, 2-9, all; 1024 training-class swaps",
+      "gate": "both B6, all 24 omissions and both single scorers per panel strictly positive",
+      "omit": "paired, m=6, validate on all remaining 5",
+      "primary": "B6=U_F-U_C; sign of mean G per target; pooled complementary validation",
+      "readout": "negative true log odds",
+      "sensitivity": [
+        1,
+        3
+      ],
+      "split": "462 paired halves, midpoint and half-gap, Y first and d first",
+      "subsets": "all k=2..12; sample variance; F lower iff C-F positive",
+      "ties": "exact zero; constant prediction zero",
+      "training": 0
+    },
+    "scripts": {
+      "digits013.py": "e997efd287a9cc100da363bf61151ca7b0387e95fd95011e88052d445bb38366",
+      "export_pair_supplement.py": "cc1f3526e433eeab0085c95a66e967554871b530d463a4936a48abfe2f171c9a",
+      "freeze013.py": "9d3dfd1a1bf00a31afe3861bdf586336f69795ba1a4ac0c6ef00af546728bb78",
+      "metrics013.py": "8b1bc63ebb9708ecacc2501af0e447135eb9695097651dc0f320516158441fa0",
+      "summarize013.py": "c72a3f524954255dc523c9850fd7149ff3530ed852022e5b48d3f30b888789b2",
+      "test_offline013.py": "1e3541bea46b4983ac41dfca1ce186cbc7321e9d7202ce3d3125b42429789efe",
+      "verify013.py": "0f440a6d7aa985a14fd6e9d4ae7b6a6a239171c93ec52e28d5d05ccef5f887aa"
+    },
+    "supplement": "90ec5bb5a176682cb3846d793123db62dbbe35b7",
+    "target_order_sha256": "7146adcfe6b6aa2f47f6a7c3f538b28fcf01357f636100bd2455842fdec6d432",
+    "task_sha256": "682d5169a6d0c8b8a905c41e839c037ee9b65f8bb8992adabe300bfc786945bc"
+  },
+  "lock_sha256": "5a1df1d90f861092ef195551645e4887829be371da813ca35bf9584468d2af28",
+  "panels": {
+    "011": {
+      "aggregate_G_regression_only": 0.006839804708823968,
+      "gate": {
+        "leave": false,
+        "passed": false,
+        "primary": true,
+        "score_C": true,
+        "score_F": true
+      },
+      "historical_tables": true,
+      "omit_max": 0.006823618279737646,
+      "omit_min": -0.004481448625049423,
+      "projection_max_error": 7.505107646466058e-14,
+      "records": 480,
+      "score_max_error": 4.0148440128007223e-14,
+      "sign_disagreements": 0,
+      "subset_max_error": 2.6645352591003757e-15,
+      "swaps_max_error": 2.7755575615628914e-16,
+      "weighted_max_error": 9.71445146547012e-17
+    },
+    "012": {
+      "aggregate_G_regression_only": 0.0019878474159086413,
+      "gate": {
+        "leave": false,
+        "passed": false,
+        "primary": false,
+        "score_C": false,
+        "score_F": false
+      },
+      "historical_tables": true,
+      "omit_max": 0.0018980834411944656,
+      "omit_min": -0.009074874495414073,
+      "projection_max_error": 8.18789480661053e-14,
+      "records": 480,
+      "score_max_error": 5.420663917732327e-14,
+      "sign_disagreements": 0,
+      "subset_max_error": 3.3306690738754696e-15,
+      "swaps_max_error": 3.608224830031759e-16,
+      "weighted_max_error": 1.1102230246251565e-16
+    }
+  },
+  "recommend_new_confirmation": false
+}

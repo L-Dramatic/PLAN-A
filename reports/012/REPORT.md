@@ -1,6 +1,6 @@
 # 第 012 轮 · 换一组被删图后，末图补位还能降低评测波动吗？
 
-2026-12-20 · MNIST + MLP · [任务书](../../CODEX_NEXT.md) · [主表](summary.csv) · [逐重复与去一](repeat.csv) · [分数换行](diagnostics.csv) · [检查记录](checks.json)
+2026-12-20 · MNIST + MLP · [任务书](TASK.md) · [主表](summary.csv) · [逐重复与去一](repeat.csv) · [分数换行](diagnostics.csv) · [检查记录](checks.json)
 
 **末图补位 F 的线性方差优势复现了，但第 011 轮的两项 Pearson 优势都反向。** 新面板固定 20 张，每类 2 张，与 011 重合 0 张，与 010 重合 0 张。12 个配对重复 × 20 个身份 × 2 种排布，完成新增训练 480/480 次。主读出为负真类 log odds。299 个探索目标中，训练前有 297 个共同有效目标。
 
