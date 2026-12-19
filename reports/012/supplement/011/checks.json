@@ -1,0 +1,25 @@
+{
+  "analysis": "post_hoc",
+  "csv_sha256": {
+    "by_digit.csv": "b37f91b31b50be86bddc0d2ad4c2ad8fe607f948f6ff77d2b5a21e3db67752c1",
+    "repeat_pairs.csv": "e32f09948d73a80323a5f5098cf8a3d44f689fc23a104664132fd6bccd1a9cc6"
+  },
+  "max_abs_error": {
+    "omit_P": 2.7755575615628914e-17,
+    "omit_R": 1.7763568394002505e-15,
+    "omit_V": 2.220446049250313e-16,
+    "omit_ratio_P": 2.220446049250313e-16,
+    "omit_ratio_V": 1.7763568394002505e-15,
+    "pairs_P": 1.3877787807814457e-17,
+    "pairs_V": 0.0,
+    "weighted_P": 2.7755575615628914e-17,
+    "weighted_V": 0.0
+  },
+  "n_G": 297,
+  "n_d": 297,
+  "pairs_after_omit": 55,
+  "pairs_per_layout": 66,
+  "panel": "011",
+  "readout": "negative_log_odds",
+  "source_sha256": "641609628a361092e81f7896f71f228040c8c7b0e1a27e890676bdd71c04b6b3"
+}
