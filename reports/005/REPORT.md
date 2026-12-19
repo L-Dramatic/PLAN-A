@@ -1,6 +1,6 @@
 # 第 005 轮 · 换一批参考模型，还需要重新选正则化强度吗？
 
-2026-12-20 · MNIST + MLP · [任务书](../../CODEX_NEXT.md) · [主表和留一结果](summary.csv) · [跨组](cross_group.csv) · [同种子直接比较](direct.csv) · [校准](selection.csv) · [成本](costs.csv) · [核验](checks.json)
+2026-12-20 · MNIST + MLP · [任务书](TASK.md) · [主表和留一结果](summary.csv) · [跨组](cross_group.csv) · [同种子直接比较](direct.csv) · [校准](selection.csv) · [成本](costs.csv) · [核验](checks.json)
 
 **在这两批权重和固定投影协议下，A 组常数足够。停止开发逐检查点 DF 选参。** B 组把逐次选出的 DF512 换成固定 λ = 0.0821124447191488 后，三项均在预设预算内。这个判断只用于决定是否继续投入，不能据此宣称统计等效、512 最优或常数可跨任务通用。
 

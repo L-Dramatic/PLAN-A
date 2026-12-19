@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-20 已完成[第 005 轮任务](CODEX_NEXT.md)。见[报告](reports/005/REPORT.md)、[主表](reports/005/summary.csv)、[跨组名单](reports/005/cross_group.csv)、[同种子对照](reports/005/direct.csv)、[校准记录](reports/005/selection.csv)、[成本](reports/005/costs.csv)和[核验摘要](reports/005/checks.json)。
+- 2026-12-20 已完成[第 006 轮任务](CODEX_NEXT.md)。见[实验报告](reports/006/REPORT.md)、[主表](reports/006/summary.csv)、[入选频数](reports/006/frequency.csv)、[四格互换](reports/006/swap.csv)和[核验摘要](reports/006/checks.json)。
+- 两组各四个投影种子的前十入选频数相差至少三次的组合有 1,583 个，涉及 297 / 299 个目标、605 张不同训练图。只换训练图权重 Q 平均换 3.030 张，只换核 K 为 1.886 张，四次留一均为 Q 更敏感。45 个目标方向相反。入样次数差和 Q 差在 5,000 张图上相关为 −0.293，无法单独归因于初始化或训练半集。
+- **保留机制观察，按标准停止前向 Dropout 干预。** 固定 λ 和完整 K，D10 两次将跨组同种子换图从 3.647 张降至 3.462、3.531 张。两次净改善都小于 0.5 张。其余六项条件均通过，LDS 与组内外区分度均有提升。未追加实验，训练 0 次，未使用另外 201 个目标，删除影响 H 未测。
+- 95 项离线测试通过，80 个检查点投影和八套原始分数完全回放。分母 299 / 298 / 111，独立核对 1,888 个字段。四份公开结果在 runs/report006 与 runs/rebuild006 逐字节一致。本机 runs/frozen006、runs/history006、runs/capture006、runs/swap006、runs/forward006、runs/verify006 已保留。按报告末尾 CPU 命令另设输出目录即可复算。
+
+## 第 005 轮
+
+- 2026-12-20 已完成[第 005 轮任务](reports/005/TASK.md)。见[报告](reports/005/REPORT.md)、[主表](reports/005/summary.csv)、[跨组名单](reports/005/cross_group.csv)、[同种子对照](reports/005/direct.csv)、[校准记录](reports/005/selection.csv)、[成本](reports/005/costs.csv)和[核验摘要](reports/005/checks.json)。
 - **本设置停止逐次 DF 选参，结束当前选参问题。** A 的 40 个 λ 的中位数为 0.0821124447191488。B 组 Fixed-A 减 DF512 的平均换图差 −0.003902、LDS 差 −0.0000178、区分度差 +0.009760，三项在预算内。两法和四法分母均为 299 / 298 / 111。B 历史已公开，结论限于本任务的这两组权重，不主张统计等效。
 - B 组两法同种子的前十集合有 1152 / 1196 份完全相同，最差一次 LDS 损失 0.02139。Fixed-A 组内换图 1.304、1.346 张，跨组异种子 3.639 张，同种子 3.647 张。SI 在两组均对网格敏感，细网格下 LDS 差变号，仍未达稳定冲突门槛。若继续，换论文或任务后另定问题。没有追加实验、训练或使用其余 201 个目标，实际删除影响 H 未测。
 - 80 组 X、Z 哈希和 Q 全部通过，A101、B101 的两法回放逐元素一致。75 项离线测试通过，独立核对 499 个字段。用本机 runs/frozen005、runs/capture005 在 runs/release005、runs/confirm005 重建的六份公开文件逐字节一致。再次复算时按报告末尾 CPU 命令指定新输出目录，无需重新采集。
