@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 004 轮实验报告](reports/004/REPORT.md) · [投影稳定性与 LDS](reports/004/summary.csv) · [同目标与互换交集](reports/004/paired.csv) · [核验与停止判断](reports/004/checks.json)
 - [第 003 轮实验报告](reports/003/REPORT.md) · [等量屏蔽](reports/003/summary.csv) · [贡献回放](reports/003/replay.csv) · [覆盖与排名间隔](reports/003/coverage.csv) · [核验摘要](reports/003/checks.json)
 - [第 002 轮实验报告](reports/002/REPORT.md) · [LDS 与交换差](reports/002/summary.csv) · [前十名变化](reports/002/topk.csv) · [方法比较](reports/002/methods.csv)
 - [第 001 轮实验报告](reports/001/REPORT.md) · [结果汇总](reports/001/summary.csv) · [数值稳定性检查](reports/001/stability.csv)

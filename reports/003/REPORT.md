@@ -1,6 +1,6 @@
 # 第 003 轮 · 异常模型的贡献消失后，同类前十名会多换几张？
 
-2026-12-19 · MNIST + MLP · [任务书](../../CODEX_NEXT.md) · [上一轮](../002/REPORT.md) · [主表](summary.csv) · [回放](replay.csv) · [覆盖](coverage.csv) · [核验](checks.json)
+2026-12-19 · MNIST + MLP · [任务书](TASK.md) · [上一轮](../002/REPORT.md) · [主表](summary.csv) · [回放](replay.csv) · [覆盖](coverage.csv) · [核验](checks.json)
 
 **贡献确实消失了。** 在锁定的 dattri 基准入口中，第一组 151 次、第二组 175 次测试梯度异常，清洗后全部变成零向量，投影和乘训练核后仍为零。改用稳定测试公式后，这些位置都恢复了非零贡献。
 
