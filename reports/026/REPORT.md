@@ -2,7 +2,7 @@
 
 **CIFAR-10 主判通过，优势限于这个经验总体。** 固定 m=100、r=5、Q=2,000，T_J 的均分 MSE 对四个对照均满足 Δ 均值加 3SE 严格小于零。最强对照是原校正 T，RMSE 从 0.003472675 降至 0.003341961，绝对下降 0.000130714，相对下降 **3.7641%**。**QNLI 证据不足。** 最强对照 T_F 的 RMSE 为 0.002735277，T_J 为 0.002733048，仅下降 0.000002229（0.0815%），其配对差未越过门槛。两任务各 64 次去一块均未改判。
 
-2026-12-21 · [任务书](../../CODEX_NEXT.md) · [主表](summary.csv) · [逐重复](repeat.csv) · [配对比较](comparison.csv) · [分解](decomposition.csv) · [去一块](leave_one.csv) · [冻结与核验](checks.json)
+2026-12-21 · [任务书](TASK.md) · [主表](summary.csv) · [逐重复](repeat.csv) · [配对比较](comparison.csv) · [分解](decomposition.csv) · [去一块](leave_one.csv) · [冻结与核验](checks.json)
 
 ## 主判和反例
 

@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 027 轮 联合修正跨归因方法检验与整组删一对照](reports/027/REPORT.md) · [主表](reports/027/summary.csv) · [逐重复](reports/027/repeat.csv) · [配对比较](reports/027/comparison.csv) · [分差](reports/027/gaps.csv) · [去一块](reports/027/leave_one.csv) · [核验](reports/027/checks.json)
 - [第 026 轮 共享训练读出下的 Pearson 联合修正](reports/026/REPORT.md) · [主表](reports/026/summary.csv) · [逐重复](reports/026/repeat.csv) · [配对比较](reports/026/comparison.csv) · [风险分解](reports/026/decomposition.csv) · [去一块](reports/026/leave_one.csv) · [冻结与核验](reports/026/checks.json)
 - [第 025 轮 合成真值与校正 Pearson 偏差](reports/025/REPORT.md) · [主表](reports/025/summary.csv) · [冻结预报](reports/025/predictions.csv) · [分块汇总](reports/025/blocks.csv) · [去一块](reports/025/leave_one.csv) · [副本差](reports/025/differences.csv) · [候选指标](reports/025/methods.csv) · [配对误差](reports/025/comparison.csv) · [核验](reports/025/checks.json)
 - [第 024 轮 QNLI 全部 400 个子集的三种预测](reports/024/REPORT.md) · [主表](reports/024/summary.csv) · [逐片与复用](reports/024/repeat.csv) · [诊断](reports/024/diagnostics.csv) · [连续分组](reports/024/batches.csv) · [同步去一](reports/024/leave_one.csv) · [冻结、配对和重抽](reports/024/checks.json)

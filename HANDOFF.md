@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-21 完成[第 026 轮](CODEX_NEXT.md)。见[报告](reports/026/REPORT.md)、[主表](reports/026/summary.csv)、[逐重复](reports/026/repeat.csv)、[配对比较](reports/026/comparison.csv)、[分解](reports/026/decomposition.csv)、[同步去块](reports/026/leave_one.csv)和[冻结核验](reports/026/checks.json)。
+- 2026-12-21 完成[第 027 轮](CODEX_NEXT.md)。见[报告](reports/027/REPORT.md)、[主表](reports/027/summary.csv)、[逐重复](reports/027/repeat.csv)、[配对比较与分解](reports/027/comparison.csv)、[分差](reports/027/gaps.csv)、[去一块](reports/027/leave_one.csv)与[核验](reports/027/checks.json)。
+- **跨方法统一优势证据不足**。同一 CIFAR-10 库，m=100、r=5、Q=2,000，共享 2,048 次重抽。主判 7/10 通过，3 项证据不足。相对最强对照 T_JK，T_J 的 SOURCE 均分 RMSE 低 0.05321%，EK-FAC 高 0.02384%，均未过线。EK-FAC 对 T_beta 也未过线。TRAK-10 单列通过，较 T_JK 降 0.34095%。64 次同步去块均未改判。
+- T_J 相对 T_JK 降低了共同偏移项，合并分差 RMSE 却高 0.01653%。全部排序均为 P > S > E，无法区分排名可靠性。026 事后查询数分析仅见本轮报告，不改旧判，020、024 仍为 stop。
+- 新增训练、归因重算、下载与付费均为零。9 项合成验收、双导出与独立复算通过。用 `python -I -S -B tools/summarize027.py` 复核。保留 runs/report027、runs/rebuild027 与历史锁。已停止，等待下一步分析，未启动 028。
+
+## 第 026 轮
+
+- 2026-12-21 完成[第 026 轮](reports/026/TASK.md)。见[报告](reports/026/REPORT.md)、[主表](reports/026/summary.csv)、[逐重复](reports/026/repeat.csv)、[配对比较](reports/026/comparison.csv)、[分解](reports/026/decomposition.csv)、[同步去块](reports/026/leave_one.csv)和[冻结核验](reports/026/checks.json)。
 - **CIFAR-10 主判通过，QNLI 证据不足。** m=100、r=5、Q=2,000，经验总体均分 RMSE 对最强对照分别下降 3.7641%（T）和 0.0815%（T_F）。CIFAR-10 的四项差均值加 3SE 都为负，但对 T 仍有 938/2,048 次误差更大。QNLI 对 T_F 未过线。各 64 次去一块均未改判。两库原评分 T 的噪声组偏差均同号，未见组间系统抵消。结论限当前库的平均 Pearson。
 - 两库各 2,048 次，预测先封存再评测。新增训练、归因重算、下载和付费均为零。9 项验收、双导出、公开复算通过。执行 `python -I -S -B tools/summarize026.py` 复核。保留 runs/report026、runs/rebuild026 及旧锁。025、023 原判保留，020、024 仍为 stop。已停止，未启动 027。
 

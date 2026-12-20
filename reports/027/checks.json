@@ -1,0 +1,295 @@
+{
+  "csv_sha256": {
+    "comparison.csv": "46a141a4728fe23469ea7dc52af4e26a497ed9637d20e9241885980af5dbc85a",
+    "gaps.csv": "ecfe47b9b42aa1af7da78ca39c993c5291be705b16ef8a9100de65190b9a3a67",
+    "leave_one.csv": "bb15c62eaa03af55bf74f189a989ccac0c157f8b73111574a34700e705c90fd3",
+    "repeat.csv": "ce022f90043107f351ffe48c743818b02e4a66db5f380ab616bdf07783f5e22c",
+    "summary.csv": "df387c720a6fc1b493d421c1be4fc230b67034f02e8a2be33c0fd566e8f7634a"
+  },
+  "decision_sha256": "66370f5fc0ac02da8487547a1cf3e56342924d475b64976a9412b5fc5d9fc5be",
+  "frozen": {
+    "attributes": [
+      "S",
+      "E",
+      "P"
+    ],
+    "budget": {
+      "B": 2048,
+      "Q": 2000,
+      "attribution": 0,
+      "banks": 1,
+      "chunk": 32,
+      "downloads": 0,
+      "m": 100,
+      "paid": 0,
+      "r": 5,
+      "score_calls": 6144,
+      "training": 0
+    },
+    "data": "8aabc7644540c272f5c10d88df608de6774a0657",
+    "diagnostics": "P and mean of three squared gaps G separate. simultaneous leave one block of 32, common offset, raw JK. no rescue",
+    "environment": {
+      "device": "CPU",
+      "numpy": "2.3.5",
+      "python": "3.13.4",
+      "scipy": "1.16.3",
+      "system": "Windows",
+      "threads": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "export": "UTF8 LF shortest roundtrip CSV, NA if unavailable. summary,repeat,comparison,gaps,leave_one,checks.json",
+    "failure": "incomplete affected items on missing/nonfinite or mismatch. no redraw or drop. missing P does not affect S E. all pairs needed for G",
+    "history": {
+      "reports/026/TASK.md": "9cb932ec0468e86a0fce78e305bb2e7e2725b31b8d3c78024a1a281cf50f156e",
+      "reports/026/checks.json": "843f252587c6d994693ba2557c29d672b71ecf87ff87f03cd7e2f87566a2a4fb",
+      "reports/026/decomposition.csv": "7b8bb62b084736300aed42bbb98c0b0a43a0e8dc6b8d369336da88db62a35d0c",
+      "reports/026/repeat.csv": "21533d06ec04b89bd5cdb5fa732a0a110a9020e1c18d192b7333d6bda1fd7cab",
+      "reports/026/summary.csv": "905d57a3ed64973fdb054b15f7b023e1ce6bac81d9c938b6f61818c2a537eca5",
+      "tools/score025.py": "6719f08d95ef9b07f26f369594b3d7006e2751af8094161788f4cc37cf466685"
+    },
+    "inputs": {
+      "report015/cifar10/pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+      "report015/cifar10/pool_tda_ekfac.npz": "596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3",
+      "report016/pool_tda_trak10.npz": "f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c",
+      "report017/pool_tda_source_L3.npz": "eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2"
+    },
+    "methods": [
+      "T",
+      "T_F",
+      "T_beta",
+      "T_L",
+      "T_JK",
+      "T_J"
+    ],
+    "plan": "2cd229cdcf303725e2da77d0a69df2540d419370844555c0f7f8d9d2d33a9fce",
+    "prior": "historical bank and published 026 known, no formal 027 results seen before freeze",
+    "rng": "int64 default_rng([27,0,b,0]) M draws, [27,0,b,1] M x r draws, replacement, shared Q S E P",
+    "rule": "S and E paired squared mean error TJ minus each control incl clipped JK. all 10 upper<0 retain, any lower>0 stop, else insufficient. +/-3 sample SE",
+    "scripts": {
+      "evaluate027.py": "d8f01e005d5b770b3eed31447125540300822321a38260293e8bd441148823bc",
+      "freeze027.py": "cc41b16d28ed776999004f4d6efe6977a81de18de31e2dc02c18de9ce0fa1458",
+      "metrics027.py": "cb4734f18aca0214c5884bd3f77aaa85c88f48968fbde6067a184debf17f5fd9",
+      "predict027.py": "a4e65ddb6ebda6c41d3ae6e8ab95ebc9e9ff2f68875aac36697015a53e6a8dd6",
+      "summarize027.py": "2a22bb55fdf62d710bbc36080607884fa0755331c245663d9a6b6791d462bf54",
+      "test_shared027.py": "f0627812f3181853d1b875c9e6381a09070a044ec9c31ca51afef92f01db3e6d"
+    },
+    "source": "3cccdeab679bbcd5597ddecfb5be3ec04904e1c7",
+    "stamps": {
+      "cifar10": {
+        "M": 300,
+        "Q": 2000,
+        "R": 40,
+        "alpha": 0.5,
+        "code_version": "corrected-lds-0.1.0",
+        "dataset": "cifar10",
+        "n": 50000,
+        "query_hash": "72eeeba5111be6e3",
+        "train_hash": "0c79d6744e51f344"
+      }
+    },
+    "target": "Pearson across all 300 subsets with unadjusted mean Y over 40 copies, then mean over Q",
+    "task_sha256": "94f8cc78a7d5bf48eeedc964fe4d197266377bb3ca38fc7e256be36519f4a5a7",
+    "tests_sha256": "28c4eb67c4e77acc3a9d199ae234cffa4eb911ecf1a28f01d8763ebff3fd9ddb",
+    "unit": 0,
+    "upstream": {
+      "banks-manifest.json": "9f658c27a202ce8ee4628ce3de186cdcb1ef2193cd9698d982a690e10e9fc34c",
+      "docs/hf-dataset-card.md": "de06acdea12c5eb48c20654e33c6f63bebe270c334f7bd0810496fd6b71a4cc1",
+      "paper/plotdata/fig2.json": "b1db508db29dd10253ce697e343e4e8d92e065891c9eb8c3c5392e80361ecc85"
+    }
+  },
+  "inputs": {
+    "available": [
+      "S",
+      "E",
+      "P"
+    ],
+    "dtype": "float64",
+    "failed": {},
+    "files": {
+      "report015/cifar10/pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+      "report015/cifar10/pool_tda_ekfac.npz": "596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3",
+      "report016/pool_tda_trak10.npz": "f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c",
+      "report017/pool_tda_source_L3.npz": "eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2"
+    },
+    "finite": true,
+    "lock": "c6105d40ec219d0e0845fe5433b854eff8d815ddf7bba24065d6d54a853f4b1e",
+    "matched": true,
+    "member": 0,
+    "seed_mode": "nested",
+    "shape": [
+      40,
+      300,
+      2000
+    ],
+    "stamp": {
+      "M": 300,
+      "Q": 2000,
+      "R": 40,
+      "alpha": 0.5,
+      "code_version": "corrected-lds-0.1.0",
+      "dataset": "cifar10",
+      "n": 50000,
+      "query_hash": "72eeeba5111be6e3",
+      "train_hash": "0c79d6744e51f344"
+    },
+    "subset_sha16": "5a80022843ba3099",
+    "units": {
+      "E": [
+        "ekfac",
+        "single-member",
+        1,
+        30
+      ],
+      "P": [
+        "trak10",
+        "separated-avg-eq15",
+        10,
+        50
+      ],
+      "S": [
+        "source_L3",
+        "single-trajectory",
+        1,
+        30
+      ]
+    }
+  },
+  "lock_sha256": "c6105d40ec219d0e0845fe5433b854eff8d815ddf7bba24065d6d54a853f4b1e",
+  "public": {
+    "changes": {
+      "E": 0,
+      "G": 0,
+      "P": 0,
+      "S": 0,
+      "primary": 0
+    },
+    "identity": 5.421010862427522e-20,
+    "max_abs": 4.440892098500626e-16,
+    "max_pct": 1.496580637194711e-13,
+    "tests": 244549,
+    "verdicts": {
+      "E": "insufficient",
+      "G": "insufficient",
+      "P": "retain",
+      "S": "insufficient",
+      "primary": "insufficient"
+    }
+  },
+  "result": {
+    "audits": {
+      "E": {
+        "first": {
+          "clipped": 7.105427357601002e-15,
+          "drop": 2.7755575615628914e-16,
+          "original": 6.661338147750939e-16,
+          "raw": 7.105427357601002e-15
+        },
+        "jk_bytes": 13033592,
+        "jk_ns": 17195527500,
+        "last": {
+          "clipped": 3.552713678800501e-15,
+          "drop": 1.3877787807814457e-16,
+          "original": 4.996003610813204e-16,
+          "raw": 3.552713678800501e-15
+        },
+        "score_bytes": 244288,
+        "score_ns": 260404500
+      },
+      "P": {
+        "first": {
+          "clipped": 1.4210854715202004e-14,
+          "drop": 4.440892098500626e-16,
+          "original": 7.771561172376096e-16,
+          "raw": 1.4210854715202004e-14
+        },
+        "jk_bytes": 13033616,
+        "jk_ns": 17056682600,
+        "last": {
+          "clipped": 2.1316282072803006e-14,
+          "drop": 4.440892098500626e-16,
+          "original": 7.771561172376096e-16,
+          "raw": 2.1316282072803006e-14
+        },
+        "score_bytes": 244288,
+        "score_ns": 255040500
+      },
+      "S": {
+        "first": {
+          "clipped": 7.105427357601002e-15,
+          "drop": 3.3306690738754696e-16,
+          "original": 6.106226635438361e-16,
+          "raw": 7.105427357601002e-15
+        },
+        "jk_bytes": 13034040,
+        "jk_ns": 17682964000,
+        "last": {
+          "clipped": 3.552713678800501e-14,
+          "drop": 5.551115123125783e-16,
+          "original": 6.106226635438361e-16,
+          "raw": 3.552713678800501e-14
+        },
+        "score_bytes": 244350,
+        "score_ns": 289759900
+      }
+    },
+    "changes": {
+      "E": 0,
+      "G": 0,
+      "P": 0,
+      "S": 0,
+      "primary": 0
+    },
+    "identity": 9.147955830346444e-20,
+    "sealed": {
+      "chunks": "f7dc48011d6d9b7508c65e538a8035a761703f1008a9cf2eea7a570161258f0e",
+      "inputs": "a5d42386e885dffc6f4b5b5240089a826af8ea4ee280771df38c6d7d90e1e32f",
+      "seconds": 79.65377210034057
+    },
+    "target": {
+      "E": {
+        "max_abs": 6.106226635438361e-16,
+        "mean": 0.13901150877908175
+      },
+      "P": {
+        "max_abs": 7.216449660063518e-16,
+        "mean": 0.2540725087412649
+      },
+      "S": {
+        "max_abs": 7.771561172376096e-16,
+        "mean": 0.18819836131572765
+      }
+    },
+    "target_sha256": "86a82c2d153ca0abed97ef53da6bbf3605b2971389f908e8e1e67faa627d7252",
+    "verdicts": {
+      "E": "insufficient",
+      "G": "insufficient",
+      "P": "retain",
+      "S": "insufficient",
+      "primary": "insufficient"
+    }
+  },
+  "tests": {
+    "passed": [
+      "test_checkpoint_rebuild",
+      "test_direct_clips_floor",
+      "test_gaps",
+      "test_isolation",
+      "test_mismatch",
+      "test_query_subsets",
+      "test_replacement",
+      "test_threshold_and_se",
+      "test_zero_noise_variance"
+    ],
+    "scripts": {
+      "evaluate027.py": "d8f01e005d5b770b3eed31447125540300822321a38260293e8bd441148823bc",
+      "freeze027.py": "cc41b16d28ed776999004f4d6efe6977a81de18de31e2dc02c18de9ce0fa1458",
+      "metrics027.py": "cb4734f18aca0214c5884bd3f77aaa85c88f48968fbde6067a184debf17f5fd9",
+      "predict027.py": "a4e65ddb6ebda6c41d3ae6e8ab95ebc9e9ff2f68875aac36697015a53e6a8dd6",
+      "summarize027.py": "2a22bb55fdf62d710bbc36080607884fa0755331c245663d9a6b6791d462bf54",
+      "test_shared027.py": "f0627812f3181853d1b875c9e6381a09070a044ec9c31ca51afef92f01db3e6d"
+    }
+  }
+}
