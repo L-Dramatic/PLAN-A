@@ -1,99 +1,94 @@
-# PLAN-A 第 016 轮 · 校正倍数能从 EK-FAC 用到 TRAK-10 吗？
+# PLAN-A 第 017 轮 · 换成 SOURCE 后，借用 EK-FAC 的校准信息还有用吗？
 
-本任务在用户交给本地 Codex 后执行。在 [L-Dramatic/PLAN-A](https://github.com/L-Dramatic/PLAN-A) 继续，先读 AGENTS、HANDOFF 和 [015 报告](https://github.com/L-Dramatic/PLAN-A/blob/850bdf4548a690c3c4004a82e12df8a3dc03b1ed/reports/015/REPORT.md)。本轮只做一次跨方法检验和解释所需的公式核对。**不要重训模型、重算训练数据归因、改抽样、挑选成员、扩大配置或打开旧 MNIST 留出集。**
+用户把本任务交给本地 Codex 后执行。沿用 [PLAN-A](https://github.com/L-Dramatic/PLAN-A) 的 AGENTS 与交接规范。只用已有训练结果，CPU，新增训练与重算归因均为 0。最多新增一份作者公开预测缓存。不得使用付费资源、旧 MNIST 数据或 201 个留出目标，不自动开始 018。
 
-## 1. 为什么做这一步
+## 1. 观察与新问题
 
-从 [015 逐重复表](https://github.com/L-Dramatic/PLAN-A/blob/850bdf4548a690c3c4004a82e12df8a3dc03b1ed/reports/015/repeat.csv) 事后发现，EK-FAC 在两条流中，校正后与校正前的最终 LDS 分数之比均值分别为 1.308662、1.308995，样本标准差为 0.003076、0.002964。下文 N 为普通 Spearman LDS，C 为作者的完整校正结果。最终比值 C/N 包括好几个计算步骤，不等于内部噪声校正因子。
+[016 报告](https://github.com/L-Dramatic/PLAN-A/blob/a9b7354089903a0af181b5ae2bd7df83aab1665d/reports/016/REPORT.md) 已按原标准保留固定倍率。以下是看过 016 后补做的探索，不能改动原判断。
 
-对同一 b 把两条流的估计相减，参考值被消去。200 对中有 185 对满足 |C₀−C₁| > |N₀−N₁|。两次抽样之差的均方根从 0.00412385 变成 0.00548041，后者除以事后观察值 1.309 得 0.00418672。这里只是数值尺度诊断，不能把除回去视为改善。先只读旧公开表独立核对本段。
+设 N 为 ordinary Spearman LDS，C 为作者的完整校正结果，R 为另外 20 个种子、全部 300 个训练子集上计算的校正参考分数。下标 E、T、S 分别表示 EK-FAC、TRAK-10 和 SOURCE。第 015 轮 E 的流 0 可以给出两个不同的倍率。
 
-**本轮唯一主要问题**　只用 EK-FAC 已知的一个常数，能否在同一评测库、同一抽样下近似 TRAK-10 的完整校正分数？如果不能，差距主要出现在哪一步？这里检验近似误差，不宣布归因方法赢家，也不开发新算法。
+| 标定方式 | 倍率 | 流 0 对 T 公式的 RMSE | 流 1 对 T 公式的 RMSE | 流 0 对 T 参考的 RMSE | 流 1 对 T 参考的 RMSE |
+|---|---:|---:|---:|---:|---:|
+| mean(C_E) / mean(N_E) | 1.3086694809972839 | 0.00042801 | 0.00041968 | 0.00328187 | 0.00331443 |
+| mean(R_E) / mean(N_E) | 1.2999454879371986 | 0.00169713 | 0.00170777 | 0.00254880 | 0.00251184 |
 
-## 2. 在读取 TRAK-10 的分数前锁定
+第二个倍率离完整校正结果更远，离高预算参考值更近。但跨划分反复使用同一训练库，且高预算 E 信息有成本。新一轮只问一件事，**换用未在 PLAN-A 015/016 中评测的 SOURCE，并在每次划分内彻底分开校准、估计、参考三组训练种子后，借用 E 的校准能否比 SOURCE 自身完整校正更接近其高预算参考？**
 
-1. 检查仓库、分支和远端，保留用户修改。015 实验提交为 `850bdf4548a690c3c4004a82e12df8a3dc03b1ed`，其后 `9a9865d` 同步对话。允许后续正常提交。015 根任务 Git 原始字节 SHA-256 为 `2d854bbdeb0ed8f7fff6b1cc6b7fddbcf5dd6ee5b6c95f9ba1ae797fcabc2608`，核对后归档到 `reports/015/TASK.md` 并修正报告链接，再替换根任务。若根任务已更新或遇到冲突，保留原件，另存不冲突的任务副本并记录。注意旧脚本若读取根任务哈希，在隔离快照中复查，不改历史统计。
-2. 核对 015 的 `checks.json` SHA-256 为 `97b54ab6667e41b00a4eaaaa887b123b753369275c0ee41ee43986af1e5bcc71`。核对脚本和三表哈希，运行 `python -B tools/summarize015.py` 和 015 的测试。复用本机 .venv015、源代码、训练读出库及 EK-FAC 缓存。脚本、断点、输出用独立的 016 文件名和目录，旧文件只读。
-3. 冻结普通分数的倍率 **k = mean(C_E, 流0) / mean(N_E, 流0) = 1.3086694809972839**，E 表示 EK-FAC。用 015 流 0 的 200 个标量复算并核对到 1e−12。两流后续一律用这个 k。不能改用平均比值、拟合截距、换标定流、按新结果调整 k 或换成 1.309。
-4. 固定 CIFAR-10 / ResNet-9、m=100、R=5、CLIP=2、原 2,000 个查询、两流各 b=0…199。复用 015 的 setup 和 split，核对两份抽样摘要与参考侧重合规则。模型 E 用 EK-FAC 的 [0]。唯一新增 T 用 TRAK-10 的 [0]，即一个由十个特征成员构成的 TRAK-10 归因单元，不能平均十个归因单元。两者归因训练成本不同。
-5. 写入带哈希的运行前记录，包含任务、环境、代码、常数、预算、划分、判读规则和预期输入哈希。此前 015 未检验此 TRAK-10 配置，但两法共享评测读出和抽样，不能称完全独立的外部验证。
+## 2. 先固定历史、输入和规则
 
-## 3. 数据和计算边界
+- 检查分支、远端、未提交修改和既有断点。016 实验提交 `a9b7354089903a0af181b5ae2bd7df83aab1665d`，随后 `eef5622` 同步对话。允许后续正常提交。先核对旧任务 Git 原始字节 SHA-256 为 `4d8f2e9290e69c9e57b6e2f9984675390d2640fab62550ca0b1ef571692f831d`，按字节归档至 reports/016/TASK.md 并更新报告链接，再替换根任务。若冲突，保留原件，另存本轮任务到未占用路径并记录。不得改历史结果。
+- 核对 016 的 checks.json SHA-256 为 `3571b18815d2c3717d10db935d35bc797f212498f83a8c7f873ebdecf2f140f3`，核对 015/016 的任务、脚本、逐重复表和校验信息。独立运行两轮公开复核及本轮相关测试。用附录 A 复原上表。用新的 tools/*017.py、runs/report017 和 reports/017，不覆盖旧文件。
+- 固定 [作者代码](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7) 与 [数据清单](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/banks-manifest.json)。沿用 015 独立环境、cifar10/pool.npz、pool_tda_ekfac.npz，先查本地哈希。唯一新增项为 `cifar10/pool_tda_source_L3.npz`，SHA-256 为 `eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2`。只取该文件，数据提交 `8aabc7644540c272f5c10d88df608de6774a0657`。不得全库下载。
+- 在查看 SOURCE 数值前写入冻结记录，绑定代码、任务、环境、数据、两流抽样哈希、预算与判定。用作者 load_pool、load_pool_tda、predictions_tda 各选 [0]，核对 CIFAR-10、子集顺序、训练与查询摘要、成员元数据及数值。E、S 预测均为 (300,2000)，共享的训练读出为 (40,300,2000)。只使用预定单元，若标签与预期不同，先查作者保存逻辑，无证据不得更换文件或成员。若有输入无法获得，完成可做的核验，其他记未测。
 
-- 继续用 [作者固定代码](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7) 与 [数据清单](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/banks-manifest.json)。数据版本为 `8aabc7644540c272f5c10d88df608de6774a0657`。检查本地已有文件，可以按原哈希恢复缺失的 015 两个输入。**唯一新增缓存为 cifar10/pool_tda_trak10.npz**，SHA-256 为 `f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c`。按 015 的官方 download 和 SHA-256 校验方式单文件获取。禁用全库下载、付费服务和训练。
-- 复用作者 load_pool、load_pool_tda、predictions_tda(pool, tda, [0])。核对数据、训练和查询顺序、子集摘要、方法和成员元数据。两法 g 均应为 (300,2000)，读出为 (40,300,2000)。固定版本不改源码。缓存不可得时，完成可做的 E 分解和旧表核验，其余记未测，不能换方法填空。
-- 只在 015 的 400 组既有输入上计算 E 和 T 的必要统计。每组的两种方法及两种估计都使用完全相同的 100 个子集和 5 个种子。E 的 N、C 须逐行对回 015 公共表。T 用原作者流程在每个 b 的参考侧 20 个种子、全部 300 个子集上算一次校正参考 R_T，共 200 次，复用于两流。不得使用 E 的参考值代替 T 的参考值。参考与估计的种子不重叠，子集允许重合。只保存本地标量断点，支持输入绑定和中断续算。
-- 用 [作者估计函数](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L65-L78) 作数值对照。在原 seed_noise(pool) 上下文中执行。E 逐行核对旧输出，T 核对作者原函数输出。每条流和方法都报最大绝对差，容差 1e−10。若不一致先查实现，仍有差异则交付故障定位，不能用错位结果作研究判断。
+## 3. 一个目标配置，逐行隔离校准种子
 
-## 4. 一个主检验，两个解释步骤
+继续用 015 的两条流，各 b = 0…199。每次复用 015 的 20 个参考种子 R、100 个子集 m 和 5 个估计种子 I，剩余 15 个种子 G 专供校准。每行检查三组两两不交且覆盖 40 个种子。训练子集和 2,000 个查询仍共享，跨 b 和跨流的种子会复用。禁止把 400 行视为独立训练重复。
 
-### 主检验
+使用 [作者单点估计函数](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L65-L78)，沿用 seed_noise(pool)、nested / stacked、CLIP=2、float64、无查询筛除。下文“完整校正”指 corrected，“普通”指 naive。仅在每行固定的抽样内计算下列量。
 
-每条流单独用 200 个 b 计算下式，RMS(x) 为各 b 平方均值的平方根。
+1. **参考端**　用 S 在 R 的 20 个种子和全部 300 个子集上得到 R_S。相同 b 两流参考一致，只算 200 次。只在评分时使用 R_S，不参与任何系数确定。
+2. **估计端**　用 S 在 I 的 5 个种子和 m 的 100 个子集上得到 N_S、C_S。每个量两流共 400 次。
+3. **校准端**　用 E 在 G 的 15 个种子和全部 300 个子集上算一次完整校正 L。按附录 B 打乱后的 G 连续切成三组各 5 个，H 切成三组各 100 个子集。取三组种子与三组子集的全部 3×3 个组合，各算一次 E 普通分数，等权平均为 M。每个组合都是 5×100。令 K = L/M，预测 Q = K × N_S。每行独立计算 K，禁用跨行均值和 S 的信息。若 |M| ≤ 1e−12 或非有限则记无效，保留该行和原因，不截断、不换组。
+4. **校准信息对照**　用校准端同一份 G 的训练读出构造一个无需 E 归因分数的噪声对照。按作者 [fig2.py](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/fig2.py#L69-L77) 的逻辑，取校准读出逐查询的种子方差估计 h（每个子集沿 15 个种子求 ddof=1 方差再沿 300 个子集平均），v 为种子平均读出跨子集 ddof=1 方差。求 lambda = nanmedian(h / (v − h/15))，按作者 _corrected_core 令 |v−h/15| < 1e−12 的位置为 NaN，记录数量及非正分母数。算 W = sqrt(1+lambda/5) × N_S。这是本项目将 Pearson 衰减倍率直接用于 Spearman 的粗略对照，不声称等同作者公式。不利用参考端拟合 lambda。无定义时报告，不用其他估计替换。
+5. **两项历史对照**　另列 1.3086694809972839 × N_S 与 1.2999454879371986 × N_S。二者来自旧库的跨行汇总，可能包含当行参考种子的信息，只作背景，不得充当隔离后的主结果。
 
-- 固定倍率预测 P = k × N_T。主量 A = RMS(P − C_T)，衡量用 E 的常数预测 T 完整校正的偏差大小。
-- 比较量 B = RMS(C_T − R_T)，表示原校正对其自身参考值的误差。另报 D = RMS(C_T − N_T)，表示整次校正的改动大小。列出 N_T、C_T、P 对 R_T 的 bias、样本标准差和 RMSE。报告 P−C_T 的均值、样本标准差、绝对值 P50/P90/最大值，保留反向重复。核对 C_T−C_E = k(N_T−N_E) + (C_T−kN_T) − (C_E−kN_E)。
-- 本轮资源判断预先约定为两流各 200 对都有效且 A < B 和 A < D 同时成立，才把固定倍率保留为后续应比较的简单基线。否则记录是哪一侧未通过，不换系数、不改门槛。这个标准只决定是否值得保留对照，不能当作统计等效、相对真值更准、节省成本或方法获胜的证据。分母缺失时不作通过判断。
+校准每行最多一次 L 和九次普通估计，400 行均从缓存计算。参考与估计按上述次数执行。报告各阶段实际耗时、读取的已有结果数和去重后的资源占用。每行估计端用 500 个训练结果，校准端另用 4,500 个训练结果，九格复用同一份校准数据。参考端用 6,000 个已有训练结果，仅作评估。**新增训练为零不表示 Q 与 C_S 成本相同。**
 
-### 解释一　秩校正和噪声校正分别改变了多少
+## 4. 判读与公开交付
 
-每法每个 b 输出 N、平均 Kendall tau-a 的 Tauk、经有限子集去偏的 U、普通 Pearson 的查询均值 rho、校正 Pearson 的查询均值 theta、噪声因子 F 和最终 C。用 float64。按作者实现先在每个查询上沿子集计算，再做查询平均。令 m = 100。
+- 首先分流计算 RMSE(Q,R_S) 减 RMSE(C_S,R_S)。两条流各 200 对有效且差均为负，才保留“额外校准能迁移到 SOURCE”的研究线索。任一流未改善则停止推广，不能用旧固定倍率替换主结果。数据缺失先查实现，无法补齐记未完成，不能按结果删行。
+- 比较 Q 与 W 在完全相同校准信息预算下的误差。若 Q 未能两流都优于 W，不主张 E 的归因信息本身有额外价值。无论方向如何，都不宣称节约训练、恢复真值、外部验证成功或提高归因排名准确率。
+- 每流报告 N_S、C_S、Q、W 和两个历史对照相对 R_S 的 bias、样本标准差、RMSE，另列相对 C_S 的 RMS 距离。给出 Q 对 C_S 及 W 的绝对误差更小、更大、持平次数，阈值 1e−12。报告 K 的均值、样本标准差、P10/P50/P90、未定义情况与反例。不得借结果重选组数或倍率。
+- 将每流每 b 的跨查询汇总标量、九个 E 子估计、L、M、K、lambda、各预测、参考、异常计数及有效标记放入 repeat.csv。逐行复算 Q，按 b 核对参考一致性。另交 summary.csv、checks.json、REPORT.md，写明来源与许可、失败记录、冻结信息、Windows 复算命令和停止判断。独立脚本仅凭公开表能复算主判定和对照。测试应覆盖三侧交集、九格覆盖、错误哈希、退化分母、无效与重复行、参考值改变不得影响 K 或 W，核对断点与二次导出一致。
+- 原始缓存、下标、单查询数据、凭证、原始聊天和个人路径留在本机。遵循 AGENTS 更新 README、HANDOFF，按授权脱敏提交推送并核对远端。完成即停。
 
-```text
-U = ((m + 1) × N − 3 × Tauk) / (m − 2)
-F = theta / rho                     若 |rho| ≤ 1e−12，沿用作者回退值 1 并计数
-H(x) = 2 sin(π × clip(x,−1,1) / 6)
-J(x) = 6 arcsin(clip(x,−1,1) / 2) / π
-C = J(F × H(U))
-```
-
-将 T 自身的因子换成同一次抽样的 E 因子，得到 S = J(F_E × H(U_T))。比较 RMS(S − C_T) 与 A，并核对 C_T−P = (C_T−S)+(S−P)。分别报告两部分均值、方差和协方差，不把 RMS 直接相加。这个替换只作解释，不能回头改主判据或宣称更便宜。同步报告 U−N、C−U 的分布。
-
-### 解释二　同一组训练读出为何可能产生不同的噪声因子
-
-对每次抽样，v_q 是种子均值读出沿子集的样本方差，h_q 是各子集跨种子样本方差的平均再除以 5。两法共用这两项。p_q 是对应方法的普通逐查询 Pearson。按作者分母下限定义
-
-```text
-a_q = sqrt(v_q / max(v_q − h_q, v_q / 4))
-l_q = clip(a_q × p_q, −1, 1) − a_q × p_q
-theta = mean(a) × rho + Cov_pop(a,p) + mean(l)
-```
-
-协方差按查询数作分母。先核对逐查询的校正 Pearson，再核对上式。这个等式可直接看出两法共享的是 mean(a)，各自与放大系数的协方差、裁剪项可能不同。报告 mean(a)、Cov_pop(a,p)、mean(l)、分母触底数、相关系数被裁剪数。只在 rho 有效且未触发回退时才除以它解释 F。遇到零方差、常量列、非有限数，严格保留原函数行为，额外分解不可定义则标为 NA 并报数，不改动原聚合分母，不作逐查询筛选。
-
-## 5. 交付和停止
-
-- 在 reports/016 交付 REPORT.md、summary.csv、repeat.csv、checks.json 和必要的可复现脚本与测试。主表按流列出主判定与依据，再列解释项。逐重复表每行一个 stream,b，完整时 400 行，含 E/T 两套跨查询汇总标量、R_T、P、S、有效状态、异常计数和 E/T 配对核对结果。不要公开具体种子、掩码、训练图片编号、逐查询向量或私有路径。
-- 独立公开复算只依赖公开表，不需下载训练库。重建主结果、两条流的分解、k 以及 015 对照，记录误差。测试覆盖固定倍率、相同因子、不同协方差、分母触底、裁剪、回退、缺失和配对错位。核对两次由断点导出 CSV 的一致性，不因核验重跑估计。
-- 记录软件版本、实际开销、Windows 命令、失败和未测项。README、HANDOFF 更新到本轮，保留作者署名及来源，按 015 沿用数据许可。遵循 AGENTS，逐项脱敏检查，仅在授权范围内提交并推送到 L-Dramatic/PLAN-A，核对远端，不强推。到此停止，不自动启动下一轮。
-
-## 附录　从 015 公开表复查选题依据
-
-在 PLAN-A 根目录下执行即可。这里用另一条流估出的倍率检查近似程度，这两流共用训练库，结果属于事后诊断。016 的固定 k 只取流 0，不能用此处的交叉检验更新。
+## 附录 A · 016 事后诊断复算
 
 ```python
 import csv
+from pathlib import Path
 import numpy as np
-
-with open("reports/015/repeat.csv", encoding="utf-8") as f:
-    rows = sorted(csv.DictReader(f), key=lambda r: (int(r["stream"]), int(r["b"])))
-assert [(int(r["stream"]), int(r["b"])) for r in rows] == [
-    (s,b) for s in range(2) for b in range(200)]
-def read(name):
-    return np.array([float(row[name]) for row in rows]).reshape(2,200)
+def col(r, key):
+    with (Path("reports")/r/"repeat.csv").open(encoding="utf-8") as f:
+        a = sorted(csv.DictReader(f), key=lambda x: (int(x["stream"]),int(x["b"])))
+    assert [(int(x["stream"]),int(x["b"])) for x in a] == [(s,b) for s in range(2) for b in range(200)]
+    return np.array([float(x[key]) for x in a]).reshape(2,200)
+N = col("016","T_N")
+C = col("016","T_C")
+R = col("016","R_T")
 def rms(x):
-    return np.sqrt(np.mean(x*x))
-N, C, R = map(read, ("naive","corrected","reference"))
-assert np.array_equal(R[0], R[1]) and (N > 0).all()
-k = C.mean(1)/N.mean(1)
-for s in (0,1):
-    n, c, r = N[s], C[s], R[s]
-    print("stream, k, ratio mean and sd, correlation",
-          s, k[s], (c/n).mean(), (c/n).std(ddof=1), np.corrcoef(n,c)[0,1])
-    print("RMSE naive, corrected, rescaled with opposite stream",
-          rms(n-r), rms(c-r), rms(k[1-s]*n-r))
-    print("closest naive, farthest corrected", min(abs(n-r)), max(abs(c-r)))
-x, y = N[0]-N[1], C[0]-C[1]
-print("wider, RMS naive, corrected, rescaled",
-      sum(abs(y)>abs(x)), rms(x), rms(y), rms(y/1.309))
+    return np.sqrt(np.mean(x*x,axis=1))
+for key in ("corrected","reference"):
+    k = col("015",key)[0].mean()/col("015","naive")[0].mean()
+    print(key,k,rms(k*N-C),rms(k*N-R),(abs(k*N-R)<abs(C-R)).sum(axis=1))
 ```
+
+## 附录 B · 三组种子抽样校验
+
+NumPy 2.3.5。每条流用下列顺序生成所有行并固定摘要。逐行对回 015 原数组，再校验全部新列。公开只报哈希。
+
+```python
+import numpy as np, hashlib
+for s in (0,1):
+    rows=[]
+    rng=np.random.default_rng([0,5,100,s,2,7])
+    for b in range(200):
+        p=np.random.default_rng([0,7,b]).permutation(40)
+        R=np.sort(p[:20])
+        m=rng.choice(300,100,replace=False)
+        I=rng.choice(np.sort(p[20:]),5,replace=False)
+        L=np.setdiff1d(p[20:],I)
+        gen=np.random.default_rng([17,s,b])
+        G=gen.permutation(L); H=gen.permutation(300)
+        assert len(set(np.r_[R,I,G]))==40
+        rows.append(np.r_[s,b,R,m,I,G,H])
+    a=np.asarray(rows,dtype="<i8")
+    print(s,a.shape,hashlib.sha256(a.tobytes()).hexdigest(),hashlib.sha256(a[:,1:127].tobytes()).hexdigest())
+```
+
+两份 (200,442) 整数数组的 SHA-256 应为
+
+- 流 0　`9367ac13ff7454b25f6be611af14ceab3160b5fac700dae5a74e9c665bf2879a`
+- 流 1　`8b572372656561d2243fba9f26c293debe30300c28f8e1e282e94bb0b1599f9e`
