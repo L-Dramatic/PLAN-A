@@ -1,6 +1,6 @@
 # 第 020 轮 · 子集增至 200，SOURCE 未通过公式的双流检验
 
-2026-12-21 · [任务书](../../CODEX_NEXT.md) · [两档差异](summary.csv) · [逐重复组件](repeat.csv) · [同步去一](leave_one.csv) · [理论与观测](scale.csv) · [参考误差](scores.csv) · [冻结和复核](checks.json)
+2026-12-21 · [任务书](TASK.md) · [两档差异](summary.csv) · [逐重复组件](repeat.csv) · [同步去一](leave_one.csv) · [理论与观测](scale.csv) · [参考误差](scores.csv) · [冻结和复核](checks.json)
 
 **主判定为 stop。** 按 200 个子集计算的修正 H 在 SOURCE 两流都缩小了 5 与 20 种子之间的相对平均差。但在流 1，H 留下 +0.206784%，沿用 100 个子集的对照 G 留下 −0.128485%。G 虽然越过零，绝对残差却更小。预设要求 H 两流都优于 G，因此停止声称当前公式解释了子集数变化。流 1 同步去掉任意一个重复仍未通过。未调参、未追加配置。
 
@@ -120,7 +120,7 @@ S 的 H 在四格参考 RMSE 都下降，其中 20 种子只下降 0.355% 和 0.
 
 ### 先验和来源
 
-[任务书](../../CODEX_NEXT.md)提出的 β 是同质弱相关高斯假设下的局部二阶近似。将训练种子平均读出的跨子集样本方差和组内噪声方差分别按期望归一化为 X、Y，两者在简化模型中的方差为 2/(m−1)、2/[m(r−1)]。展开 E[X/√((1+t)X−tY)] / E[√X] 得到倍率的相对偏差近似。该展开限于方差和相关截断不活跃的邻域，实际评分保留作者的触底和裁剪。用每行中位数估计 λ 代入仍需经验验证。
+[任务书](TASK.md)提出的 β 是同质弱相关高斯假设下的局部二阶近似。将训练种子平均读出的跨子集样本方差和组内噪声方差分别按期望归一化为 X、Y，两者在简化模型中的方差为 2/(m−1)、2/[m(r−1)]。展开 E[X/√((1+t)X−tY)] / E[√X] 得到倍率的相对偏差近似。该展开限于方差和相关截断不活跃的邻域，实际评分保留作者的触底和裁剪。用每行中位数估计 λ 代入仍需经验验证。
 
 沿用 [Simon Vary、Alireza Mousavi-Hosseini、Roger Grosse 的论文](https://arxiv.org/abs/2611.19451)附录 D.3 的组合分数、[corrected-lds 固定版本](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7)（© 2026 Simon Vary 与 Alireza Mousavi-Hosseini，MIT，另见 THIRD_PARTY_NOTICES）及[作者单点函数](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L65-L78)。[CIFAR-10 / ResNet-9 缓存](https://huggingface.co/datasets/corrected-lds/data/tree/8aabc7644540c272f5c10d88df608de6774a0657/cifar10)的派生汇总按[数据卡](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/docs/hf-dataset-card.md)沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
 

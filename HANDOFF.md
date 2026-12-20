@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-21 完成[第 020 轮](CODEX_NEXT.md)。见[报告](reports/020/REPORT.md)、[主表](reports/020/summary.csv)、[逐重复组件](reports/020/repeat.csv)、[理论与观测](reports/020/scale.csv)、[参考误差](reports/020/scores.csv)、[同步去一](reports/020/leave_one.csv)及[核验](reports/020/checks.json)。
+- 2026-12-21 完成[第 021 轮](CODEX_NEXT.md)。见[报告](reports/021/REPORT.md)、[主表](reports/021/summary.csv)、[逐重复组件](reports/021/repeat.csv)、[反例](reports/021/changes.csv)、[分块协方差](reports/021/covariance.csv)、[同步去一](reports/021/leave_one.csv)及[冻结复核](reports/021/checks.json)。
+- **保留本次 SOURCE 对比对五种子选择敏感的线索。** 固定两流各自的评测子集和 20 种子分母，四格各 200/200 对。流 1 减流 0 从 +0.296691 变为 −0.181069 个百分点。三项余量为 +0.231069、+0.246691、+0.181069 个百分点。200 次同步去一均通过。逐行从 I₀ 换到 I₁ 时分别有 91、83 行下降。四块分别评分再平均后，流间差为 +0.007239 个百分点，每行共用 20×200 份读出。
+- 同库事后追查，不能区分种子频率、组合和训练机制。保留 019 原判与 020 的 stop。先保存互换判定，再算三个新增块。1,600 次新增评分全部有效，仅 CPU，无新增训练、归因重算、下载或付费。15 项本轮测试和 020 回归通过，双导出一致。执行 `python -I -S -B tools/summarize021.py` 可公开复核。保留 runs/report021、runs/rebuild021 和旧缓存。按约停止，未启动 022。
+
+## 第 020 轮
+
+- 2026-12-21 完成[第 020 轮](reports/020/TASK.md)。见[报告](reports/020/REPORT.md)、[主表](reports/020/summary.csv)、[逐重复组件](reports/020/repeat.csv)、[理论与观测](reports/020/scale.csv)、[参考误差](reports/020/scores.csv)、[同步去一](reports/020/leave_one.csv)及[核验](reports/020/checks.json)。
 - **主检验未通过。停止声称当前公式解释了子集数变化。** 旧 100 个子集的逐行补集共 200 个子集。SOURCE 两流各 200 对，按 C、H、G 顺序，流 0 的相对平均差为 +0.245040%、−0.089496%、−0.424348%，流 1 为 +0.541731%、+0.206784%、−0.128485%。流 1 的 H 绝对差大于 G，200 次去一全部失败。H 的 SOURCE 参考 RMSE 四格均下降，TRAK-10 两流 20 种子档均变差。辅助结果不改判。019 原判保留。
 - 实测前已冻结。1,600 行预测和无参考判定核验落盘后连接 019 的 R。仅 CPU，新增训练、归因重算及下载均为 0。测试输入重复提供 R 的问题已修正，未改冻结代码。15 项本轮测试通过，双导出一致。运行 `python -I -S -B tools/summarize020.py` 可独立复核。保留 runs/report020、runs/rebuild020 和旧缓存。按约停止，未启动 021。
 
