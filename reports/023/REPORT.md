@@ -2,7 +2,7 @@
 
 **C 主判保留跨库倍数线索，theta 幅度预测命中。** QNLI / BERT-base / TRAK-5 两面板的 C 偏移倍数为 **1.541391 和 1.519021**，均在冻结开区间 (1.5, 2.5) 内，接近下界，低于 [022](../022/REPORT.md) 的 2.009788 和 2.022993。Δtheta 实测为 0.008280 / 0.008290 个百分点，接近冻结预测 +0.0077819141。两项判定在 200 次同步去一中均不变。但按每 20 行分组时，20 组中有 9 组的 C 倍数低于 1.5。证据限于两个任务和两个尺度，不能断言偏移精确翻倍。
 
-2026-12-21 · [任务](../../CODEX_NEXT.md) · [主表](summary.csv) · [逐片与复用](repeat.csv) · [诊断](diagnostics.csv) · [连续分组](batches.csv) · [同步去一](leave_one.csv) · [冻结与复核](checks.json)
+2026-12-21 · [任务](TASK.md) · [主表](summary.csv) · [逐片与复用](repeat.csv) · [诊断](diagnostics.csv) · [连续分组](batches.csv) · [同步去一](leave_one.csv) · [冻结与复核](checks.json)
 
 ## 主判只使用完整校正分数 C
 

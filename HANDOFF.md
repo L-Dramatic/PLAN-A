@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-21 完成[第 023 轮](CODEX_NEXT.md)。见[报告](reports/023/REPORT.md)、[主表](reports/023/summary.csv)、[逐片与复用](reports/023/repeat.csv)、[诊断](reports/023/diagnostics.csv)、[连续分组](reports/023/batches.csv)、[同步去一](reports/023/leave_one.csv)与[核验](reports/023/checks.json)。
+- 2026-12-21 完成[第 024 轮](CODEX_NEXT.md)。见[报告](reports/024/REPORT.md)、[主表](reports/024/summary.csv)、[逐片与复用](reports/024/repeat.csv)、[诊断](reports/024/diagnostics.csv)、[连续分组](reports/024/batches.csv)、[同步去一](reports/024/leave_one.csv)与[核验记录](reports/024/checks.json)。
+- **停止 v1 外推优势主张。** QNLI / BERT-base / TRAK-5 单元 0 的 g400(C)=0.009837005%，最接近旧 200 档减半的 v0。v1 两项余量为 −0.001922281、+0.006681342 个百分点。新 g200(C)=0.014650293%，未用于更新预测。Δtheta=0.004004816 个百分点，较预报高 3.689%，命中。固定 W 的偏移更接近减半，剩余差更接近不变。诊断不改主判。
+- 两档各 200 对，200 次同步去一均未改判。50,000 次同库重抽中 v0 最近 49,522 次，v1 最近 478 次，尾部跨界。第 0、9 个连续分组为反例。未检验独立真值或极限规律。
+- 仅用 023 两份本地缓存。实际评分 2,783 次，复用 217 次。训练、归因重算、数据下载、付费均为 0。13 项测试、双导出、公开复算与配对重抽复核通过。执行 `python -I -S -B tools/summarize024.py` 复核。保留 runs/report024、runs/rebuild024 和历史锁及断点。023 原判不变，020 继续为 stop。已停止，等待下一步分析，未启动 025。
+
+## 第 023 轮
+
+- 2026-12-21 完成[第 023 轮](reports/023/TASK.md)。见[报告](reports/023/REPORT.md)、[主表](reports/023/summary.csv)、[逐片与复用](reports/023/repeat.csv)、[诊断](reports/023/diagnostics.csv)、[连续分组](reports/023/batches.csv)、[同步去一](reports/023/leave_one.csv)与[核验](reports/023/checks.json)。
 - **C 保留跨库倍数线索，theta 幅度预测命中。** QNLI / BERT-base / TRAK-5 第 0 单元，两个面板各档 200 对。C 倍数 1.541391 / 1.519021，接近下界 1.5，最小余量 0.000400663。Δtheta 为 0.00828021 / 0.00829042 个百分点，冻结预测 0.00778191。同步去一 200 次均未改判，但 20 个连续分组中 9 个低于 C 的倍数下界，800 个配对差中 95 个为负。没有独立参考，不能声称精确翻倍或准确性改善。
 - 冻结后仅下载两份指定缓存。新增 5,557 次 CPU 评分，复用 443 次。训练、归因重算和付费均为 0。11 项测试、双导出及公开复算通过。执行 `python -I -S -B tools/summarize023.py` 复核。保留 runs/report023、runs/rebuild023 和旧锁。历史原判不变，020 仍为 stop。本轮结束，未启动 024。
 
