@@ -1,6 +1,6 @@
 # 第 015 轮 · corrected-lds 图 2(a) 单点复现
 
-2026-12-20 · [任务书](../../CODEX_NEXT.md) · [主表](summary.csv) · [同抽样对照](paired.csv) · [逐重复表](repeat.csv) · [核验记录](checks.json)
+2026-12-20 · [任务书](TASK.md) · [主表](summary.csv) · [同抽样对照](paired.csv) · [逐重复表](repeat.csv) · [核验记录](checks.json)
 
 **原图单点复现通过。固定相同抽样后，校正估计离作者参考值更近，但误差标准差更高。** 仅测 CIFAR-10 / ResNet-9、EK-FAC 单模型、100 个子集 × 5 个种子。两条流都显示，校正将约 −0.032 的平均误差移至略高于零，抵消了误差波动上升对 RMSE 的影响。
 

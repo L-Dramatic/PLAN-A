@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-20 完成[第 015 轮](CODEX_NEXT.md) corrected-lds 图 2(a) 单点复现。见[报告](reports/015/REPORT.md)、[主表](reports/015/summary.csv)、[逐重复标量](reports/015/repeat.csv)、[配对表](reports/015/paired.csv)和[核验记录](reports/015/checks.json)。
+- 2026-12-20 完成[第 016 轮](CODEX_NEXT.md) EK-FAC 到 TRAK-10 的固定倍率检验。见[报告](reports/016/REPORT.md)、[主表](reports/016/summary.csv)、[逐重复标量](reports/016/repeat.csv)和[冻结及核验](reports/016/checks.json)。
+- **保留简单倍率基线。** k = 1.3086694809972839 仅取自 015 流 0。两流分别 200/200 有效，A 为 0.000428006、0.000419685，均小于各流 B 和 D。移用逐次内部噪声因子的误差更大。倍率预测相对 T 的校正参考 RMSE 在流 0 略低、流 1 略高。共享评测库和参考，不能推断统计等效或归因方法优劣。
+- 首次加载因预期标签 trak 与实际 trak10 不符而停止，只修正标签，原锁与计算锁除驱动哈希外完全一致。CPU，新增训练和归因重算均为 0。015 和 016 分别通过 10 和 11 项测试，公开复算最大差 3.33×10⁻¹⁶。运行 `python -I -S -B tools/summarize016.py` 复核。保留 runs/report016、runs/rebuild016 和 015 依赖。旧 MNIST 分支保持关闭。按约停止，未启动 017。
+
+## 第 015 轮
+
+- 2026-12-20 完成[第 015 轮](reports/015/TASK.md) corrected-lds 图 2(a) 单点复现。见[报告](reports/015/REPORT.md)、[主表](reports/015/summary.csv)、[逐重复标量](reports/015/repeat.csv)、[配对表](reports/015/paired.csv)和[核验记录](reports/015/checks.json)。
 - CIFAR-10 / ResNet-9，单模型 EK-FAC 成员 0，100 个子集 × 5 个种子。原图 naive 和 corrected 均为 200/200，8 项最大绝对差 6.94×10⁻¹⁸。通过后复用原抽样，流 0、1 的 RMSE 分别降低 0.02805422、0.02813370，误差样本标准差分别增加 0.00097899、0.00100348。每流 200 对均更接近参考值。两流共享参考，不能合并为独立重复。参考也用校正公式，真实误差和归因排名优劣未测。
 - CPU，新增训练和归因重算均为 0。10 项本轮测试通过，两次公开导出字节一致。用 `python -B tools/summarize015.py` 离线复算。保留本机 runs/report015、runs/rebuild015、vendor/corrected-lds015 与 .venv015。未触及旧 MNIST 输入和留出目标。按约停止，不自行启动 016。
 

@@ -1,89 +1,99 @@
-# PLAN-A 第 015 轮 · 复现 corrected-lds 图 2(a) 的一个点
+# PLAN-A 第 016 轮 · 校正倍数能从 EK-FAC 用到 TRAK-10 吗？
 
-**给本地 Codex 的执行任务。** 在原 [L-Dramatic/PLAN-A](https://github.com/L-Dramatic/PLAN-A) 工作区开一条新的论文复现线。只复现 **CIFAR-10 / ResNet-9，EK-FAC 单模型，100 个训练子集，每个子集 5 个种子**。先按作者流程复原结果，再检查在完全相同的抽样输入下，两种估计器的误差有什么区别。只做这一个配置，完成后交接并停止。
+本任务在用户交给本地 Codex 后执行。在 [L-Dramatic/PLAN-A](https://github.com/L-Dramatic/PLAN-A) 继续，先读 AGENTS、HANDOFF 和 [015 报告](https://github.com/L-Dramatic/PLAN-A/blob/850bdf4548a690c3c4004a82e12df8a3dc03b1ed/reports/015/REPORT.md)。本轮只做一次跨方法检验和解释所需的公式核对。**不要重训模型、重算训练数据归因、改抽样、挑选成员、扩大配置或打开旧 MNIST 留出集。**
 
-本轮**新增训练 0 次、重新计算训练数据归因分数 0 次**。允许下载作者的公开代码、必要依赖和两份指定的训练缓存。只用 CPU，不用付费服务。不要加载旧 MNIST 的数据、模型和 201 个留出目标，不重开第 014 轮已关闭的排名分支，不扫参数、不扩数据集、不自动开始 016。
+## 1. 为什么做这一步
 
-## 一、固定版本和输入
+从 [015 逐重复表](https://github.com/L-Dramatic/PLAN-A/blob/850bdf4548a690c3c4004a82e12df8a3dc03b1ed/reports/015/repeat.csv) 事后发现，EK-FAC 在两条流中，校正后与校正前的最终 LDS 分数之比均值分别为 1.308662、1.308995，样本标准差为 0.003076、0.002964。下文 N 为普通 Spearman LDS，C 为作者的完整校正结果。最终比值 C/N 包括好几个计算步骤，不等于内部噪声校正因子。
 
-1. 先检查分支、远端、工作区、AGENTS、HANDOFF、当前根任务以及已有的 015 结果。014 实验提交 `4aa9fe02c08f4e3915f787dc1a1639721533c415`，之后 `0ee8e50` 同步对话。允许后续正常提交。保留用户修改，已有匹配缓存或断点先核验再复用。
-2. 若根目录 `CODEX_NEXT.md` 的原始 Git 内容 SHA-256 为 `b7a6bdcdd63c21e3b9f5cc018ba4f07d5acdc8fc9d949f4bbac01566c6cb238f`，把该原文按字节归档到 `reports/014/TASK.md`，修复 014 报告的任务链接，再将本任务设为根任务。若已是本文，查历史确保 014 原文已保存。遇到其他版本或同名冲突则保留原件，另存本轮任务到 `reports/015/TASK.md` 或未占用的同级文件并说明。勿改历史结果。
-3. 论文为 [Vary 等，Efficient and Accurate Causal Validation of Training Data Attribution](https://arxiv.org/abs/2611.19451)。固定 [simonvary/corrected-lds](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7) 提交 `3cccdeab679bbcd5597ddecfb5be3ec04904e1c7`。代码放在本地被忽略的 vendor 或 runs 目录。使用独立环境，Python ≥ 3.11、NumPy ≥ 1.26、SciPy ≥ 1.11。直接导入整份图脚本时装作者的 figs 依赖。保留旧环境，不改作者源码或旧依赖。
-4. 先独立读取 [作者作图文件](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/plotdata/fig2.json) 的 `rmse.cifar10` 和 `params`。按 kind、R、m 精确定位两行。它们只用于对照，不能填入实测列。先验证下方抽样摘要，即使下载缓存受阻也能完成这一步。
-5. 依据 [banks-manifest.json](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/banks-manifest.json) 的 `url` 与 `banks.cifar10`，只下载下面两项。固定数据提交 `8aabc7644540c272f5c10d88df608de6774a0657`。可调用 `corrected_lds.banks.hub.download(manifest["url"] + "/cifar10/" + filename, dest, sha256)`，已存在的文件先核对哈希。不运行全量 fetch-banks、全图重算或训练库构建。
+对同一 b 把两条流的估计相减，参考值被消去。200 对中有 185 对满足 |C₀−C₁| > |N₀−N₁|。两次抽样之差的均方根从 0.00412385 变成 0.00548041，后者除以事后观察值 1.309 得 0.00418672。这里只是数值尺度诊断，不能把除回去视为改善。先只读旧公开表独立核对本段。
 
-| 文件 | SHA-256 |
-|---|---|
-| cifar10/pool.npz | `28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1` |
-| cifar10/pool_tda_ekfac.npz | `596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3` |
+**本轮唯一主要问题**　只用 EK-FAC 已知的一个常数，能否在同一评测库、同一抽样下近似 TRAK-10 的完整校正分数？如果不能，差距主要出现在哪一步？这里检验近似误差，不宣布归因方法赢家，也不开发新算法。
 
-两个文件都通过完整校验后，用作者的 `load_pool`、`load_pool_tda` 和 `predictions_tda(pool, pool_tda, [0])` 做配对检查。读出形状应为 (40, 300, 2000)，预测为 (300, 2000)。E=1 取第 0 个 EK-FAC 成员，不能用 30 个成员的平均。核对训练集和查询摘要、子集顺序、数值有限性。记下代码、数据、参数和环境版本，下载或校验失败时先查缓存、官方固定版本替代下载方式与本地依赖，不放宽校验。
+## 2. 在读取 TRAK-10 的分数前锁定
 
-## 二、原样复现两个主结果
+1. 检查仓库、分支和远端，保留用户修改。015 实验提交为 `850bdf4548a690c3c4004a82e12df8a3dc03b1ed`，其后 `9a9865d` 同步对话。允许后续正常提交。015 根任务 Git 原始字节 SHA-256 为 `2d854bbdeb0ed8f7fff6b1cc6b7fddbcf5dd6ee5b6c95f9ba1ae797fcabc2608`，核对后归档到 `reports/015/TASK.md` 并修正报告链接，再替换根任务。若根任务已更新或遇到冲突，保留原件，另存不冲突的任务副本并记录。注意旧脚本若读取根任务哈希，在隔离快照中复查，不改历史统计。
+2. 核对 015 的 `checks.json` SHA-256 为 `97b54ab6667e41b00a4eaaaa887b123b753369275c0ee41ee43986af1e5bcc71`。核对脚本和三表哈希，运行 `python -B tools/summarize015.py` 和 015 的测试。复用本机 .venv015、源代码、训练读出库及 EK-FAC 缓存。脚本、断点、输出用独立的 016 文件名和目录，旧文件只读。
+3. 冻结普通分数的倍率 **k = mean(C_E, 流0) / mean(N_E, 流0) = 1.3086694809972839**，E 表示 EK-FAC。用 015 流 0 的 200 个标量复算并核对到 1e−12。两流后续一律用这个 k。不能改用平均比值、拟合截距、换标定流、按新结果调整 k 或换成 1.309。
+4. 固定 CIFAR-10 / ResNet-9、m=100、R=5、CLIP=2、原 2,000 个查询、两流各 b=0…199。复用 015 的 setup 和 split，核对两份抽样摘要与参考侧重合规则。模型 E 用 EK-FAC 的 [0]。唯一新增 T 用 TRAK-10 的 [0]，即一个由十个特征成员构成的 TRAK-10 归因单元，不能平均十个归因单元。两者归因训练成本不同。
+5. 写入带哈希的运行前记录，包含任务、环境、代码、常数、预算、划分、判读规则和预期输入哈希。此前 015 未检验此 TRAK-10 配置，但两法共享评测读出和抽样，不能称完全独立的外部验证。
 
-以 [paper/fig2.py 的单点循环](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/fig2.py#L78-L119)、[抽样划分](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_heldout.py) 和 [估计函数](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L65-L78) 为准。只写外层单点驱动，复用原始估计函数。不要调用另一个图的全量 compute。
+## 3. 数据和计算边界
 
-- 对 b = 0 到 199，使用 `_heldout.split(40,b,20)`。20 个种子用于参考值，另 20 个供估计抽样。每个 b 用全部 300 个子集及参考种子调用 `_rmse_corrected._estimate("corrected", g, pool.margins[ref])`，两法共享该参考值。参考与估计的种子必须不重合。子集可以重合。按原代码使用 `with _heldout.seed_noise(pool):`，保留 CLIP=2.0。
-- 原论文普通估计 naive 用抽样流 0，校正估计 corrected 用流 1。每条流只初始化一次，连续抽取 200 次。先抽 100 个子集，再从估计侧抽 5 个种子。保留抽取顺序。每次调用 `_estimate(kind, g[masks], pool.margins[np.ix_(seeds, masks)])`。若中断续跑，可从头只回放抽样序列，跳过已校验的计算。
-- 每次误差为本次估计减同一 b 的参考值。bias 是误差均值，sd 是误差样本标准差（ddof=1），RMSE 是误差平方均值的平方根。按作者规则记录有效数和异常，不按结果删划分。N=500 是每次估计调用的已缓存训练结果数量，不能写成新训练次数。
+- 继续用 [作者固定代码](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7) 与 [数据清单](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/banks-manifest.json)。数据版本为 `8aabc7644540c272f5c10d88df608de6774a0657`。检查本地已有文件，可以按原哈希恢复缺失的 015 两个输入。**唯一新增缓存为 cifar10/pool_tda_trak10.npz**，SHA-256 为 `f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c`。按 015 的官方 download 和 SHA-256 校验方式单文件获取。禁用全库下载、付费服务和训练。
+- 复用作者 load_pool、load_pool_tda、predictions_tda(pool, tda, [0])。核对数据、训练和查询顺序、子集摘要、方法和成员元数据。两法 g 均应为 (300,2000)，读出为 (40,300,2000)。固定版本不改源码。缓存不可得时，完成可做的 E 分解和旧表核验，其余记未测，不能换方法填空。
+- 只在 015 的 400 组既有输入上计算 E 和 T 的必要统计。每组的两种方法及两种估计都使用完全相同的 100 个子集和 5 个种子。E 的 N、C 须逐行对回 015 公共表。T 用原作者流程在每个 b 的参考侧 20 个种子、全部 300 个子集上算一次校正参考 R_T，共 200 次，复用于两流。不得使用 E 的参考值代替 T 的参考值。参考与估计的种子不重叠，子集允许重合。只保存本地标量断点，支持输入绑定和中断续算。
+- 用 [作者估计函数](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L65-L78) 作数值对照。在原 seed_noise(pool) 上下文中执行。E 逐行核对旧输出，T 核对作者原函数输出。每条流和方法都报最大绝对差，容差 1e−10。若不一致先查实现，仍有差异则交付故障定位，不能用错位结果作研究判断。
 
-| 作者对照值 | 有效数 | bias | sd | RMSE |
-|---|---:|---:|---:|---:|
-| naive | 200 | -0.032080289817421455 | 0.0031004125253865688 | 0.03222901627118319 |
-| corrected | 200 | 0.0008389872593809733 | 0.004122361722471112 | 0.004196760233971452 |
+## 4. 一个主检验，两个解释步骤
 
-作者参考值的均值为 0.1390340234376395，样本标准差为 0.00046388651783339834。**本轮数值验收**要求两行均为 200/200，参考值及上表共 8 个浮点统计与图表文件逐项绝对差 ≤ 1e−8。这是项目复现容差。另核对 RMSE² = bias² + (n−1)/n × sd²。输出每项实测、目标和绝对差。
+### 主检验
 
-若未通过，先依次定位版本、输入、成员索引、种子切分、随机流消耗顺序、噪声估计器、平均顺序及数值精度。保留首次失败和修复记录。不按答案调公式、换随机种子或放宽门槛。若仍不一致，交付差异报告，第三节记未测。
+每条流单独用 200 个 b 计算下式，RMS(x) 为各 b 平方均值的平方根。
 
-## 三、主复现通过后，只补一个同抽样对照
+- 固定倍率预测 P = k × N_T。主量 A = RMS(P − C_T)，衡量用 E 的常数预测 T 完整校正的偏差大小。
+- 比较量 B = RMS(C_T − R_T)，表示原校正对其自身参考值的误差。另报 D = RMS(C_T − N_T)，表示整次校正的改动大小。列出 N_T、C_T、P 对 R_T 的 bias、样本标准差和 RMSE。报告 P−C_T 的均值、样本标准差、绝对值 P50/P90/最大值，保留反向重复。核对 C_T−C_E = k(N_T−N_E) + (C_T−kN_T) − (C_E−kN_E)。
+- 本轮资源判断预先约定为两流各 200 对都有效且 A < B 和 A < D 同时成立，才把固定倍率保留为后续应比较的简单基线。否则记录是哪一侧未通过，不换系数、不改门槛。这个标准只决定是否值得保留对照，不能当作统计等效、相对真值更准、节省成本或方法获胜的证据。分母缺失时不作通过判断。
 
-**问题**　作者图中的两条曲线抽样不同。固定相同输入时，校正估计的 RMSE 是否仍更低、误差标准差是否仍更高？
+### 解释一　秩校正和噪声校正分别改变了多少
 
-复用前面 200 个参考值及两条流所有抽样。保留原始结果，只补两个空格。每格 200 次估计，无需新训练或新抽样。
+每法每个 b 输出 N、平均 Kendall tau-a 的 Tauk、经有限子集去偏的 U、普通 Pearson 的查询均值 rho、校正 Pearson 的查询均值 theta、噪声因子 F 和最终 C。用 float64。按作者实现先在每个查询上沿子集计算，再做查询平均。令 m = 100。
 
-| 使用的子集和种子 | naive | corrected |
-|---|---|---|
-| 流 0 | 原图结果 | 补算 |
-| 流 1 | 补算 | 原图结果 |
-
-每条流分别报告两法的 bias、sd、RMSE 和 corrected 减 naive 的差。再按 b 配对，统计校正后绝对误差变小、变大、持平的次数及差值的 P10、中位数、P90。分母用两法共同有效划分，平局为绝对误差之差绝对值 ≤ 1e−12。另保留各自全有效统计，缺失列明原因。核对每条流两侧参考值一致且选择的子集、种子完全一致。不要合并两条流充当 400 次独立实验。按两条流各自方向解释，一致和反向都保留，不设新的成功门槛。
-
-参考值来自另组种子上的校正估计，仍有估计误差，并与校正方法共享公式。只能说某法离该参考值更近。不能据此宣布真实胜负、归因方法排名更准、所有数据集普遍受益或证明校正方法有漏洞。不要根据结果扩大范围。
-
-## 四、公开交付与停止
-
-- 新增独立的 015 驱动、公开复算脚本和测试。公开复算默认只读公开表，不要求下载论文缓存。测试覆盖两流连续抽样、参考无交集、复用同一输入、缺失或非有限记录、错误哈希、样本标准差及 RMSE 恒等式。记录实际执行的命令、环境、测试和未测项。
-- `reports/015/REPORT.md` 写清版本、数据来源和署名、预算、原图复现与同抽样对照、失败及反例、结论边界。附 Windows 环境可运行的复算命令。更新 README 与 HANDOFF。
-- `summary.csv` 保留两条流 × 两种估计器及原图标记、有效分母、三项误差统计及适用的原图对照值。`repeat.csv` 完整时 400 行，每行一个流和 b，列含 stream、b、reference、naive、corrected、两侧误差、有效标记与异常原因。两法的值都是跨查询的标量汇总。主复现未通过时允许补算列为空，绝不把未测填成零。
-- `checks.json` 写入输入哈希、任务和脚本哈希、环境、两个抽样摘要、形状和配对检查、8 项复现差异、测试与公开重建误差。用独立脚本仅凭公开表重建两行原图结果、两条流的配对结果和参考值统计。参考值按 b 去重。能完成的部分都交付，下载受阻时明确区分“已读取作者数据”和“已由缓存复现”。
-- 依 AGENTS 逐项检查公开内容。第三方仓库、数据缓存、抽样下标、逐查询读出、模型、私有路径、下载凭证和原始聊天留在本机。注明作者、论文、代码和数据来源及适用许可。仅在已有授权范围内提交并推送到 L-Dramatic/PLAN-A，核对远端提交，禁止强推。汇报时给出报告链接、提交号和下一步判断。完成即停。
-
-## 附录　下载数据前可做的抽样回归
-
-以下仅检查抽样顺序，不生成模型结果。用本轮驱动实际生成的数组独立比对。摘要基于 NumPy 2.3.5，若版本差异导致不一致，先对齐抽样实现和环境并记录。
-
-```python
-import hashlib
-import numpy as np
-
-def plan(flag):
-    rng = np.random.default_rng([0, 5, 100, flag, 2, len("cifar10")])
-    for b in range(200):
-        p = np.random.default_rng([0, 7, b]).permutation(40)
-        ref, available = np.sort(p[:20]), np.sort(p[20:])
-        masks = rng.choice(300, size=100, replace=False)
-        seeds = rng.choice(available, size=5, replace=False)
-        assert len(set(ref) | set(seeds)) == 25 and len(set(masks)) == 100
-        yield b, ref, masks, seeds
-
-for flag in (0, 1):
-    a = np.stack([np.r_[b, ref, masks, seeds] for b, ref, masks, seeds in plan(flag)])
-    assert a.shape == (200, 126)
-    print(flag, hashlib.sha256(a.astype("<i8").tobytes(order="C")).hexdigest())
+```text
+U = ((m + 1) × N − 3 × Tauk) / (m − 2)
+F = theta / rho                     若 |rho| ≤ 1e−12，沿用作者回退值 1 并计数
+H(x) = 2 sin(π × clip(x,−1,1) / 6)
+J(x) = 6 arcsin(clip(x,−1,1) / 2) / π
+C = J(F × H(U))
 ```
 
-| 流 | 预期 SHA-256 |
-|---|---|
-| 0 | `91f84ce41dbab451700031832fc07a2d3234b760f66b5b25022e6ceb6c50eb96` |
-| 1 | `9661ccabdefd83cfc03271a5b60ff59f7914a2f8671948584b933e15926efa9c` |
+将 T 自身的因子换成同一次抽样的 E 因子，得到 S = J(F_E × H(U_T))。比较 RMS(S − C_T) 与 A，并核对 C_T−P = (C_T−S)+(S−P)。分别报告两部分均值、方差和协方差，不把 RMS 直接相加。这个替换只作解释，不能回头改主判据或宣称更便宜。同步报告 U−N、C−U 的分布。
+
+### 解释二　同一组训练读出为何可能产生不同的噪声因子
+
+对每次抽样，v_q 是种子均值读出沿子集的样本方差，h_q 是各子集跨种子样本方差的平均再除以 5。两法共用这两项。p_q 是对应方法的普通逐查询 Pearson。按作者分母下限定义
+
+```text
+a_q = sqrt(v_q / max(v_q − h_q, v_q / 4))
+l_q = clip(a_q × p_q, −1, 1) − a_q × p_q
+theta = mean(a) × rho + Cov_pop(a,p) + mean(l)
+```
+
+协方差按查询数作分母。先核对逐查询的校正 Pearson，再核对上式。这个等式可直接看出两法共享的是 mean(a)，各自与放大系数的协方差、裁剪项可能不同。报告 mean(a)、Cov_pop(a,p)、mean(l)、分母触底数、相关系数被裁剪数。只在 rho 有效且未触发回退时才除以它解释 F。遇到零方差、常量列、非有限数，严格保留原函数行为，额外分解不可定义则标为 NA 并报数，不改动原聚合分母，不作逐查询筛选。
+
+## 5. 交付和停止
+
+- 在 reports/016 交付 REPORT.md、summary.csv、repeat.csv、checks.json 和必要的可复现脚本与测试。主表按流列出主判定与依据，再列解释项。逐重复表每行一个 stream,b，完整时 400 行，含 E/T 两套跨查询汇总标量、R_T、P、S、有效状态、异常计数和 E/T 配对核对结果。不要公开具体种子、掩码、训练图片编号、逐查询向量或私有路径。
+- 独立公开复算只依赖公开表，不需下载训练库。重建主结果、两条流的分解、k 以及 015 对照，记录误差。测试覆盖固定倍率、相同因子、不同协方差、分母触底、裁剪、回退、缺失和配对错位。核对两次由断点导出 CSV 的一致性，不因核验重跑估计。
+- 记录软件版本、实际开销、Windows 命令、失败和未测项。README、HANDOFF 更新到本轮，保留作者署名及来源，按 015 沿用数据许可。遵循 AGENTS，逐项脱敏检查，仅在授权范围内提交并推送到 L-Dramatic/PLAN-A，核对远端，不强推。到此停止，不自动启动下一轮。
+
+## 附录　从 015 公开表复查选题依据
+
+在 PLAN-A 根目录下执行即可。这里用另一条流估出的倍率检查近似程度，这两流共用训练库，结果属于事后诊断。016 的固定 k 只取流 0，不能用此处的交叉检验更新。
+
+```python
+import csv
+import numpy as np
+
+with open("reports/015/repeat.csv", encoding="utf-8") as f:
+    rows = sorted(csv.DictReader(f), key=lambda r: (int(r["stream"]), int(r["b"])))
+assert [(int(r["stream"]), int(r["b"])) for r in rows] == [
+    (s,b) for s in range(2) for b in range(200)]
+def read(name):
+    return np.array([float(row[name]) for row in rows]).reshape(2,200)
+def rms(x):
+    return np.sqrt(np.mean(x*x))
+N, C, R = map(read, ("naive","corrected","reference"))
+assert np.array_equal(R[0], R[1]) and (N > 0).all()
+k = C.mean(1)/N.mean(1)
+for s in (0,1):
+    n, c, r = N[s], C[s], R[s]
+    print("stream, k, ratio mean and sd, correlation",
+          s, k[s], (c/n).mean(), (c/n).std(ddof=1), np.corrcoef(n,c)[0,1])
+    print("RMSE naive, corrected, rescaled with opposite stream",
+          rms(n-r), rms(c-r), rms(k[1-s]*n-r))
+    print("closest naive, farthest corrected", min(abs(n-r)), max(abs(c-r)))
+x, y = N[0]-N[1], C[0]-C[1]
+print("wider, RMS naive, corrected, rescaled",
+      sum(abs(y)>abs(x)), rms(x), rms(y), rms(y/1.309))
+```
