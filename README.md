@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 023 轮 QNLI / BERT 分组偏移与幅度预测](reports/023/REPORT.md) · [主表](reports/023/summary.csv) · [逐片与复用](reports/023/repeat.csv) · [诊断](reports/023/diagnostics.csv) · [连续分组](reports/023/batches.csv) · [同步去一](reports/023/leave_one.csv) · [冻结和核验](reports/023/checks.json)
 - [第 022 轮 TRAK-10 分组评分与面板大小](reports/022/REPORT.md) · [主表](reports/022/summary.csv) · [逐片组件](reports/022/repeat.csv) · [分布与反例](reports/022/diagnostics.csv) · [参考误差](reports/022/reference.csv) · [异常计数](reports/022/counts.csv) · [同步去一](reports/022/leave_one.csv) · [冻结和核验](reports/022/checks.json)
 - [第 021 轮 SOURCE 训练种子互换](reports/021/REPORT.md) · [主表](reports/021/summary.csv) · [逐重复组件](reports/021/repeat.csv) · [增减与反例](reports/021/changes.csv) · [分块协方差](reports/021/covariance.csv) · [同步去一](reports/021/leave_one.csv) · [冻结和核验](reports/021/checks.json)
 - [第 020 轮 子集数与噪声校正](reports/020/REPORT.md) · [主表](reports/020/summary.csv) · [逐重复组件](reports/020/repeat.csv) · [理论与观测](reports/020/scale.csv) · [参考误差](reports/020/scores.csv) · [同步去一](reports/020/leave_one.csv) · [冻结和核验](reports/020/checks.json)
@@ -28,7 +29,7 @@
 - [第 001 轮实验报告](reports/001/REPORT.md) · [结果汇总](reports/001/summary.csv) · [数值稳定性检查](reports/001/stability.csv)
 
 - 本轮任务见 [CODEX_NEXT.md](CODEX_NEXT.md)，交接记录见 [HANDOFF.md](HANDOFF.md)。
-- 执行约定见 [AGENTS.md](AGENTS.md)。用 Python 3.11+ 标准库在根目录执行 `python -I -S -B tools/summarize022.py` 可离线复算本轮。015–021 同理使用对应编号。作者缓存和独立环境的使用步骤见各轮报告。
+- 执行约定见 [AGENTS.md](AGENTS.md)。用 Python 3.11+ 标准库在根目录执行 `python -I -S -B tools/summarize023.py` 可离线复算本轮。015–022 同理使用对应编号。作者缓存和独立环境的使用步骤见各轮报告。
 - 早期 dattri 复现步骤见 [tools/CAPTURE.md](tools/CAPTURE.md)。下面的离线检查从仓库根目录执行。
 
 ```bash

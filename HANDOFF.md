@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-21 完成[第 022 轮](CODEX_NEXT.md)。见[报告](reports/022/REPORT.md)、[主表](reports/022/summary.csv)、[逐片组件](reports/022/repeat.csv)、[诊断](reports/022/diagnostics.csv)、[参考误差](reports/022/reference.csv)、[异常](reports/022/counts.csv)、[同步去一](reports/022/leave_one.csv)与[冻结复核](reports/022/checks.json)。
+- 2026-12-21 完成[第 023 轮](CODEX_NEXT.md)。见[报告](reports/023/REPORT.md)、[主表](reports/023/summary.csv)、[逐片与复用](reports/023/repeat.csv)、[诊断](reports/023/diagnostics.csv)、[连续分组](reports/023/batches.csv)、[同步去一](reports/023/leave_one.csv)与[核验](reports/023/checks.json)。
+- **C 保留跨库倍数线索，theta 幅度预测命中。** QNLI / BERT-base / TRAK-5 第 0 单元，两个面板各档 200 对。C 倍数 1.541391 / 1.519021，接近下界 1.5，最小余量 0.000400663。Δtheta 为 0.00828021 / 0.00829042 个百分点，冻结预测 0.00778191。同步去一 200 次均未改判，但 20 个连续分组中 9 个低于 C 的倍数下界，800 个配对差中 95 个为负。没有独立参考，不能声称精确翻倍或准确性改善。
+- 冻结后仅下载两份指定缓存。新增 5,557 次 CPU 评分，复用 443 次。训练、归因重算和付费均为 0。11 项测试、双导出及公开复算通过。执行 `python -I -S -B tools/summarize023.py` 复核。保留 runs/report023、runs/rebuild023 和旧锁。历史原判不变，020 仍为 stop。本轮结束，未启动 024。
+
+## 第 022 轮
+
+- 2026-12-21 完成[第 022 轮](reports/022/TASK.md)。见[报告](reports/022/REPORT.md)、[主表](reports/022/summary.csv)、[逐片组件](reports/022/repeat.csv)、[诊断](reports/022/diagnostics.csv)、[参考误差](reports/022/reference.csv)、[异常](reports/022/counts.csv)、[同步去一](reports/022/leave_one.csv)与[冻结复核](reports/022/checks.json)。
 - **保留本库两个尺度近似倍数关系的线索。** TRAK-10 第 0 单元，每行四条路径分别使用同一批 4,000 份输出各一次。完整 C 分组相对偏移 g100 为 +0.793593% / +0.786440%，g200 为 +0.394864% / +0.388751%。倍数 2.009788 / 2.022993。两流各档 200 对，六项余量严格为正，200 次同步去一均通过。100 子集档不存在整行无触底裁剪的样本，子组方向未测。分组 C 的参考 RMSE 在各格都高于直接 C。
 - 新增 5,200 次 CPU 评分，复用 800 次，无新增训练、归因重算、下载或付费。预测、主判定与同步去一先于旧参考连接。13 项测试和 020、021 回归通过，双导出一致。执行 `python -I -S -B tools/summarize022.py` 复核。保留 runs/report022、runs/rebuild022 和历史缓存。保留 019–021 原判，020 仍为 stop。未确认函数形式或跨库规律，按约停止，未启动 023。
 

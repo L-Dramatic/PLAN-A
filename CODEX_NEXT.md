@@ -1,148 +1,167 @@
-# PLAN-A 第 022 轮 · 同一批训练输出，分组评分的偏移会随子集数翻倍而减半吗？
+# PLAN-A 第 023 轮 · 把分组偏移的倍数预测带到 QNLI / BERT
 
-交给本地 Codex 后执行。先查 Git 状态、分支、远端、AGENTS.md、HANDOFF.md、当前任务和断点。只读现有 CIFAR-10 / ResNet-9 输出库与 TRAK-10 归因缓存，CPU 计算。新增训练、归因重算、下载和付费均为 0。不用 MNIST，不接触 201 个留出目标。禁止调参和补抽。完成即停，不启动 023。
+本任务交给本地 Codex 后执行。先看 AGENTS.md、HANDOFF.md、根任务、工作区、分支、远端和断点。使用现有 CPU 环境与作者已发布的缓存。只在缺失时获取第 3 节指定的两份公开 QNLI 文件。禁止新增训练、重新计算归因、付费、访问 MNIST 或 201 个留出目标。结束即停，不开始 024。
 
-## 1. 唯一主问题
+## 1. 主问题与已知信息
 
-固定每行同一批 20×200 份模型输出。在 TRAK-10 上，先把每个子集的 20 个训练副本分成四组分别评分再平均，相比直接合用 20 个副本评分，完整校正分数 C 是否会偏高？把 200 个子集分为两个 100 个子集的面板再等权平均，这个相对偏移是否变成约两倍？
+**唯一主判沿用 022 的完整校正分数 C 和原来的倍数范围。** 这次把 CIFAR-10 / ResNet-9 / TRAK-10 换成 QNLI / BERT-base / TRAK-5。仍使用同一批训练输出比较四个 5 副本组分别评分再平均，与直接合用 20 个副本评分。检验每次计算 100 个子集的正向偏移是否约为计算 200 个子集时的两倍。
 
-这里变动的是**评分前如何分组**。四种算法路径都覆盖同一组 4,000 份模型输出。每条路径内每一份恰好用一次。底层训练模型、归因预测、查询与训练预算均不变。m 是每次调用评分器时包含的子集数。
+另作一项预先量化的机制诊断。校正 Pearson 均值 theta 的偏移随面板变化的**绝对幅度**能否由作者已经公布的噪声水平预测？即使诊断成功，也不得挽救失败的 C 主判。
 
-保持 019、020、021 原判。020 的公式检验仍为 stop。本轮不再用选哪五个副本来选公式。用已有 TRAK-10 做同库、跨归因方法检验。020 的 T 单组和全组结果已经看过，新增块和半面板结果尚未看过。不能写成新数据集独立复验。
+- [022 报告](https://github.com/L-Dramatic/PLAN-A/blob/e3306362cf51759cb8564275ef784af2bdd70494/reports/022/REPORT.md) 的 C 倍数为 2.009788 / 2.022993，两档各流 200 行差均为正。保留 019–022 的全部原判，尤其 020 仍为 stop。
+- 022 后事后复算见文末。按行计算相对偏移倍数时，有 377/400 行落在 (1.5,2.5)，23 行超过上界。原主检验仍用均值之比。m=200 时 SOURCE 和 TRAK 的 theta 偏移均约 +0.35%，转换到 C 后分为约 +0.31% 和 +0.39%。直接合用 20 个副本的 C 在 022 的四格中，对旧参考的 RMSE 均低于分组 C 和分组 H。
+- 本轮更换了数据、模型和归因配置。QNLI 与 CIFAR-10 来自不同任务库，不能把所有差异归于某个单独因素。作者已公布 QNLI 噪声及其他结果。新证据只涉及下述尚未打开的分组对照。没有独立参考副本，不评估真实 LDS、排名、成本节省或准确性改善。
 
-## 2. 冻结前已见的 SOURCE 现象
+## 2. 先冻结，后打开新库
 
-参阅 [021 公开报告](https://github.com/L-Dramatic/PLAN-A/blob/6ad457d07f1125fc3a289a2da2697df08fd231a3/reports/021/REPORT.md)。互换主检验通过。以下为看完报告后按 020、021 公开表配对的**事后发现**，附录可独立重现。
+历史实验锚点 `e3306362cf51759cb8564275ef784af2bdd70494`，另有对话同步 `7808a1c`。从 Git 原字节将 022 任务归档为 reports/022/TASK.md，更新旧报告和交接里的链接，再把本任务放入根 CODEX_NEXT.md。若已替换，从历史提交取旧文件。保留用户改动，禁止覆盖旧任务、结果、代码与锁。
 
-- 每行用 I、B1、B2、B3 四个互斥五元组分别评分，取四个分数的算术平均，再减去同一行用 J 的 20 个副本直接算的分数。完整校正 C 在两流各 200/200 行为正，相对均分差为 +0.309035% / +0.316274%。但 400 行中有 387 行至少一个块的分数低于 J。swap 不属于四块。
-- 普通 Pearson 均值 rho 的差在 400 行全负，经过噪声校正的 Pearson 均值 theta 全正。跳过秩去偏的 A 仍全正。无方差触底的 385 行也保留 C 的方向。可把定位提前到噪声校正阶段，尚未分清其内部机制。不能把原论文的有限子集秩校正定理当作整个非线性评分在分组下可交换的保证。
-- 第 020 轮 H 的两流相对均分差变成 −0.025941% / −0.018547%，逐行差 159/400 为正。G 全负。对历史参考 R，分块 C 比直接 C20 的 RMSE 升高 5.887% / 7.102%。分块 H 对比直接 C20 的降幅分别为 +0.596% / −1.001%。请区分组间一致性与到参考的误差。
-- [作者代码](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/src/corrected_lds/pools/runner.py#L42-L49) 的 nested 训练种子是 50000 + 10000 × 副本行号 + 子集编号。I、J 所选的是库的副本行号。不同子集的同一行用的是不同训练种子，不能推断存在跨所有子集的“好种子”。
-
-## 3. 历史归档与输入冻结
-
-1. 实验锚点 `6ad457d07f1125fc3a289a2da2697df08fd231a3`，其后 `7cab0ac` 同步了对话。保留用户所有修改。从 Git 原字节将 021 根任务归档为 reports/021/TASK.md，修复旧报告和交接中相应链接，再将本任务安放于根 CODEX_NEXT.md。若旧根文件已替换，从历史提交取原文。冲突保留双方。旧结果、旧锁和旧代码不可重写。
-2. 核验下表、两轮 checks 中的脚本、依赖、文件摘要和历史锁。跑 020、021 公开复核与回归测试、附录复算。用 .venv015 与作者版本 `3cccdeab679bbcd5597ddecfb5be3ec04904e1c7`。仅加载 runs/report015/cifar10/pool.npz 和 runs/report016/pool_tda_trak10.npz。核对 020 frozen.files、bank、inputs.T。T 为 TRAK-10 第 0 个单元，内含 10 个成员，禁止再平均其他单元。验证 nested、40×300×2000、预测 300×2000、float64、查询顺序、子集顺序、训练顺序与数值有限性。
-3. 使用新的 tools/*022.py、runs/report022 和 reports/022。首次评分前，冻结任务、脚本及依赖、输入、环境、抽样计划、预算、阈值和失败处理，持久化并回读。每个断点绑定锁、整行计划摘要、流、b、面板和组别。续算只补缺失，哈希冲突即停。若缺缓存，标未完成并报告，不下载或补训练。
-
-| 历史文件 | SHA-256 |
+| 旧文件 | SHA-256 |
 |---|---|
-| 021 原 CODEX_NEXT.md | `95a57cded4655e90d0fa3133802f247432bfa09a3f4345e4a62d9305b44a2f77` |
-| reports/021/checks.json | `71cd1dcfa285ab2c440dd070b36292b0deb3a4ac6f16191b45cf082de6c0b025` |
+| 022 原 CODEX_NEXT.md | `037a92b3b9bd977b0fdf56819c838ccef1d4f635054a6e84e03ef8694003f6ab` |
+| reports/022/checks.json | `64a7b49d0dc2bf4b20c0574970835e69f090033330bf236703fb69b4c9e9e8d5` |
+| reports/022/repeat.csv | `ce4e8304edd2b9e027b58f7a7f6b5633215b0772a674659e7132a1f2d31a362a` |
 | reports/021/repeat.csv | `916fd3084755d7c847e4bd0cb458b48e627995acae35cdf0d6f64aef2f460836` |
-| reports/020/checks.json | `c2127ca92b3dc858759c9b33d8844f8d2436c86b5a593d8215011ba4d7785d5f` |
 | reports/020/repeat.csv | `06b54c96e77ee4d20a617ab49e34bf8118aba77f5d66881438a48545ef1c8146` |
 
-## 4. 抽样和精确预算
+先核验历史摘要与依赖，运行 `python -I -S -B tools/summarize022.py`、022 回归和附录。先写 tools/*023.py 及合成测试。核验作者源码、清单和论文已发布的标量，使用合成输入验证完整流程。把任务、脚本、依赖、环境、预期输入 SHA、预测数值、两个面板、全部判据、失败处理与预算写入 runs/report023 新锁并回读。**此后**才获取或打开 QNLI 两份文件。记录实际输入核验回执，不重写事前锁。若已有新库读数或其他未预期观察，诚实记录何时看过哪些，不能声称全盲。断点绑定锁、输入和切片，已有有效结果只做复用。
 
-逐行沿用 021 两流各 b=0…199 的已验证计划。可通过 freeze021.plans(setup()[1], pins020) 重建，取返回的第一项，核对 021 计划 SHA。每行执行下列操作。行号均保持原有顺序。
+## 3. 输入与口径
 
-```python
-a, b = map(int, row021[:2])
-M, groups = freeze021.split(row021)
-parts = np.sort(np.random.default_rng([22,17,a,b]).permutation(M).reshape(2,100), axis=1)
-row022 = np.r_[row021, parts.ravel()]
-```
+固定作者[源码](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7)、[文件清单](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/banks-manifest.json)、[数据卡](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/docs/hf-dataset-card.md)。沿用 .venv015 和 vendor/corrected-lds015，核对 Git 版本 `3cccdeab679bbcd5597ddecfb5be3ec04904e1c7`。数据版本 `8aabc7644540c272f5c10d88df608de6774a0657`。只需如下两个文件，放 runs/report023/qnli/ 或引用相同 SHA 的已有副本。禁止全库下载。
 
-M 为 020 的 200 个子集。左右半面板 L、Rhalf 为 parts 的两行，互不相交且并集为 M。两个半面板必须使用完全相同的 I、B1、B2、B3、J。四块互斥且并集等于 J，J 与 ref 不交。不要使用 019 的旧 100 个子集。对每流 200×467 计划按小端 int64、C 顺序求 SHA-256。
-
-| 流 | 计划 SHA-256 |
+| 文件 | SHA-256 |
 |---|---|
-| 0 | `93d33c5cb42ca98ccbded3903c3abdca2df5b147cbdfa83c32fdd156db3f21d4` |
-| 1 | `9b62e507b43635464ace903020699791d4bdafd1b33574891153ae5a1d18266d` |
+| qnli/pool.npz | `28af92131ebbbe4f6de719785944b018ef009e56266f849c730cd49e8fb96502` |
+| qnli/pool_tda_trak5.npz | `94bd4d098131d29f3fb472bc567bd05de21ab1047cfa0e4c906a879c11cd81dd` |
 
-| 评分面板 | 复用 020 的 T | 新评分 | 新行数 |
-|---|---|---|---:|
-| M 整体，m=200 | I、J | B1、B2、B3 | 1,200 |
-| L，m=100 | 无 | I、B1、B2、B3、J | 2,000 |
-| Rhalf，m=100 | 无 | I、B1、B2、B3、J | 2,000 |
+先读本地 pinned manifest，按其 url + "/qnli/" + 文件名，用作者 corrected_lds.banks.hub.download 和清单 SHA 获取缺失项，再单独复验。若文件已有但哈希冲突，保留冲突文件，不覆盖。不得换版本、换模型、绕过配对检查或改用其他任务。若不可用，保存锁与排查结果，报告未完成。
 
-总共 6,000 条逻辑评分，复用 800，新增上限 5,200 次 CPU 缓存评分。按 (T,m=200,r,stream,b) 读旧表，估计字段白名单排除参考 R。对 021 同一面板、同一组的 SOURCE 公开行交叉核对只依赖训练读出的量，如 lambda、触底数，勿用 SOURCE 的相关结果替代 T。
+调用 load_pool、load_pool_tda、predictions_tda(pool,tda,[0])。核验 _harness.bank_stamp 与 paper/plotdata/fig2.json 的 banks.qnli 完全一致。训练数 50,000，子集占比 0.5，输出 20×400×2,000，预测 400×2,000。检查 nested、训练和查询顺序、子集摘要、float64、全有限、TRAK-5 的 e_features=5、单个归因单元 0 与 tda.g[0] 一致。记录实际元数据和载入版本。TRAK-5 内的五个成员与训练输出的五副本组是两条不同的轴。
 
-- 切片为 `g_T[panel]` 与 `pool.margins[np.ix_(group,panel)]`。沿用作者 _heldout.seed_noise(pool)、stacked、CLIP=2、全部 2,000 查询。每一片独立估计噪声、秩与转换因子。先算每片完整分数，再平均分数。
-- m=200 复用 components020.components。m=100 可在新脚本以 components019.observe 和 020 的公式实现通用版。保持 m 相关的形状、U=((m+1)N−3K)/(m−2)、Kendall 分母 m(m−1)/2、方差 ddof、触底、截断和回退规则。沿用 components020.candidate(m,r,...) 计算 H。不要改历史脚本。两流 b=0、199 的新切片独立核验秩与逐查询公式。若复用 019 的组件，注意其中同名 D 与 020 的含义不同，本轮无需 D。
+## 4. 固定面板与预算
 
-## 5. 先锁定主判定
-
-对每个分数 X、每流每个 b、每个 panel，令 B(panel) 为四块 X 的平均，P(panel) 为直接 J 的 X。以下写法省略流和 b 下标。
-
-```text
-B200 = B(M)                              P200 = P(M)
-B100 = (B(L) + B(Rhalf))/2               P100 = (P(L) + P(Rhalf))/2
-d_m(b) = Bm(b) − Pm(b)
-g_m = 100 × (mean_b Bm / mean_b Pm − 1)
-```
-
-每档每流各 200 对。只对组分数先平均，再对 b 求均值，最后做比值。不得平均行比值、半面板比值或两流比值。两档 g 单位为 %。**主分数仅为 T 的作者完整校正 C**。
-
-事前工作预测为偏移约与 1/m 成比例。用 2 的上下各 25% 作为本轮研究取舍的容忍带，属于人为预设的实用界限，不是置信区间或理论定理。每流的三项余量为
-
-```text
-g200
-g100 − 1.5 × g200
-2.5 × g200 − g100
-```
-
-- 仅两流六个未舍入余量均严格为正才**保留近似倍数关系的线索**。只能称两个尺度与该预测相容，不能确认函数形式。报告两流的 g100、g200、倍数和余量。
-- 任一余量不大于零则**停止近似倍数主张**。若两档同为正但倍数不符，单独保留方向观察。不得改用 theta、H、任一流或新划分替代主判。若分母无效、绝对值 ≤1e−12、配对不足或 C 缺失，标未完成。无效或极小的倍数分母标 NA。保留所有异常，不删除或替补。辅助项缺失不改变有效主判。
-- 每次两流全部条件同步去掉同一 b，重算 200 次，报告余量范围、变号与触零数。只衡量单行敏感性。预测、主判、去一与摘要落盘回读后才为辅助分析连接旧参考。
-
-## 6. 预定诊断与交付
-
-1. 逐流、逐档报告 rho、theta、N、A、C、H 的 g，d 的均值、标准差、分位数、极值、正负平计数，以及四块中至少一块低于 J 的行数。m=100 的逐块比较对同名块先跨两半平均。单列无触底、无截断行的计数与方向，保留全表为主。H 在 m=100、200 各用对应 m。另报 C 和 H 的 g100−g200，避免仅从差距缩小推断更准确。
-2. 辅助比较到既有参考 R 的误差。按 020 的 T 与 b 核验 R 在流和 r 间一致。每流每档报告 B(C)、P(C)、B(H)、P(H) 各自到 R 的 RMSE、均值误差和标准差。R 是历史高预算估计，具有噪声且共享公式。无论结果如何都不改判。无须新算 R。
-3. 测试覆盖两半错配或重叠、少块、重复键、J 混用、跨流错位、先后平均顺序、正负号、阈值等号、缺失、断点和旧结果回归。只用公开表的独立脚本重建主表、全部去一、异常与主要辅助结果。双导出验证一致。
-4. 在 reports/022 保留 REPORT.md、summary.csv、repeat.csv、leave_one.csv、checks.json 和必要诊断表。逐片键为 stream、b、panel、group，保留 m、r、N、K、U、rho、theta、F、lambda、C、A、H、触底与裁剪等诊断、有效性与缺失原因。复用项可精确链接至旧表。更新 HANDOFF.md，记录输入版本、命令、预算、失败、反例和停止条件。
-5. 共享库和重复抽样不构成独立实验。不要推断训练成本降低、评分排名改进、发现作者错误或跨数据集成立。若主判通过，下一步才考虑在独立任务库冻结外部预测，本轮不启动。遵循已有发布授权，逐项检查暂存文件，脱敏后提交允许公开的内容。不推送缓存、原始输出、种子及子集清单、权重、原始聊天或私人路径。不强推。交付时说明提交与远端核验结果或实际阻塞。
-
-## 附录 · 独立复算 021 后的公开表观察
-
-在仓库根运行。只依赖 NumPy 和公开 CSV。这里读取的是已经发布的 S 历史参考，不向 022 注入任何参考。
+QNLI 共 20 个训练副本行，全部用于估计。J=np.arange(20)。先将全部 400 个子集固定分成不重叠的面板 0 和 1，各 200 个。每个面板内部做 200 次重分组。同一 b 的 L、Rhalf 与 M 使用完全相同的副本组。m=100 的两半不重叠且覆盖 M。每个副本组的五个行号升序，保留四组抽取顺序。
 
 ```python
-from pathlib import Path
+import numpy as np
+import hashlib
+panels = np.sort(np.random.default_rng([23,400]).permutation(400).reshape(2,200),axis=1)
+for a,M in enumerate(panels):
+    plan = []
+    for b in range(200):
+        half = np.sort(np.random.default_rng([23,100,a,b]).permutation(M).reshape(2,100),axis=1)
+        G = np.sort(np.random.default_rng([23,5,a,b]).permutation(20).reshape(4,5),axis=1)
+        plan.append(np.r_[a,b,M,half.ravel(),G.ravel()])
+    arr = np.asarray(plan,dtype="<i8")
+    print(a,arr.shape,hashlib.sha256(arr.tobytes()).hexdigest())
+```
+
+| 面板 | (200,422) 矩阵的 SHA-256 |
+|---|---|
+| 0 | `246ac571d4a81a9157f74053212f5ffb4279c34dc533744c93bca5c87b1e6d06` |
+| 1 | `4fc11ea3fc18fde5b0f3774051167fc31683976c8f7c5a39ad6097f0a8068f3d` |
+
+对每行核对四条路径均恰好覆盖 J×M 的 4,000 个单元一次。每个面板各 200×3×5=3,000 条逻辑评分。按同一输入下有序的 (子集向量, 副本向量) 精确去重，分别应有 2,775 / 2,782 个不同切片，合计上限 5,557 次新评分。M 的 J 只需每面板算一次，个别五元组也会碰巧重复。保留抽样重数、所有 6,000 个逻辑键和复用映射。不要把重复行当成新训练。
+
+按 022 路径取 g[panel] 和 pool.margins[np.ix_(group,panel)]。m=200 用 components020.components，m=100 用 components022.half_components。保持作者 _heldout.seed_noise(pool)、stacked、CLIP=2、2,000 查询，原有方差触底、相关截断、回退和无效处理。先评分再等权平均。首尾 b 的独立秩和逐查询校验应覆盖必要的去重键。沿用 022 的断点和回读逻辑，在本轮新文件内适配 QNLI，勿调用固定依赖 CIFAR 的旧运行入口。
+
+## 5. 主判与独立报告的机制预测
+
+对每一分数 X 和面板 a 分开计算。B(panel) 为四个五副本分数的均值，P(panel) 为 J 直接评分。定义与 022 一致。
+
+```text
+B200 = B(M)                      P200 = P(M)
+B100 = [B(L)+B(Rhalf)] / 2       P100 = [P(L)+P(Rhalf)] / 2
+d_m(b) = Bm(b) − Pm(b)
+g_m(X) = 100 × [mean_b Bm(b) / mean_b Pm(b) − 1]
+```
+
+g 用百分数，两个 g 的差用百分点。先在 b 内组合，再跨 b 分别求均值，最后求比值。禁止直接平均行比值、半面板比值或跨面板比值。
+
+### 主判只用 C
+
+每个面板各 200 对。下列三项用于两个面板，共六项未舍入余量均严格为正才保留跨库倍数线索，任一为零或负即停止该主张。
+
+- g200(C)
+- g100(C) − 1.5 × g200(C)
+- 2.5 × g200(C) − g100(C)
+
+沿用 022 的实用界限。完整报告两个 g、各自绝对分数差、倍数、最小余量和增减平，无论成败都保留反例。若主数据不全、核心计算非有限、P 均值绝对值不大于 1e−12 则未完成，不删行重抽。接近零的 g200 不报告不稳定倍数，按余量判定。同步去掉同一 b 做 200 次复算，报告范围与变号。给出各面板 b 按原顺序分成十组、每组 20 行的 g 和两档差，描述随机划分敏感性。不得把 b、两面板或十组当作独立训练库。
+
+### 机制诊断只用 theta，不参与主判
+
+取作者 [paper/plotdata/fig2.json](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/plotdata/fig2.json) 中 fig2.a.series 的 bank=qnli 且 tda=pool_tda_trak5 条目的 lambda_median，固定为 0.18777943860856183。对照 CIFAR-10 的对应 TRAK-10 条目为 3.4301459729446515。采用全库已发布中位数，不取 lambda_median_fit、rmse 的 lambda_med 或本轮均值。下式是从原有局部近似延伸到校正 Pearson 分组差的**新工作预测**。作者没有给出这条预测。中位数可能无法覆盖查询异质性，也不能据此推出最终 C 的偏移。
+
+```python
+def predict(m,lam):
+    def beta(r):
+        t=lam/r
+        return (0.5*t+0.75*t*t)/(m-1)+0.75*t*t/(m*(r-1))
+    return 100*((1+beta(5))/(1+beta(20))-1)
+lam=0.18777943860856183
+p=predict(100,lam)-predict(200,lam)
+print(predict(100,lam),predict(200,lam),p)
+```
+
+- 预计 g100(theta)≈+0.015488%，g200(theta)≈+0.007706%。唯一量化诊断为两者之差 Δtheta，预测 p=+0.0077819141 个百分点。相同公式代入 CIFAR-10 约 +0.341530 个百分点。两项预测均在打开 QNLI 结果前锁定。
+- 分别报告 Δtheta、相对 p 的带符号误差、绝对误差、相对零预测的误差及各自去一范围。只有两个面板均满足 0.5p < Δtheta < 1.5p，才称本次幅度预测命中。这要求实测 Δtheta 到 p 的距离小于到 0 和 2p 的距离，即 |Δtheta−p| 同时小于 |Δtheta| 与 |Δtheta−2p|。这是自定的比较标准，不是置信区间。缺数据单列未测，不能替换指标。
+- 保留 rho、theta、N、A、C、H、W 的 g 与方向，其中 W=2 sin(π clip(U,−1,1)/6)/rho。对非回退片核对 C=h(theta×W)，h(t)=6 asin(clip(t,−1,1)/2)/π。固定同一小面板 J 的 W，用各块自己的 theta，算 C_fixed=h(theta_block×W_J) 再按常规求 g。只作定位，不能说是五副本可用的新算法。有回退时保留原始 C，相关分解缺失记 NA。不改变主判。
+- 若 C 失败而 theta 命中，明确停止完整评分的跨库倍数主张。若 C 成功而 theta 失败，保留现象，拒绝本次精确幅度解释。若两者失败，不继续调 λ 或挑方法。两者均成功也只报告两个任务、两个尺度的证据。任何结果本轮都结束。
+
+## 6. 交付和复核
+
+在 reports/023 保留 REPORT.md、summary.csv、repeat.csv、diagnostics.csv、leave_one.csv、checks.json 与复现命令，更新 HANDOFF.md。首段写 C 主判和 theta 诊断两项结论。报告条件、有效分母、未测、触底裁剪、失败与预算，明确同一面板的 P200 恒定。保持逐片逻辑键 a、b、panel、group 和 022 组件精度，支持按键追溯复用，不能删去反例。公开表足以复算所有主判、去一及关键机制诊断。
+
+测试覆盖错误输入配对、半面板混入、五元组重叠、重复键、同一切片跨 b 复用、阈值等号、极小分母、无效与续算。独立脚本只用公开表重建，双导出一致。按既有授权范围脱敏提交及核验远端，不强推。加入上游数据来源、版本和许可。原始模型、样本、查询、逐例输出、实际副本或子集清单、绝对私有路径和原始聊天不上传。
+
+## 附录 · 复算 022 后的观察
+
+运行位置为仓库根。无需训练缓存。第一项检查逐行偏移。第二项给出有限扰动界。022 的 J 全无触底，所有片均无相关裁剪。若**只在原触底位置**把放大倍率从 2 任意调低到 [1,2]，保留其他位置、普通 Pearson 和秩统计量，则每个相关项最多移动 0.5，因为原来 |2p_q|≤1。故 theta 最大移动 floor/4000。通过单调转换传播至 C，再对两档作最保守的上下界组合。此界不覆盖改变触底集合、完全解除上限或改动其他分量。最后对同库同面板 SOURCE、TRAK 做 W 固定诊断。
+
+```python
 import csv
+from pathlib import Path
 import numpy as np
 
 def read(tag):
     with Path("reports",tag,"repeat.csv").open(encoding="utf8") as f:
         return list(csv.DictReader(f))
-
-old,new = read("020"),read("021")
-def take(group):
-    if group in ("I","J"):
-        r = 5 if group=="I" else 20
-        rows = [z for z in old if z["method"]=="S" and int(z["r"])==r]
-    else:
-        rows = [z for z in new if z["stage"]==group]
-    rows.sort(key=lambda z:(int(z["stream"]),int(z["b"])))
-    assert [(int(z["stream"]),int(z["b"])) for z in rows]==[
-        (s,b) for s in range(2) for b in range(200)]
-    assert all(z["valid"]=="1" and int(z["m"])==200 for z in rows)
-    keys = ["rho","theta","A","C","H","G","floor","clip"]
-    if group=="J":
-        keys.append("R")
-    return {k:np.array([float(z[k]) for z in rows]).reshape(2,200) for k in keys}
-
-full=take("J")
-pieces=[take(name) for name in ("I","B1","B2","B3")]
-def blocks(k):
-    return np.stack([p[k] for p in pieces],axis=1)
-def avg(k):
-    return blocks(k).mean(1)
-def g(x,y):
-    return 100*(x.mean(1)/y.mean(1)-1)
-for k in ("rho","theta","A","C","H","G"):
-    delta=avg(k)-full[k]
-    print(k,g(avg(k),full[k]),(delta>0).sum(1),delta.min(1),delta.max(1))
-print("at least one lower",(blocks("C")<full["C"][:,None,:]).any(1).sum(1))
-clean=(blocks("floor").sum(1)+full["floor"]+blocks("clip").sum(1)+full["clip"])==0
-print("clean",clean.sum(1),((avg("C")>full["C"])&clean).sum(1))
-def rmse(x):
-    return np.sqrt(((x-full["R"])**2).mean(1))
-for k in ("C","H"):
-    print(k,"RMSE reduction vs direct C20",100*(1-rmse(avg(k))/rmse(full["C"])))
-swap=take("swap")
-for k in ("C","H","G"):
-    print(k,"swap",g(swap[k],full[k]))
+old,src,cur=map(read,("020","021","022"))
+def load(panel,method="T"):
+    rows=[]
+    for k in ("I","B1","B2","B3","J"):
+        if panel=="M" and k in ("I","J"):
+            r=5 if k=="I" else 20
+            v=[z for z in old if z["method"]==method and int(z["r"])==r]
+        elif method=="S":
+            v=[z for z in src if z["stage"]==k]
+        else:
+            v=[z for z in cur if z["panel"]==panel and z["group"]==k]
+        v.sort(key=lambda z:(int(z["stream"]),int(z["b"])))
+        assert [(int(z["stream"]),int(z["b"])) for z in v]==[
+            (a,b) for a in range(2) for b in range(200)]
+        rows.extend(v)
+    def col(k):
+        return np.array([float(z[k]) for z in rows]).reshape(5,2,200)
+    u,rho,theta,floor,clip,c=map(col,("U","rho","theta","floor","clip","C"))
+    assert np.all(u>0) and np.all(rho>0) and not clip.any() and not floor[4].any()
+    w=2*np.sin(np.pi*np.clip(u,-1,1)/6)/rho
+    def h(t):
+        return 6/np.pi*np.arcsin(np.clip(t,-1,1)/2)
+    assert abs(h(theta*w)-c).max()<1e-12
+    return np.stack([c,h((theta-floor/4000)*w),h((theta+floor/4000)*w),
+                     theta,h(theta*w[4])])
+def gap(x):
+    return 100*(x[:,:4].mean((1,3))/x[:,4].mean(2)-1)
+def each(x):
+    return 100*(x[0,:4].mean(0)/x[0,4]-1)
+full=load("M")
+half=(load("L")+load("Rhalf"))/2
+ratio=each(half)/each(full)
+print("larger, inside, above",(ratio>1).sum(1),
+      ((ratio>1.5)&(ratio<2.5)).sum(1),(ratio>2.5).sum(1))
+print("bounds",gap(half)[1]/gap(full)[2],gap(half)[2]/gap(full)[1])
+for name,x in (("SOURCE",load("M","S")),("TRAK",full)):
+    print(name,"C, theta, fixed W",gap(x)[[0,3,4]])
 ```
