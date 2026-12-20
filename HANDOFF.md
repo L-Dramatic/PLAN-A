@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-20 完成[第 019 轮](CODEX_NEXT.md)。见[报告](reports/019/REPORT.md)、[主表](reports/019/summary.csv)、[逐重复组件](reports/019/repeat.csv)、[两条分解路径](reports/019/paths.csv)、[反例分组](reports/019/groups.csv)、[同步去一](reports/019/leave_one.csv)和[冻结及核验](reports/019/checks.json)。
+- 2026-12-21 完成[第 020 轮](CODEX_NEXT.md)。见[报告](reports/020/REPORT.md)、[主表](reports/020/summary.csv)、[逐重复组件](reports/020/repeat.csv)、[理论与观测](reports/020/scale.csv)、[参考误差](reports/020/scores.csv)、[同步去一](reports/020/leave_one.csv)及[核验](reports/020/checks.json)。
+- **主检验未通过。停止声称当前公式解释了子集数变化。** 旧 100 个子集的逐行补集共 200 个子集。SOURCE 两流各 200 对，按 C、H、G 顺序，流 0 的相对平均差为 +0.245040%、−0.089496%、−0.424348%，流 1 为 +0.541731%、+0.206784%、−0.128485%。流 1 的 H 绝对差大于 G，200 次去一全部失败。H 的 SOURCE 参考 RMSE 四格均下降，TRAK-10 两流 20 种子档均变差。辅助结果不改判。019 原判保留。
+- 实测前已冻结。1,600 行预测和无参考判定核验落盘后连接 019 的 R。仅 CPU，新增训练、归因重算及下载均为 0。测试输入重复提供 R 的问题已修正，未改冻结代码。15 项本轮测试通过，双导出一致。运行 `python -I -S -B tools/summarize020.py` 可独立复核。保留 runs/report020、runs/rebuild020 和旧缓存。按约停止，未启动 021。
+
+## 第 019 轮
+
+- 2026-12-20 完成[第 019 轮](reports/019/TASK.md)。见[报告](reports/019/REPORT.md)、[主表](reports/019/summary.csv)、[逐重复组件](reports/019/repeat.csv)、[两条分解路径](reports/019/paths.csv)、[反例分组](reports/019/groups.csv)、[同步去一](reports/019/leave_one.csv)和[冻结及核验](reports/019/checks.json)。
 - **保留本库两档之间的反转线索。** SOURCE 固定作者噪声倍率与转换，只跳过秩去偏。每档每流 200/200 对。两流 Δ₅ 为 −0.000191781、−0.000326874，Δ₂₀ 为 +0.000429742、+0.000332590。同步去一均未变号。低预算仍有 97、87 行变差。20 种子档保留秩去偏时换倍率变差，去掉秩去偏后换倍率改善。固定读出对照中 Z 比 N 的 RMSE 低 4.44%、5.69%。参考有误差，不能推断普适阈值、因果或排名。
 - 先冻结，1,600 行预测落盘核验后才计算 P 和配对历史参考。仅 CPU，新增训练、归因重算和下载均为 0。13 项本轮测试通过，双导出一致。运行 `python -I -S -B tools/summarize019.py` 复核。保留 runs/report019、runs/rebuild019 及旧缓存。按约停止，未启动 020。
 

@@ -1,0 +1,536 @@
+{
+  "anomalies": {
+    "S20_0": {
+      "clip": 0,
+      "den_nonpos": 0,
+      "den_tiny": 0,
+      "fallback": 0,
+      "floor": 0,
+      "invalid_q": 0,
+      "z_inf": 0,
+      "z_nan": 0,
+      "zero_g": 0,
+      "zero_v": 0
+    },
+    "S20_1": {
+      "clip": 0,
+      "den_nonpos": 0,
+      "den_tiny": 0,
+      "fallback": 0,
+      "floor": 0,
+      "invalid_q": 0,
+      "z_inf": 0,
+      "z_nan": 0,
+      "zero_g": 0,
+      "zero_v": 0
+    },
+    "S5_0": {
+      "clip": 0,
+      "den_nonpos": 0,
+      "den_tiny": 0,
+      "fallback": 0,
+      "floor": 2,
+      "invalid_q": 0,
+      "z_inf": 0,
+      "z_nan": 0,
+      "zero_g": 0,
+      "zero_v": 0
+    },
+    "S5_1": {
+      "clip": 0,
+      "den_nonpos": 0,
+      "den_tiny": 0,
+      "fallback": 0,
+      "floor": 3,
+      "invalid_q": 0,
+      "z_inf": 0,
+      "z_nan": 0,
+      "zero_g": 0,
+      "zero_v": 0
+    },
+    "T20_0": {
+      "clip": 0,
+      "den_nonpos": 0,
+      "den_tiny": 0,
+      "fallback": 0,
+      "floor": 0,
+      "invalid_q": 0,
+      "z_inf": 0,
+      "z_nan": 0,
+      "zero_g": 0,
+      "zero_v": 0
+    },
+    "T20_1": {
+      "clip": 0,
+      "den_nonpos": 0,
+      "den_tiny": 0,
+      "fallback": 0,
+      "floor": 0,
+      "invalid_q": 0,
+      "z_inf": 0,
+      "z_nan": 0,
+      "zero_g": 0,
+      "zero_v": 0
+    },
+    "T5_0": {
+      "clip": 0,
+      "den_nonpos": 0,
+      "den_tiny": 0,
+      "fallback": 0,
+      "floor": 2,
+      "invalid_q": 0,
+      "z_inf": 0,
+      "z_nan": 0,
+      "zero_g": 0,
+      "zero_v": 0
+    },
+    "T5_1": {
+      "clip": 0,
+      "den_nonpos": 0,
+      "den_tiny": 0,
+      "fallback": 0,
+      "floor": 3,
+      "invalid_q": 0,
+      "z_inf": 0,
+      "z_nan": 0,
+      "zero_g": 0,
+      "zero_v": 0
+    }
+  },
+  "cost": {
+    "checkpoint_counts": {
+      "S20": 400,
+      "S5": 400,
+      "T20": 400,
+      "T5": 400
+    },
+    "new_reads": {
+      "S20": 1600000,
+      "S5": 400000,
+      "T20": 1600000,
+      "T5": 400000
+    },
+    "new_total": 4000000,
+    "reused_R_per_method": 1200000,
+    "shared_Y_once": 2000000,
+    "stages": {
+      "S20": [
+        {
+          "count": 400,
+          "cpu_seconds": 394.984375,
+          "seconds": 138.7807398000732
+        }
+      ],
+      "S5": [
+        {
+          "count": 400,
+          "cpu_seconds": 317.296875,
+          "seconds": 112.15582280000672
+        }
+      ],
+      "T20": [
+        {
+          "count": 400,
+          "cpu_seconds": 379.796875,
+          "seconds": 134.13340619998053
+        }
+      ],
+      "T5": [
+        {
+          "count": 400,
+          "cpu_seconds": 314.84375,
+          "seconds": 110.51960299990606
+        }
+      ]
+    }
+  },
+  "csv_sha256": {
+    "leave_one.csv": "a222cda0aa538b8463118b0d3fac4968ab68833840238ef186647e1f76a376f1",
+    "repeat.csv": "06b54c96e77ee4d20a617ab49e34bf8118aba77f5d66881438a48545ef1c8146",
+    "scale.csv": "5655d917dede83ed22efb5ee364d97eeae5db7f81f43bf67692f4b39dd0865af",
+    "scores.csv": "a65c905fac89af5b5ef8a28472e7595e14324a552e084efe499fc9f24e1f4793",
+    "summary.csv": "d3fe02e44ac73b1c8812340353a99fa443227c814ee5bde79c6cb9d629a15422"
+  },
+  "exploratory019": [
+    {
+      "gaps": {
+        "A": 0.0067742176667207055,
+        "C": 0.006812430441061279,
+        "H": 0.00011224317952196472,
+        "theta": 0.007566608029663913
+      },
+      "method": "S",
+      "ratios": {
+        "20": 0.9901900611817982,
+        "5": 0.990152493445323
+      },
+      "reduction": {
+        "20": {
+          "H": -0.0005428789059354067,
+          "L": -0.1321950080223211
+        },
+        "5": {
+          "H": 0.04627773065554852,
+          "L": 0.04044580657293939
+        }
+      },
+      "stream": 0
+    },
+    {
+      "gaps": {
+        "A": 0.007751740470887558,
+        "C": 0.007786703447647314,
+        "H": 0.0010647335565090454,
+        "theta": 0.00832264903250124
+      },
+      "method": "S",
+      "ratios": {
+        "20": 0.9901893223209578,
+        "5": 0.9901549748770438
+      },
+      "reduction": {
+        "20": {
+          "H": 0.0023769570163278964,
+          "L": -0.09892045949969441
+        },
+        "5": {
+          "H": 0.06562827846185959,
+          "L": 0.06663483967482875
+        }
+      },
+      "stream": 1
+    },
+    {
+      "gaps": {
+        "A": 0.007152259579380926,
+        "C": 0.007220397820892233,
+        "H": 0.0004990218940847946,
+        "theta": 0.0068897198369366475
+      },
+      "method": "T",
+      "ratios": {
+        "20": 0.9902864864295801,
+        "5": 0.9902194941412128
+      },
+      "reduction": {
+        "20": {
+          "H": 0.0038228768630438337,
+          "L": -0.5578910632300069
+        },
+        "5": {
+          "H": 0.21519946135702794,
+          "L": 0.19801136267311203
+        }
+      },
+      "stream": 0
+    },
+    {
+      "gaps": {
+        "A": 0.007950824921970634,
+        "C": 0.008021641608977781,
+        "H": 0.0012799770140097255,
+        "theta": 0.0073165110330564165
+      },
+      "method": "T",
+      "ratios": {
+        "20": 0.9902883693882782,
+        "5": 0.990218798310347
+      },
+      "reduction": {
+        "20": {
+          "H": -0.0014368898497865157,
+          "L": -0.5957406552015225
+        },
+        "5": {
+          "H": 0.244001951912713,
+          "L": 0.23429337651579896
+        }
+      },
+      "stream": 1
+    }
+  ],
+  "frozen": {
+    "bank": {
+      "M": 300,
+      "Q": 2000,
+      "R": 40,
+      "alpha": 0.5,
+      "code_version": "corrected-lds-0.1.0",
+      "dataset": "cifar10",
+      "n": 50000,
+      "query_hash": "72eeeba5111be6e3",
+      "train_hash": "0c79d6744e51f344"
+    },
+    "beta": "t=lambda/r. (.5*t+.75*t*t)/(m-1)+.75*t*t/(m*(r-1)). H m=200, G m=100 same t",
+    "budget": {
+      "S20": 400,
+      "S5": 400,
+      "T20": 400,
+      "T5": 400,
+      "attribution": 0,
+      "downloads": 0,
+      "training": 0
+    },
+    "checks019": "5476e7747d6975e6aae1e5f5633f691ebe25e42bed843b4cca483d3a5b6feb26",
+    "data": "https://huggingface.co/datasets/corrected-lds/data/resolve/8aabc7644540c272f5c10d88df608de6774a0657",
+    "details": "abs(d)<1e-12 omitted, other negatives kept. fallback abs(rho)<=1e-12. error ties <=1e-12",
+    "distinct": [
+      12000,
+      12000,
+      12000
+    ],
+    "environment": {
+      "device": "CPU",
+      "numpy": "2.3.5",
+      "platform": "Windows",
+      "python": "3.13.4",
+      "scipy": "1.16.3",
+      "threads": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "workers": 3
+    },
+    "failure": "missing or abs(mean20)<=1e-12 for primary terms incomplete, otherwise any failure stop",
+    "files": {
+      "pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+      "pool_tda_source_L3.npz": "eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2",
+      "pool_tda_trak10.npz": "f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c"
+    },
+    "inputs": {
+      "S": {
+        "features": 1,
+        "inner": "single-trajectory",
+        "member": 0,
+        "method": "source_L3",
+        "shape": [
+          300,
+          2000
+        ],
+        "subset_sha16": "5a80022843ba3099",
+        "units": 30
+      },
+      "T": {
+        "features": 10,
+        "inner": "separated-avg-eq15",
+        "member": 0,
+        "method": "trak10",
+        "shape": [
+          300,
+          2000
+        ],
+        "subset_sha16": "5a80022843ba3099",
+        "units": 50
+      },
+      "finite": true,
+      "margins": [
+        40,
+        300,
+        2000
+      ],
+      "order_match": true
+    },
+    "invalid": "retain rows. negative/nonfinite lambda or nonfinite output invalid. common valid pairs per gap",
+    "lock019": "968b22c59af2840aee379270f9cc7cc6db84363ee518ec1c511dc6130f4b673d",
+    "order": "verify all predictions then seal decision before joining R. sample SD, strict signs, leave same b out",
+    "plan019": [
+      "8e9fb1af184c5e60d4088728fd3d825064a681ff39c48087958587bbb55b05b4",
+      "9c400a405f24421324c8cb932ba03ad5ce09ea9ae47b885e56d53fe2b1cbf13e"
+    ],
+    "plan_sha256": [
+      "9d50d6f5ae555492f8020e66abeaae0d1ec2fb6d3253b71e82b43a4f1de6a2e9",
+      "87c89273f4a747c88ad68e4d6d9c25ad75f0d5aa8cc0e2614eaa274385e5b532"
+    ],
+    "repeat019": "2244b2fa86fba80d7a2cd227abf351c4016255d4bd1f3fc69761161960956bfe",
+    "rule": "S only both streams 200 valid pairs, g=mean5/mean20-1, gC>0, abs(gH)<min(abs(gC),abs(gG))",
+    "scripts": {
+      "components020.py": "1ed9c10657386f15cd2f3e03dcd2903516c9a08a81740ef48fc25a44f0883e0b",
+      "freeze020.py": "eb9e237dc710df90ec4e4c460c35e5d4dbf87bd9c44140f3c8379becc4bc650c",
+      "metrics020.py": "95638a6ab782facd3b2a595f0b56a505f2c46d9fce17b4fe5abd4e16e5958c77",
+      "run020.py": "e6fc56dc663910d0d5589d0df1b7282ab21733c595a1c8dae5c68ddd04dc8652"
+    },
+    "setting": "m=200 complement sorted, r=5 I or 20 J, nested stacked float64 CLIP=2 Q=2000 unit 0",
+    "source": "3cccdeab679bbcd5597ddecfb5be3ec04904e1c7",
+    "task_sha256": "872aaaba3f21b6cb02972d7cfcdf6ba67bba51eef8e1cf9b797a9c1806d4ddb1"
+  },
+  "invalid_rows": 0,
+  "lock_sha256": "632eb8dead2874fc1dc0df2e7006ef1ef3dfb2e4b4651a66b1f14f0f3e4cb62d",
+  "primary": {
+    "decision": "stop",
+    "gates": [
+      {
+        "c_positive": 0.0024503998465761345,
+        "method": "S",
+        "minimum": 0.0015554437321260162,
+        "n": 200,
+        "passed": 1,
+        "stream": 0,
+        "vs_C": 0.0015554437321260162,
+        "vs_G": 0.003348528156893571
+      },
+      {
+        "c_positive": 0.005417313949019453,
+        "method": "S",
+        "minimum": -0.0007829829104183395,
+        "n": 200,
+        "passed": 0,
+        "stream": 1,
+        "vs_C": 0.003349476443414101,
+        "vs_G": -0.0007829829104183395
+      },
+      {
+        "c_positive": 0.004235812609946432,
+        "method": "T",
+        "minimum": 0.0016125386489931337,
+        "n": 200,
+        "passed": 1,
+        "stream": 0,
+        "vs_C": 0.003360363056215787,
+        "vs_G": 0.0016125386489931337
+      },
+      {
+        "c_positive": 0.003596936185681354,
+        "method": "T",
+        "minimum": 0.0028661324248947517,
+        "n": 200,
+        "passed": 1,
+        "stream": 1,
+        "vs_C": 0.0033522988272347565,
+        "vs_G": 0.0028661324248947517
+      }
+    ],
+    "leave_sha256": "3d9313b335e1f65672c6c5f19c8c5a0d25123f73d67b517ffc173e92f36a8a0e",
+    "receipt_sha256": "5f9f00e96aba944ab8d76c2ad64f6a87cc4e350e3129ad295d722b634841859a",
+    "summary_sha256": "2bba7c2380e881d553dacf12e14d0451a293cae9b9004b59130325cc34c13b3a"
+  },
+  "primary_sha256": "34fb4d6d34766f5fcddb54d32d66db6c9cbbe630c3241317a41eb624a3d12842",
+  "public_rebuild": {
+    "comparisons": 41908,
+    "decision": "stop",
+    "gates": [
+      {
+        "c_positive": 0.0024503998465759125,
+        "method": "S",
+        "minimum": 0.0015554437321257941,
+        "n": 200,
+        "passed": 1,
+        "stream": 0,
+        "vs_C": 0.0015554437321257941,
+        "vs_G": 0.003348528156893571
+      },
+      {
+        "c_positive": 0.005417313949019453,
+        "method": "S",
+        "minimum": -0.0007829829104180064,
+        "n": 200,
+        "passed": 0,
+        "stream": 1,
+        "vs_C": 0.003349476443414101,
+        "vs_G": -0.0007829829104180064
+      },
+      {
+        "c_positive": 0.004235812609946876,
+        "method": "T",
+        "minimum": 0.0016125386489935778,
+        "n": 200,
+        "passed": 1,
+        "stream": 0,
+        "vs_C": 0.0033603630562164533,
+        "vs_G": 0.0016125386489935778
+      },
+      {
+        "c_positive": 0.003596936185681354,
+        "method": "T",
+        "minimum": 0.0028661324248947517,
+        "n": 200,
+        "passed": 1,
+        "stream": 1,
+        "vs_C": 0.0033522988272347565,
+        "vs_G": 0.0028661324248947517
+      }
+    ],
+    "max_abs_diff": 7.771561172376096e-16
+  },
+  "receipt": {
+    "binding": "632eb8dead2874fc1dc0df2e7006ef1ef3dfb2e4b4651a66b1f14f0f3e4cb62d",
+    "count": 1600,
+    "max_abs": {
+      "S20": {
+        "C": 0.0,
+        "F": 0.0,
+        "U": 8.326672684688674e-17,
+        "U_author": 0.0,
+        "pearson_q": 2.220446049250313e-16,
+        "rank": 0.0,
+        "rho": 0.0,
+        "tau": 0.0,
+        "theta": 0.0,
+        "theta_identity": 1.1102230246251565e-16
+      },
+      "S5": {
+        "C": 0.0,
+        "F": 0.0,
+        "U": 8.326672684688674e-17,
+        "U_author": 0.0,
+        "pearson_q": 2.220446049250313e-16,
+        "rank": 0.0,
+        "rho": 0.0,
+        "tau": 0.0,
+        "theta": 0.0,
+        "theta_identity": 8.326672684688674e-17
+      },
+      "T20": {
+        "C": 0.0,
+        "F": 0.0,
+        "U": 5.551115123125783e-17,
+        "U_author": 0.0,
+        "pearson_q": 3.3306690738754696e-16,
+        "rank": 0.0,
+        "rho": 0.0,
+        "tau": 0.0,
+        "theta": 0.0,
+        "theta_identity": 1.6653345369377348e-16
+      },
+      "T5": {
+        "C": 0.0,
+        "F": 0.0,
+        "U": 8.326672684688674e-17,
+        "U_author": 0.0,
+        "pearson_q": 3.3306690738754696e-16,
+        "rank": 0.0,
+        "rho": 0.0,
+        "tau": 0.0,
+        "theta": 0.0,
+        "theta_identity": 1.1102230246251565e-16
+      }
+    },
+    "rows_sha256": "7262eb8245738afcc035b225cd3bbc777c881aa4a2fdd754ed6a4380f077d99e"
+  },
+  "scripts": {
+    "components020.py": "1ed9c10657386f15cd2f3e03dcd2903516c9a08a81740ef48fc25a44f0883e0b",
+    "export020.py": "63998a8e8d44598c17d6b0f415418905a82572dad20677c2219122dd82fca890",
+    "freeze020.py": "eb9e237dc710df90ec4e4c460c35e5d4dbf87bd9c44140f3c8379becc4bc650c",
+    "metrics020.py": "95638a6ab782facd3b2a595f0b56a505f2c46d9fce17b4fe5abd4e16e5958c77",
+    "run020.py": "e6fc56dc663910d0d5589d0df1b7282ab21733c595a1c8dae5c68ddd04dc8652",
+    "summarize020.py": "9029363bcab1ca5fe4dcf329ab5e47c2da91ec13ae74c606976827b57c65c136",
+    "test_bias020.py": "6e7f71cc0a764d0b6fe159580fbcec1c7ba2f4a422be402f09c12b7c597589a0"
+  },
+  "tests": [
+    "test_H_G",
+    "test_complement",
+    "test_covariance_and_swapped_candidates",
+    "test_keys_and_missing",
+    "test_negative_and_degenerate",
+    "test_overlap",
+    "test_rank_both_m",
+    "test_ratio_of_means",
+    "test_reference_perturbation",
+    "test_resume",
+    "test_strict_and_secondary",
+    "test_sync_leave_flip",
+    "test_two_exports",
+    "test_wrong_hash",
+    "test_wrong_m_r"
+  ]
+}

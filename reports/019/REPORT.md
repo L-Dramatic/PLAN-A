@@ -1,6 +1,6 @@
 # 第 019 轮 · SOURCE 的秩去偏收益随训练种子数反转
 
-2026-12-20 · [任务书](../../CODEX_NEXT.md) · [配对统计](summary.csv) · [逐重复组件](repeat.csv) · [两条路径](paths.csv) · [反例分组](groups.csv) · [同步去一](leave_one.csv) · [核验记录](checks.json)
+2026-12-20 · [任务书](TASK.md) · [配对统计](summary.csv) · [逐重复组件](repeat.csv) · [两条路径](paths.csv) · [反例分组](groups.csv) · [同步去一](leave_one.csv) · [核验记录](checks.json)
 
 **两流均通过唯一预设判据。** 保持同一批读出、作者噪声倍率和相关系数转换，只把去偏秩相关换成普通 Spearman。相对独立种子参考，5 种子档的 RMSE 降低 4.16% 和 6.69%，20 种子档升高 12.49% 和 9.27%。两档的变化主要来自偏差平方。这里的反转仅指同库两个预算点之间的经验现象。
 
