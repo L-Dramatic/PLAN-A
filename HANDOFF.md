@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-20 完成[第 018 轮](CODEX_NEXT.md) SOURCE 同预算比较。见[报告](reports/018/REPORT.md)、[主表](reports/018/summary.csv)、[逐重复预测](reports/018/repeat.csv)、[同步去一](reports/018/leave_one.csv)及[核验](reports/018/checks.json)。
+- 2026-12-20 完成[第 019 轮](CODEX_NEXT.md)。见[报告](reports/019/REPORT.md)、[主表](reports/019/summary.csv)、[逐重复组件](reports/019/repeat.csv)、[两条分解路径](reports/019/paths.csv)、[反例分组](reports/019/groups.csv)、[同步去一](reports/019/leave_one.csv)和[冻结及核验](reports/019/checks.json)。
+- **保留本库两档之间的反转线索。** SOURCE 固定作者噪声倍率与转换，只跳过秩去偏。每档每流 200/200 对。两流 Δ₅ 为 −0.000191781、−0.000326874，Δ₂₀ 为 +0.000429742、+0.000332590。同步去一均未变号。低预算仍有 97、87 行变差。20 种子档保留秩去偏时换倍率变差，去掉秩去偏后换倍率改善。固定读出对照中 Z 比 N 的 RMSE 低 4.44%、5.69%。参考有误差，不能推断普适阈值、因果或排名。
+- 先冻结，1,600 行预测落盘核验后才计算 P 和配对历史参考。仅 CPU，新增训练、归因重算和下载均为 0。13 项本轮测试通过，双导出一致。运行 `python -I -S -B tools/summarize019.py` 复核。保留 runs/report019、runs/rebuild019 及旧缓存。按约停止，未启动 020。
+
+## 第 018 轮
+
+- 2026-12-20 完成[第 018 轮](reports/018/TASK.md) SOURCE 同预算比较。见[报告](reports/018/REPORT.md)、[主表](reports/018/summary.csv)、[逐重复预测](reports/018/repeat.csv)、[同步去一](reports/018/leave_one.csv)及[核验](reports/018/checks.json)。
 - **保留低预算噪声校准线索。** 同一行 5×100 份读出，两流各 200/200 有效。W500 对完整校正的 RMSE 差为 −0.000255163、−0.000408721，分别下降 5.53%、8.37%。所有同步去一仍为负，逐行却有 99 和 89 个反例。3 个非近零负分母均保留。D5000 对 Q5000、W5000 的 RMSE 均更低，只复用原校准端的 D4500 方向一致。共享读出和参考公式，不能推断真值、排名或外部表现。
 - 运行前冻结，预测落盘核验后才连接参考。仅 CPU，新增训练、归因重算和下载均为 0。本轮 11 项测试通过，双导出一致。运行 `python -I -S -B tools/summarize018.py` 可离线复核。保留 runs/report018、runs/rebuild018 及原有依赖。按约停止，未启动 019。
 

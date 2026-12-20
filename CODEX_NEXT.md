@@ -1,114 +1,130 @@
-# PLAN-A 第 018 轮 · 只给 500 份训练结果，噪声校准还能改善 SOURCE 评分吗？
+# PLAN-A 第 019 轮 · 训练噪声减小时，跳过秩去偏还占优吗？
 
-本任务交给本地 Codex 后执行。遵守仓库 AGENTS.md。只用已有缓存和 CPU。新增训练、归因重算、新下载均为 0。不启用付费服务，不动旧 MNIST 分支或 201 个留出目标。完成后停在 018。
+用户交给本地 Codex 后执行。先读仓库 AGENTS.md、HANDOFF.md 与当前任务。只用既有 CIFAR-10 / ResNet-9 缓存和 CPU。新增训练、重算归因、新下载均为 0。不使用付费服务，不动 MNIST 分支或 201 个留出目标。完成即停，不启动 020。
 
-## 1. 本轮要做的决定
+## 1. 为什么值得单独拆开这两步
 
-[017 报告](https://github.com/L-Dramatic/PLAN-A/blob/fec15f61c8d9108ae61bcde210db2f9e52bde517/reports/017/REPORT.md) 中，借助 EK-FAC 的 Q 优于 SOURCE 完整校正 C_S，但没有胜过仅用训练读出估噪声的 W。Q、W 每次各需 5,000 份已有训练结果，C_S 只需 500 份。一份指一个随机种子与一个训练子集对应的模型对全部查询的输出。
+[018 预设检验](https://github.com/L-Dramatic/PLAN-A/blob/2699fd9f5a4939ff0496c44a29c9fcdc564a4ec9/reports/018/REPORT.md)通过。与作者完整校正 C 使用完全相同的 5×100 份结果，简化评分 W 对 SOURCE 的参考 RMSE 降低 5.53% 和 8.37%。W 同时更换噪声倍率、跳过有限子集秩去偏、略去 Pearson 与 Spearman 转换，原比较无法区分三项作用。
 
-**唯一主问题**　在与 C_S 完全相同的 5 × 100 份读出上，直接估计一个共用的噪声倍率，能否使 SOURCE 的普通 Spearman LDS 更接近其高预算参考分数？
+以下是看过 018 后做的同库探索，不能充当新验证。对齐 015–018 的 (stream,b)，三种方法共 1,200 对 W 全部低于 C。SOURCE 有 150 行 C 本已低于参考，全部变差。在 016 有中间量的两个方法上，可直接拆解。
 
-**预算对照**　如果已经能用 5,000 份读出，把预算直接用于 SOURCE 完整校正效果如何？
+| 方法与操作 | 流 0 RMSE 降幅 | 流 1 RMSE 降幅 |
+|---|---:|---:|
+| TRAK-10 只跳过秩去偏 | +20.27% | +23.78% |
+| TRAK-10 只换噪声倍率 | −5.41% | −8.66% |
+| TRAK-10 两者都换，保留转换 | +23.30% | +23.83% |
+| TRAK-10 的 018 简化评分 | +22.48% | +23.68% |
+| EK-FAC 只跳过秩去偏 | +2.89% | +2.10% |
+| EK-FAC 只换噪声倍率 | +1.35% | +1.14% |
 
-全程沿用已看过的 CIFAR-10 / ResNet-9 库。这是同库探索。高预算参考也有误差，且与完整校正共享公式。下文比较的是估计分数的误差，不宣称恢复真值、改变归因排序、节省真实训练或获得外部验证。
+**研究假设**　当每个子集的训练种子较少时，两项校正合用可能让分数偏高。跳过秩去偏保留的向下偏差恰好抵消了一部分上偏。若这种解释成立，增加种子、减轻噪声后，这项优势应减弱，甚至反转。只有同方向的实测结果才可称与此解释相容，无法直接证明因果。
 
-## 2. 历史核验和冻结
+**论文范围**　[原文](https://arxiv.org/abs/2611.19451) §3.2、附录 D 与公式 (12)、(18)、(19) 区分了固定有限库上的普通 Spearman 和使用独立种子参考的组合校正。本轮主问题针对后者。前者只做单独的对照。不得把组合估计的 RMSE 变化写成对秩去偏无偏性定理的反证。
 
-1. 查分支、远端、工作区、HANDOFF、现有任务和断点。基点为 017 实验提交 `fec15f61c8d9108ae61bcde210db2f9e52bde517`，其后 `5b9e44e` 同步对话。允许正常后续提交。保留用户修改。核对下表中的 Git 原始字节，将原任务归档至 reports/017/TASK.md，修正 017 报告与交接中的任务链接，再安放本轮根任务。冲突时保留两份，单独记录路径。禁止改历史结果和冻结记录。
-2. 用 checks.json 核验 015–017 任务、脚本、CSV 和抽样。运行三轮公开复核及相关单测，按附录核对事后观察。记录失败和处理。017 的计划可从 tools/freeze017.py 的 plans017 与 parts 重建，逐行对回原计划，不能只核对行数。
-3. 复用 015 环境和 [作者代码](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7)，固定数据版本 `8aabc7644540c272f5c10d88df608de6774a0657`。核对本地 pool.npz 和 SOURCE L=3 第 0 条轨迹。训练读出形状 (40, 300, 2000)，SOURCE 预测形状 (300, 2000)。核实查询、子集顺序和摘要。S、E、T 分别指 SOURCE、EK-FAC、TRAK-10，均与旧轮同一配置。不得另选单元。
-4. 计算任何新结果前，在 runs/report018 冻结任务、代码、环境、输入、行键、抽样哈希、预算、主判据和失败规则。回读复核。使用新的 tools/*018.py 和 reports/018。断点绑定锁和每行抽样，已完成的不重算。缺缓存时完成仍可做的部分，明确列出未测项，不能根据结果临时修改配置。
+## 2. 先留档、核验、冻结
 
-| 输入 | SHA-256 |
+- 先查 Git 状态、分支、远端和已有产物。基点为 018 实验提交 `2699fd9f5a4939ff0496c44a29c9fcdc564a4ec9`，随后 `57abe55` 同步对话。保留后续正常改动。按 Git 原始字节归档 018 根任务至 reports/018/TASK.md，修复 018 报告及交接的任务链接，再换根任务。已有冲突则保留两份并记录路径。历史结果、锁和旧代码不得覆盖。
+- 核验以下 SHA-256，再沿 checks.json 追溯 015–018 的任务、脚本、公开表、输入与抽样摘要。运行 015–018 公开复算、相关测试和附录复核。用新的 tools/*019.py、runs/report019 和 reports/019。冻结前仅做上述历史核验、代码检查与合成测试。
+- 固定 [作者版本](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7)，沿用 .venv015、数据版本 `8aabc7644540c272f5c10d88df608de6774a0657`、float64、nested / stacked、CLIP=2、2,000 个查询。复用 runs/report015/cifar10/pool.npz、runs/report017/pool_tda_source_L3.npz 和 runs/report016/pool_tda_trak10.npz。依 015、017 和 016 的记录验文件哈希、训练/查询/子集摘要、成员及顺序。均只取原先的 [0]。如果只缺 TRAK-10 原始缓存，完成 SOURCE 并将缺项标未测，不得改主对象。
+- 读取任何新增实测结果前，锁定本任务、历史输入、版本与脚本、环境、抽样、预算、主判据及无效处理，回读复核。断点绑定输入与行键。若中断只补缺项。变更应留痕，不得事后调阈值、挑流、改参考或补配置。
+
+| 文件 | SHA-256 |
 |---|---|
-| 017 原 CODEX_NEXT.md | `2c292ed376a0085ce927f8bcbd03930931cbbe151cbe9353688a2fdaba36fdc5` |
-| reports/017/checks.json | `74d7a07860e1287d76039238d310c2ce2d233850e85b5f67675c256c49a8a360` |
-| reports/017/repeat.csv | `e4b737e16d9f2c69dcb9782547424aecd04828d919c091e5acab1c1c1dc093a9` |
-| runs/report015/cifar10/pool.npz | `28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1` |
-| runs/report017/pool_tda_source_L3.npz | `eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2` |
+| 018 原 CODEX_NEXT.md | `0bf9404af47800ab20d153b527beb17c94cf89c1e011defbf3e8949f4bd8e355` |
+| reports/018/checks.json | `666aa23444e27e3233cba0480e8dba5e0fc66d014b1d58c2f764734c515c2741` |
+| reports/018/repeat.csv | `c641be516fa1e748cc73b6ae5aac51727477b206dccd33e62380342f2ada2edd` |
+| reports/016/repeat.csv | `c18105190a569663cd99bdbb590a83a4d7ab8ca77460763bac007da2e04146fc` |
 
-## 3. 主实验只用原来的 500 份读出
+## 3. 一个主对象，两档种子数
 
-固定 stream 0、1，各 b = 0…199。每行沿用 017 的参考种子 ref（20 个）、估计种子 I（5 个）、校准种子 G（15 个）、估计子集 m（100 个）及子集排列 H。逐行验证三组种子互斥且覆盖 40 个种子。主预测只接收 I × m 的读出 Y 和同一行的普通分数 N。G、参考端、其他行、旧倍率一律不用于估计新系数。
+主对象 S 为 SOURCE L=3 第 0 条轨迹。T 为 TRAK-10 第 0 个归因单元，只作辅助。EK-FAC 仅用历史公开表，禁止扩展新配置。
 
-沿用 017 的噪声对照构造方式，把估噪声使用的种子数由 15 改为 5。不要原样调用分母硬编码为 15 的 metrics017.noise。只算 400 次，三种方法共用当行倍率。float64，无查询筛选。以下代码定义运算次序。
+沿用 017 的两流，各 b=0…199，复用 tools/freeze017.py 中的 plans017 和 parts。每行取 ref、m、I、G、H，保持原顺序，m 始终是原先 100 个子集。令 J 为 I 与 G 的并集升序排列。核验 I 为 5 个、J 为 20 个、I 包含于 J，ref 是与 J 互斥的另外 20 个种子。禁止从 D5000 的 250 个子集重新抽样。
 
-```python
-import numpy as np
-def small_scale(Y):
-    assert Y.shape == (5, 100, 2000) and Y.dtype == np.float64
-    assert np.isfinite(Y).all()
-    h = Y.var(axis=0, ddof=1).mean(axis=0)
-    v = Y.mean(axis=0).var(axis=0, ddof=1)
-    d = v - h/5
-    tiny = np.abs(d) < 1e-12
-    with np.errstate(divide="ignore", invalid="ignore"):
-        z = h / np.where(tiny, np.nan, d)
-    lam = np.nan if np.isnan(z).all() else np.nanmedian(z)
-    u = np.sqrt(1 + lam/5) if np.isfinite(lam) and 1 + lam/5 >= 0 else np.nan
-    counts = [int(t.sum()) for t in (tiny, d <= 0, np.isnan(z), np.isinf(z))]
-    return lam, u, counts
-```
+逐流按 b 升序堆叠 `np.r_[stream,b,ref,m,I,J]`，用 (200,147) 小端 int64 的 C 顺序字节计算 SHA-256。
 
-保留非近零的负分母。记录全部异常计数与无效原因，不截断、不替换、不删行。倍率非有限或乘积非有限则该预测无效。每行 W500_X = u × N_X。这是把 Pearson 衰减近似用于 Spearman 分数的项目对照，区别于作者完整校正。把 017 的 Q、W 在本轮标作 Q5000、W5000，避免混用。
+- 流 0　`8e9fb1af184c5e60d4088728fd3d825064a681ff39c48087958587bbb55b05b4`
+- 流 1　`9c400a405f24421324c8cb932ba03ad5ce09ea9ae47b885e56d53fe2b1cbf13e`
 
-| 对象 | 来源 | N、C、R 对应列 |
+估计端分别只用 I×m 和 J×m，即 r=5 的 500 份、r=20 的 2,000 份。每一档内所有方法使用完全相同的输入。两档之间预算不同，只检验秩去偏的作用是否随种子数变化。参考始终复用 017 的 R_S 和 016 的 R_T，均为 ref×全部 300 子集上的完整校正。逐方法核对两流同 b 参考一致。每行先算预测并落盘校验，后按键连接参考。参考不进入任何倍率和预测。禁止把 400 行当作独立训练重复。
+
+## 4. 把三个操作分清楚
+
+对每一个 (方法, r, stream, b)，用 [作者单点函数](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L65-L78) 的相同组件。沿用 016 details、018 audit 和作者 seed_noise(pool) 的核对方法。下文所有均值按同样顺序计算，不能交换非线性运算顺序。
+
+- N 为每查询普通 Spearman 的平均。K 为每查询 Kendall tau-a 的平均。U 为每查询先算 [(m+1) Spearman − 3 tau-a] / (m−2)，再平均，此处公式里的 m 是子集数 100。验证 U 与 (101N−3K)/98 一致。
+- F 为作者原噪声因子。theta 为逐查询 corrected_pearson 的平均，rho 为普通 Pearson 的平均。F = theta / rho，若 |rho| ≤ 1e−12 按作者规则用 1 并标记。记录触底和裁剪计数。
+- u 为 018 简化倍率。在本行 r×100 读出 Y 上，h = Y.var(axis=0,ddof=1).mean(axis=0)，v = Y.mean(axis=0).var(axis=0,ddof=1)，d = v−h/r。把 |d| < 1e−12 的位置设为 NaN，其余负分母保留。lambda = nanmedian(h/d)，u = sqrt(1+lambda/r)。两处除数都使用实际 r。保留异常计数。非有限、无定义时留行标无效，不换组。
+- B(x,f) = (6/π) arcsin(clip(2f sin(π clip(x,−1,1)/6),−1,1)/2)。沿用作者转换，单独核验裁剪边界。
+
+| 记号 | 公式 | 所隔离的问题 |
 |---|---|---|
-| S，唯一主对象 | reports/017/repeat.csv | N_S、C_S、R_S |
-| E，描述性对照 | reports/015/repeat.csv | naive、corrected、reference |
-| T，描述性对照 | reports/016/repeat.csv | T_N、T_C、R_T |
+| C | B(U,F) | 作者完整校正 |
+| A | B(N,F) | 只跳过有限子集秩去偏 |
+| V | B(U,u) | 只换噪声倍率 |
+| D | B(N,u) | 同时换两项，保留转换 |
+| W | uN | 与 018 一致，另略去转换 |
 
-按 (stream,b) 一对一连接，三表各 400 个唯一键。复用 N、C、R 的原精度标量。预测函数只读指定的 N 和 Y。先落盘并核验预测，再连接各自 C 和 R 评分。相同 b 的两流参考一致。参考的 20 × 300 份另计。各行共享查询和训练库，400 行不能当作独立训练试验。
+**预算上限**　S 在 r=5、20 各 400 次组件提取，T 在 r=20 最多 400 次。T 的 r=5 直接用 016 的 T_N、T_Tauk、T_U、T_F、T_theta、T_rho、T_C 和 018 的 u，不重复计算。S 的 r=5 要重取缺失中间量，复核 N、C、u、W 与 017、018 原值至绝对误差 1e−12。每次组件提取尽量在同一遍计算中复核作者输出，不再跑一份完整网格。若同档两方法使用相同 Y，倍率可共用。T 的 r=5 属于已知探索。核对不符先停该项排查，不覆盖旧数据。
 
-## 4. 额外预算直接用于 SOURCE
+## 5. 主判据与辅助对照
 
-每行先定义 A 为 I 与 G 合并后升序排列的 20 个种子，B 为保留原顺序的 m，后接 H 中不属于 m 的前 150 个子集。长度 250，全部唯一。逐行核验 A 与 ref 无交集，I × m 完整包含在 A × B 中。按 b 升序，将每行 `np.r_[s,b,ref,A,B]` 堆成 (200,292) 的小端 int64 数组，按 C 顺序取字节后求 SHA-256。
+### 唯一主判据
 
-- 流 0　`f3881e08304a35917b10afda7dab81095aa285f3092b41bfd0fab6564138c86c`
-- 流 1　`7717046684076b1f112ec45b0adee819047d054c3ba6148d7c1dc659db745a6a`
+按流、按 r，对 S 计算 Δ_r = RMSE(A,R_S) − RMSE(C,R_S)。先逐行减同一参考，再平方、平均、开方。每个比较满 200 对才判定。事先固定下面的方向。
 
-用作者的 [单点完整校正](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L65-L78)，沿用 017 的 seed_noise(pool)、nested / stacked、CLIP=2、float64。只新增以下两项 SOURCE 完整校正，每项最多 400 个标量。
+- 两流都满足 Δ_5 < 0 且 Δ_20 > 0，才保留“训练种子数变化伴随秩去偏收益反转”的线索。
+- 若两流 Δ_5 都小于 0，但未满足两流反转，只报告低预算下跳过去偏有利。若 Δ_20−Δ_5 同为正，可描述优势减弱，不称反转。
+- 若 Δ_5 未在两流改善，停止把跳过去偏作为 SOURCE 改善的统一解释。缺对则标主检验未完成。不得拿 TRAK、其他估计或去一结果改判。
 
-- **D5000** 用 `base._estimate("corrected", g_S[B], pool.margins[np.ix_(A, B)])`。与 Q5000、W5000 的结果数相等，具体种子和子集组合不同。报告三者相对 R_S 的 RMSE 和 D5000 分别减去另外两者的 RMSE 差。
-- **D4500** 用 `base._estimate("corrected", g_S, pool.margins[G])`。只使用 Q5000、W5000 校准端已有的那 4,500 份，连估计端的 500 份也不用。这项辅助对照可检查结论是否依赖换用另一批子集组合。报告同样两组差值。禁止从 D4500 和 D5000 中事后挑优。
+分别报告 Δ_5、Δ_20、Δ_20−Δ_5。同步去掉同一 b 后重算三项，报范围和变号次数。另报误差均值、样本标准差、RMSE、相对降幅、绝对误差更小/持平/更大次数（平局容差 1e−12），保留反例。用均方误差 = 偏差平方 + 总体方差分解。报告各流，不混池。
 
-上述对照按已有模型输出数计量。另报实际耗时、累计读出份次、去重数。D4500 与参考共享全部子集，D5000 只使用其中 250 个，均无参考种子。不要将这些差值解释为纯粹的算法效应。
+### 必做辅助对照，不参与主判定
 
-## 5. 判定、反例和交付
+1. 对 S、T 分别列 A−C、V−C、D−A、D−V、W−D、W−A 的 RMSE 差。用 MSE 验证 (C−A) + (A−D) + (D−W) = C−W，此处字母代表对应 MSE。另列 (C−V) + (V−D) + (D−W) 以显示两种拆解顺序。若 V−C 与 D−A 方向不同，明确注明倍率效果依赖是否秩去偏。不要把一个拆解顺序当作唯一归因。
+2. 每流、每法、每档报告相对参考的 C 高估/低估/平局数，各组中 A 和 W 改善的次数与分母。此分组使用参考，只能解释过去的反例，不能据此发明可部署的选择器。
+3. **固定读出对照只在 S、r=5 上做**。每行沿用 I，计算同一批种子在全部 300 子集的普通 Spearman 分数 P，最多新增 400 次普通估计。作为独立的问题，比较 N 与作者 [有限库校正](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/src/corrected_lds/rank_debias.py) Z = (298U+3K)/301 到 P 的 RMSE。两者均不做噪声校正。P 与估计有意共享种子和子集，只在预测落盘后计算。本项检验固定读出上的有限库偏差，禁止用 P 给 C、A、W 评分，禁止拿 Z 替换主实验的 U。若 Z 改善而 A 也优于 C，说明这两种结果可以在不同评分目标下并存。本项不是原文 Fig. 1c 全配置复现。
 
-- **主判据**　每流分别算 Δ = RMSE(W500_S − R_S) − RMSE(C_S − R_S)，其中 RMSE(e) 指先对本流误差平方求均值，再开方。每流均满 200 对且两项 Δ 严格为负，才保留低预算噪声校准线索。齐全但任一流不改善则停止推广这个版本。不足 200 对标未完成。E、T 和大预算结果均不能改判。不调倍率、不换流、不扩预算。
-- 分流列出有效数、平均误差、误差样本标准差、RMSE、相对降幅，绝对误差更小、相同、更大次数（差的绝对值 ≤ 1e−12 算相同）。对主对比同步去掉任一 b 重算 Δ，列范围、符号与反例。用 MSE = 平均误差² + 误差总体方差拆解改善。注明样本标准差与该分解的分母不同。若仅一行就能翻转结论，明确写出脆弱性。
-- 单列 E、T 的 W500_X 对各自 C_X、R_X。补充三对方法的分差误差，即用预测分差减同一行的参考分差，再按流求 RMSE。共享正倍率保持普通分数顺序，分差的变化不能表述为排名进步。分差和方法对照不参与主判定。
-- 交付 REPORT.md、summary.csv、repeat.csv、checks.json、必要脚本与测试。逐行公开 stream、b、lambda5、u、四项计数、三法 W500、D5000、D4500、有效标记与失败原因。旧表可按键引用，写清映射。报告来源、许可、冻结、实际开销和 Windows 离线复算命令。分开写 017 事后观察与 018 预设判断。
-- 独立脚本仅凭公开数据复原预测乘法、统计和判定。另从本机缓存独立核对倍率与完整校正的切片和实现。测试覆盖种子泄漏、打乱行序、重复键、缺行、近零及负分母、无效倍率、错误哈希、断点复用。修改 G 与参考端的数据不能改变 W500，修改参考端不能改变任何预测。两次离线导出需逐字节一致。
-- 只公开脱敏汇总。下标、逐查询值、原始缓存、个人信息、令牌与原始对话留本地。按 AGENTS 更新 README 与 HANDOFF，依用户已有授权提交推送及核对远端。完成即停，不启动 019。
+## 6. 交付和边界
 
-## 附录 · 017 后的观察，仅用旧公开表复核
+- reports/019 下提供 REPORT.md、summary.csv、repeat.csv、leave_one.csv、checks.json。逐行键为 (method,r,stream,b)，两方法两档共 1,600 行，缺失留行并标原因。保留 N、K、U、rho、theta、F、lambda、u、C、A、V、D、W、参考或明确的旧表键、各异常计数和有效性。P、Z 仅在适用单元填值。公开只含跨查询标量。
+- 独立复算脚本只用公开数据验公式、历史键、参考配对、统计、分解与主判据。测试覆盖参考泄漏、改变 G 不影响 r=5、种子交集、同 b 不同流、错序和缺行、r=20 仍误用 5、负分母、退化倍率、有限库公式、反转条件、断点和二次导出。原始下标、单查询结果、缓存、个人路径、凭证及原始聊天不提交。
+- 报告分段写 018 后已知观察、019 预设结果和未测内容。附环境、来源及许可、Windows 离线复算命令、实际缓存份次、去重、耗时、异常与失败记录。即使反转成立，也只支持本库两档下的经验现象。参考自身有误差，不能宣称发现普适阈值、节省训练、改进方法排名或推翻原论文。
+- 遵循 AGENTS 更新 README 和 HANDOFF。按用户已有授权审查、脱敏、提交推送和核对远端。停止，不追加训练或自选最优参数。
 
-以下数字在设计本轮前已知，不能当作新验证。在 E 上，直接用 G 的 4,500 份做完整校正 L，对 R_E 的 RMSE 约 0.001002 和 0.000999。用这批结果估噪声再校准 N_E，共 5,000 份，RMSE 约 0.004003 和 0.004005。前者分别有 179 和 169 次绝对误差较小。旧三法的普通分数、完整校正与参考在全部 400 行中都满足 T > S > E。以下代码从仓库根目录运行。
+## 附录 · 事后拆解复核
+
+在仓库根目录运行。全为既有公开数据，不使用 019 新结果。正百分数表示 RMSE 下降。
 
 ```python
 import csv
 from pathlib import Path
 import numpy as np
-def read(r):
-    with (Path("reports") / r / "repeat.csv").open(encoding="utf-8") as f:
-        a = sorted(csv.DictReader(f), key=lambda x: (int(x["stream"]),int(x["b"])))
-    assert [(int(x["stream"]),int(x["b"])) for x in a] == [(s,b) for s in range(2) for b in range(200)]
-    return lambda k: np.array([float(x[k]) for x in a]).reshape(2,200)
-e,t,s = map(read, ("015","016","017"))
-U = np.sqrt(1+s("lambda")/5)
-K = s("K")
-def rms(x):
-    return np.sqrt((x*x).mean(axis=1))
-for i in range(2):
-    print(i, K[i].mean(), U[i].mean(), np.corrcoef(K[i],U[i])[0,1])
-for a,b,c in (("naive","N_S","T_N"),("corrected","C_S","T_C"),("reference","R_S","R_T")):
-    print(a, ((t(c)>s(b)) & (s(b)>e(a))).sum(axis=1))
-for N,C,R in ((e("naive"),e("corrected"),e("reference")),
-              (t("T_N"),t("T_C"),t("R_T")), (s("N_S"),s("C_S"),s("R_S"))):
-    print(rms(C-R), rms(U*N-R), 1-rms(U*N-R)/rms(C-R))
-d = s("L")-e("reference")
-w = U*e("naive")-e("reference")
-print(rms(d), rms(w), 1-rms(d)/rms(w), (abs(d)<abs(w)).sum(axis=1))
+
+def read(tag):
+    with (Path("reports") / tag / "repeat.csv").open(encoding="utf8") as f:
+        rows = sorted(csv.DictReader(f), key=lambda r: (int(r["stream"]), int(r["b"])))
+    assert [(int(r["stream"]), int(r["b"])) for r in rows] == [(s,b) for s in (0,1) for b in range(200)]
+    return lambda k: np.array([float(r[k]) for r in rows]).reshape(2,200)
+
+def B(x, f):
+    h = 2*np.sin(np.pi*np.clip(x,-1,1)/6)
+    return 6/np.pi*np.arcsin(np.clip(f*h,-1,1)/2)
+
+def rmse(x, ref):
+    return np.sqrt(np.mean((x-ref)**2, axis=1))
+
+e,t,s,w = map(read, ("015","016","017","018"))
+u = np.sqrt(1+w("lambda5")/5)
+assert np.allclose(u,w("u"),atol=1e-12,rtol=0)
+for x, ref in (("E", e("reference")), ("T", t("R_T"))):
+    n,k,v,f,c = [t(x+"_"+a) for a in ("N","Tauk","U","F","C")]
+    assert np.max(abs(v-(101*n-3*k)/98)) < 1e-12
+    assert np.max(abs(B(v,f)-c)) < 1e-12
+    assert np.max(abs(w("W500_"+x)-u*n)) < 1e-12
+    print(x, "W<C", (u*n<c).sum(axis=1))
+    for name,y in (("A",B(n,f)),("V",B(v,u)),("D",B(n,u)),("W",u*n)):
+        print(x,name,rmse(y,ref),100*(1-rmse(y,ref)/rmse(c,ref)))
+c,z,r = s("C_S"),w("W500_S"),s("R_S")
+print("SOURCE", (z<c).sum(axis=1), (c<r).sum(axis=1), ((c<r)&(abs(z-r)>abs(c-r))).sum(axis=1))
 ```
