@@ -1,0 +1,191 @@
+{
+  "csv_sha256": {
+    "leave_one.csv": "1954c751017a33d6c3bd6ffc8b043ccbc1b77bc13bfd3dd649abbd80e8ed27c9",
+    "repeat_inner.csv": "2bc9bd489417951228b162745701983e3d62906fa1035b807837a9df9a915e49",
+    "summary.csv": "3a9bdefe8009ec1f62c658fa7ace988451dd951e423012fce747eacc3523ad1a"
+  },
+  "frozen": {
+    "base": "2ed8757e200f0f0829c8c1d0c472468a87cd5483",
+    "environment": {
+      "numpy": "2.5.5",
+      "python": "3.13.4",
+      "scipy": "1.18.1",
+      "system": "Windows",
+      "torch": "2.6.0+cu126",
+      "torchvision": "0.21.0+cu126"
+    },
+    "input": {
+      "011": {
+        "lock_sha256": "27c225de7d794aa269afbd98c0ad0acdc124a27ee1a28692dff3c7a64c73ca4e",
+        "logits_digest": "6b3bcdbc09de83ac3596c90075d524bc5c78d6dc38f7ab3faf43559f89cab49b",
+        "mask": "6bee024008fa8ed254450ceb25d6d520a7d2d9e6cc25eb5d73fd2f81a814b1ec",
+        "source_sha256": "641609628a361092e81f7896f71f228040c8c7b0e1a27e890676bdd71c04b6b3",
+        "supplement_sha256": "922688e14d5649800c6f2581aba2eb636553dc1c2d9d63921735ea2d1e4aa842"
+      },
+      "012": {
+        "lock_sha256": "1bf9e958bd6896e07ec71d9825bcd4010e77ee03481ad03d993317628206cad2",
+        "logits_digest": "eb174bd5f8343438c3b6808be127f4282a705af3bfc0ae874d77040a349d25b9",
+        "mask": "6bee024008fa8ed254450ceb25d6d520a7d2d9e6cc25eb5d73fd2f81a814b1ec",
+        "source_sha256": "e3d0fe24b1f3f4497cee0c15c78606136e3ab65897550fba7027f1172f6510cf",
+        "supplement_sha256": "1e9740c31e7ceffffdc1cbfbf6773d68d0e39e045ef3ba8cca4f06a7f660bb36"
+      }
+    },
+    "lock013": "5a1df1d90f861092ef195551645e4887829be371da813ca35bf9584468d2af28",
+    "order_digest": "7146adcfe6b6aa2f47f6a7c3f538b28fcf01357f636100bd2455842fdec6d432",
+    "previous": "80f12ee29d97199546ad27dfb5dbb10391a575e1f718260ade523103af8d655a",
+    "rules": {
+      "Q": "ordered pairs of different repeats",
+      "V": "sample variance summed over coordinates",
+      "X": [
+        "G",
+        "z"
+      ],
+      "action": "close, preserve 013",
+      "analysis": "post hoc, separate 011 and 012",
+      "deletions": 20,
+      "noise": "V_C/6 and V_F/6",
+      "omit": "synchronous paired leave-one",
+      "primary": "Q_WW",
+      "readout": "negative true log odds",
+      "repeats": 12,
+      "sources": [
+        "CC",
+        "FF",
+        "CF"
+      ],
+      "targets": 297,
+      "training": 0
+    },
+    "scripts": {
+      "signal014.py": "7244a7db4ae46d8de332d5238e3123ff19495630f81af8e0f09e5aaabb18deef",
+      "summarize014.py": "d2d0fc95c82f68f361125fbcca6083c30d0fe27110022f393d59da9a9da53223",
+      "test_signal014.py": "7ae9ee08ffac222a0c7ca3850884bd415fdc4bddf3960021b8ec8aad6555a0d5"
+    },
+    "section_sha256": {
+      "environment": "a757325b2013e32e2381d6650ac5ccc018d92d4c7542dbeed2e01261e4c5ad7b",
+      "input": "45d8e8b61c15d192ef99df8f5e3309bb93e215b71db35076a9e9b87148e42b94",
+      "rules": "5b8acc7940097af2e73d45de378e51f83e17273b33ad4510d3e9ad5c7f42596b",
+      "scripts": "df5cbae3fef79359bb560503d08b34cbfb74ad585d120076230ea693355e6a8e"
+    },
+    "task_sha256": "b7a6bdcdd63c21e3b9f5cc018ba4f07d5acdc8fc9d949f4bbac01566c6cb238f"
+  },
+  "lock_sha256": "597d213eab7ba62c2bce5df057fbfdc971c47da32f9f63bae9003fa69eadf7b1",
+  "panels": {
+    "011": {
+      "B6": 0.0019674035651425404,
+      "B6_error": 0.0,
+      "G": {
+        "corrected_vs_total": 5.995204332975845e-15,
+        "kernel_vs_corrected": 5.995204332975845e-15,
+        "kernel_vs_total": 4.440892098500626e-16
+      },
+      "history_errors": {
+        "V": 2.220446049250313e-16,
+        "pair": 1.1102230246251565e-15
+      },
+      "permutation_error": 6.661338147750939e-16,
+      "projection": 7.505107646466058e-14,
+      "public_regression": {
+        "B6": {
+          "flips": [
+            "8"
+          ],
+          "full": 0.001967403565142535,
+          "zero_weight": {
+            "0": 0.0015805843989883169,
+            "1": 0.0030710491939513525,
+            "2": 0.0017615597618367235,
+            "3": 0.007998496820174037,
+            "4": 0.0004274218115974309,
+            "5": 0.0010565509448321282,
+            "6": 0.0014528992877822049,
+            "7": 0.0001303758455799822,
+            "8": -0.0015149134041064368,
+            "9": 0.0037825077038668537
+          }
+        },
+        "delta_obs": {
+          "flips": [],
+          "full": -0.003421484699202942,
+          "zero_weight": {
+            "0": -0.003963918074807083,
+            "1": -0.0057306764599828666,
+            "2": -0.002257352679336583,
+            "3": -0.0038752546017756092,
+            "4": -0.004222470619230459,
+            "5": -0.002181478594452306,
+            "6": -0.0032317991552903687,
+            "7": -0.004280681560562532,
+            "8": -0.0016925764001179259,
+            "9": -0.00288284216290777
+          }
+        },
+        "leave_mean_error": 0.0,
+        "single_column_regression_only": 0.0003574071984068884
+      },
+      "z": {
+        "corrected_vs_total": 2.753353101070388e-13,
+        "kernel_vs_corrected": 2.717825964282383e-13,
+        "kernel_vs_total": 5.329070518200751e-15
+      }
+    },
+    "012": {
+      "B6": -0.0036943555848255286,
+      "B6_error": 0.0,
+      "G": {
+        "corrected_vs_total": 3.9968028886505635e-15,
+        "kernel_vs_corrected": 4.218847493575595e-15,
+        "kernel_vs_total": 4.440892098500626e-16
+      },
+      "history_errors": {
+        "V": 4.440892098500626e-16,
+        "pair": 1.1102230246251565e-15
+      },
+      "permutation_error": 2.7755575615628914e-16,
+      "projection": 8.18789480661053e-14,
+      "public_regression": {
+        "B6": {
+          "flips": [
+            "1"
+          ],
+          "full": -0.0036943555848255373,
+          "zero_weight": {
+            "0": -0.004015699099940342,
+            "1": 0.0005400541257584559,
+            "2": -0.006631383750816283,
+            "3": -0.004164288121668416,
+            "4": -0.0020467069094010967,
+            "5": -0.0036764860552179067,
+            "6": -0.0025752304063760027,
+            "7": -0.005315104014937531,
+            "8": -0.0026359502272137896,
+            "9": -0.006320372891200349
+          }
+        },
+        "delta_obs": {
+          "flips": [],
+          "full": 0.012514306860721506,
+          "zero_weight": {
+            "0": 0.00934054279521822,
+            "1": 0.006577791189757766,
+            "2": 0.014408913463370665,
+            "3": 0.01227335434067038,
+            "4": 0.012062151669898408,
+            "5": 0.014773019111660124,
+            "6": 0.013606773025530735,
+            "7": 0.01439051713759154,
+            "8": 0.013361022724092455,
+            "9": 0.01417846205391213
+          }
+        },
+        "leave_mean_error": 4.336808689942018e-19,
+        "single_column_regression_only": -0.00024383431940600323
+      },
+      "z": {
+        "corrected_vs_total": 1.1901590823981678e-13,
+        "kernel_vs_corrected": 1.2079226507921703e-13,
+        "kernel_vs_total": 3.552713678800501e-15
+      }
+    }
+  }
+}

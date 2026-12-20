@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-20 完成[第 013 轮任务](CODEX_NEXT.md)。见[实验报告](reports/013/REPORT.md)、[交叉评分](reports/013/summary.csv)、[去一表](reports/013/leave_one.csv)、[反序分解](reports/013/split_summary.csv)、[数字分组](reports/013/digit_diagnostics.csv)、[重复子集](reports/013/subsets.csv)和[核验](reports/013/checks.json)。
+- 2026-12-20 完成[第 014 轮离线收尾](CODEX_NEXT.md)。见[报告](reports/014/REPORT.md)、[信号与噪声主表](reports/014/summary.csv)、[同步去一](reports/014/leave_one.csv)、[重复内积](reports/014/repeat_inner.csv)和[核验记录](reports/014/checks.json)。
+- **关闭“末图补位 F 带来稳定排名收益”的验证分支。** 保留 012 固定线性量方差下降的结论与 013 未通过的预算判断。每轮 12 个完整配对重复、20 个删除身份、原 297 个目标。011、012 的 G 主信号估计 Q_WW 为 +0.00181571、−0.00036404，去一分别 9 正 3 负、6 正 6 负。F 的六次平均噪声均方量为 0.05182347、0.05541801。中心化读出 z 的 Q_WW 为 −0.01983422、+0.00746293。当前预算未能稳定分辨信号，不能断言信号为零。
+- 新增训练 0。两轮 960 份已有记录只读核验，未重算归因或接触 201 个留出目标。170 项测试通过，三路核算与独立复算通过，两次重建的四份公开文件逐字节一致。公开复算运行 `python -B tools/summarize014.py`。保留 runs/report014、runs/rebuild014、runs/audit014 及历史输入。本分支到此停止，不自行追加实验或启动下一轮。
+
+## 第 013 轮
+
+- 2026-12-20 完成[第 013 轮任务](reports/013/TASK.md)。见[实验报告](reports/013/REPORT.md)、[交叉评分](reports/013/summary.csv)、[去一表](reports/013/leave_one.csv)、[反序分解](reports/013/split_summary.csv)、[数字分组](reports/013/digit_diagnostics.csv)、[重复子集](reports/013/subsets.csv)和[核验](reports/013/checks.json)。
 - **暂缓声称 F 带来排名收益，保留固定线性量方差结论，不建议投入新重复做确认。** 两轮各 297 个固定目标，按 6 次预测、6 次共同评分枚举 924 个方向。011 的 B6 为 +0.001967，去一 9/12 为正。012 的 B6 为 −0.003694，去一 2/12 为正。每轮单独用 C 或 F 评分方向一致，跨轮反向。先跨目标平均 G 的两个正值只是代码回归，不能替代逐目标分析。
 - 012 先平均 Y 的分半反序减少 131 次，中点贡献 +171、半差贡献 −40。共用中点后 C、F 分别反序 252、290 次。数字 0、1 的 ΔP = P_F − P_C 为 +0.049891，全排列 +0.001908，类内交换 +0.037786。以上均为事后描述，未改 012 判定。
 - 新增训练 0，未读取 201 个留出目标。161 项测试通过，两次离线重建六份公开数据逐字节一致。保留 runs/frozen013、runs/report013、runs/rebuild013、runs/audit013 和原有缓存。公开核验运行 `python -B tools/summarize013.py`。逐目标复算按报告末段指定新目录，本轮已停止。

@@ -1,6 +1,6 @@
 # 第 013 轮 · 方差降下来后，更容易判断哪种方法领先吗？
 
-2026-12-20 · MNIST + MLP · [任务书](../../CODEX_NEXT.md) · [主表](summary.csv) · [同步去一](leave_one.csv) · [分半](split_summary.csv) · [数字分组](digit_diagnostics.csv) · [重复子集](subsets.csv) · [核验记录](checks.json)
+2026-12-20 · MNIST + MLP · [任务书](TASK.md) · [主表](summary.csv) · [同步去一](leave_one.csv) · [分半](split_summary.csv) · [数字分组](digit_diagnostics.csv) · [重复子集](subsets.csv) · [核验记录](checks.json)
 
 **没有观察到跨面板稳定的排名收益。** 用 6 次训练重复预测单个测试目标上哪种方法领先，再用另外 6 次评分。末图补位 F 相对保序压紧 C 的收益 B6 在 011 为 **+0.001967**，在 012 为 **−0.003694**。两轮去一均变号。按本轮预算规则，保留原先固定线性量的方差结论，暂缓声称排名收益，不建议现在投入全新重复做预注册确认。
 

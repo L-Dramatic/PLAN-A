@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 014 轮离线收尾报告](reports/014/REPORT.md) · [信号与六次平均噪声](reports/014/summary.csv) · [同步去一](reports/014/leave_one.csv) · [重复内积](reports/014/repeat_inner.csv) · [核验记录](reports/014/checks.json)
 - [第 013 轮实验报告](reports/013/REPORT.md) · [逐目标交叉评分](reports/013/summary.csv) · [去一](reports/013/leave_one.csv) · [分半反序分解](reports/013/split_summary.csv) · [数字分组](reports/013/digit_diagnostics.csv) · [重复子集](reports/013/subsets.csv) · [核验与停止判断](reports/013/checks.json)
 - [第 012 轮实验报告](reports/012/REPORT.md) · [独立删除面板复验](reports/012/summary.csv) · [逐重复与同步去一](reports/012/repeat.csv) · [归因分数换行](reports/012/diagnostics.csv) · [分半结果与判定](reports/012/checks.json)
 - [第 011 轮实验报告](reports/011/REPORT.md) · [两种排布的方差与 Pearson 波动](reports/011/summary.csv) · [逐重复胜负及删一结果](reports/011/repeat.csv) · [核验与判定](reports/011/checks.json)
