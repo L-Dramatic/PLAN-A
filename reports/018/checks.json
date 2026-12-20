@@ -1,0 +1,330 @@
+{
+  "anomalies": {
+    "den_nonpos": 3,
+    "den_tiny": 0,
+    "z_inf": 0,
+    "z_nan": 0
+  },
+  "cost": {
+    "checkpoint_counts": {
+      "D4500": 400,
+      "D5000": 400,
+      "W500": 400
+    },
+    "reads": {
+      "D4500": 1800000,
+      "D5000": 2000000,
+      "W500": 200000
+    },
+    "reused_QW5000": 2000000,
+    "reused_reference_per_method": 1200000,
+    "stages": {
+      "D4500": {
+        "cpu_seconds": 769.65625,
+        "seconds": 271.1286286000395
+      },
+      "D5000": {
+        "cpu_seconds": 592.515625,
+        "seconds": 209.19300169998314
+      },
+      "W500": {
+        "cpu_seconds": 15.984375,
+        "seconds": 5.796368299983442
+      }
+    }
+  },
+  "csv_sha256": {
+    "leave_one.csv": "d4d328c934ad6fd9c056ea09ded01513913415cd3dadceedf46b21a28dadf8ee",
+    "repeat.csv": "c641be516fa1e748cc73b6ae5aac51727477b206dccd33e62380342f2ada2edd",
+    "summary.csv": "0b99651a58e8fc8dcc0d177c887c8c3a1d342f64c2c7a0348783e346ca3642a0"
+  },
+  "exploratory017": {
+    "E": {
+      "C": [
+        0.004174793786507534,
+        0.004196760233971452
+      ],
+      "relative": [
+        0.0412382243138677,
+        0.04568767639463023
+      ],
+      "scaled": [
+        0.004002632703875395,
+        0.004005020010495912
+      ]
+    },
+    "K": [
+      1.2991633217587002,
+      1.2984780979586454
+    ],
+    "S": {
+      "C": [
+        0.004614658448549642,
+        0.004884251030193598
+      ],
+      "relative": [
+        0.052828045244982746,
+        0.09153661039367
+      ],
+      "scaled": [
+        0.004370875063239519,
+        0.004437163246577885
+      ]
+    },
+    "T": {
+      "C": [
+        0.003293980608975087,
+        0.0033120900821092835
+      ],
+      "relative": [
+        0.23305975210699637,
+        0.24792827484386437
+      ],
+      "scaled": [
+        0.0025262863048021,
+        0.0024909293019244557
+      ]
+    },
+    "U": [
+      1.2985257620649826,
+      1.2984826432477268
+    ],
+    "corr": [
+      0.05710197120111617,
+      0.002803137853412445
+    ],
+    "corrected": [
+      200,
+      200
+    ],
+    "direct_E": {
+      "L": [
+        0.0010019662166322104,
+        0.0009988335279408555
+      ],
+      "W": [
+        0.004002632703875395,
+        0.004005020010495912
+      ],
+      "relative": [
+        0.7496732049228261,
+        0.75060460988379
+      ],
+      "smaller": [
+        179,
+        169
+      ]
+    },
+    "naive": [
+      200,
+      200
+    ],
+    "reference": [
+      200,
+      200
+    ]
+  },
+  "frozen": {
+    "bank": {
+      "M": 300,
+      "Q": 2000,
+      "R": 40,
+      "alpha": 0.5,
+      "code_version": "corrected-lds-0.1.0",
+      "dataset": "cifar10",
+      "n": 50000,
+      "query_hash": "72eeeba5111be6e3",
+      "train_hash": "0c79d6744e51f344"
+    },
+    "budget": {
+      "D4500": 400,
+      "D5000": 400,
+      "attribution": 0,
+      "downloads": 0,
+      "scale": 400,
+      "training": 0
+    },
+    "checks": {
+      "015": "97b54ab6667e41b00a4eaaaa887b123b753369275c0ee41ee43986af1e5bcc71",
+      "016": "3571b18815d2c3717d10db935d35bc797f212498f83a8c7f873ebdecf2f140f3",
+      "017": "74d7a07860e1287d76039238d310c2ce2d233850e85b5f67675c256c49a8a360"
+    },
+    "conventions": "tiny abs(d)<1e-12, keep negatives, ties <=1e-12, sample sd, population MSE",
+    "data": "https://huggingface.co/datasets/corrected-lds/data/resolve/8aabc7644540c272f5c10d88df608de6774a0657",
+    "distinct": {
+      "D4500": 12000,
+      "D5000": 12000,
+      "QW5000": 12000,
+      "R": 12000,
+      "W500": 12000,
+      "union": 12000
+    },
+    "environment": {
+      "device": "CPU",
+      "numpy": "2.3.5",
+      "platform": "Windows",
+      "python": "3.13.4",
+      "scipy": "1.16.3",
+      "threads": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "workers": 3
+    },
+    "failure": "missing -> incomplete, otherwise any nonnegative delta -> stop; no exclusions or substitutes",
+    "files": {
+      "pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+      "pool_tda_source_L3.npz": "eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2"
+    },
+    "history": {
+      "015": "62f2067460a4e55d59f8b10d3f0836130d0dceb8adec3d13f6b1ac35fedc1d94",
+      "016": "c18105190a569663cd99bdbb590a83a4d7ab8ca77460763bac007da2e04146fc",
+      "017": "e4b737e16d9f2c69dcb9782547424aecd04828d919c091e5acab1c1c1dc093a9"
+    },
+    "keys": "stream 0,1 x b 0..199",
+    "original": [
+      "91f84ce41dbab451700031832fc07a2d3234b760f66b5b25022e6ceb6c50eb96",
+      "9661ccabdefd83cfc03271a5b60ff59f7914a2f8671948584b933e15926efa9c"
+    ],
+    "plan017": [
+      "9367ac13ff7454b25f6be611af14ceab3160b5fac700dae5a74e9c665bf2879a",
+      "8b572372656561d2243fba9f26c293debe30300c28f8e1e282e94bb0b1599f9e"
+    ],
+    "plan018": [
+      "f3881e08304a35917b10afda7dab81095aa285f3092b41bfd0fab6564138c86c",
+      "7717046684076b1f112ec45b0adee819047d054c3ba6148d7c1dc659db745a6a"
+    ],
+    "row_keys": "5b59e04f40a40b9adeaf8f23655ebce395be4b99dde0810e5bd44e4c9cbafd20",
+    "rule": "both streams separately n=200 and RMSE(W500_S,R_S)-RMSE(C_S,R_S)<0",
+    "scripts": {
+      "audit018.py": "8176970d82ff91c6e4ba7bee75a764620186c9a84abc5ecb0d020d5b3653bf8a",
+      "freeze018.py": "bf86d1bd37b6b2d35e8ebfc55ada586ceddf5ef0b86767497ecab1790df0b784",
+      "metrics018.py": "5aa4fc9a6801097eaa366b30a5e5cd768b515141dc421329bf7e4c589a2e6358",
+      "run018.py": "92df07e6b337475c805905191ea4be1531049d97ae9e321639e73cfbba509bf8"
+    },
+    "settings": {
+      "D4500": [
+        15,
+        300
+      ],
+      "D5000": [
+        20,
+        250
+      ],
+      "W500": [
+        5,
+        100
+      ],
+      "clip": 2,
+      "dtype": "float64",
+      "method": "source_L3[0]",
+      "noise": "nested/stacked",
+      "reference": [
+        20,
+        300
+      ]
+    },
+    "source": "3cccdeab679bbcd5597ddecfb5be3ec04904e1c7",
+    "task_sha256": "0bf9404af47800ab20d153b527beb17c94cf89c1e011defbf3e8949f4bd8e355"
+  },
+  "historical_audit": {
+    "016": 400,
+    "017": 400,
+    "appendix_B": 400,
+    "grid": 400,
+    "old_fingerprints": 400,
+    "reference": 200,
+    "seed_partition": 400
+  },
+  "inputs": {
+    "features": 1,
+    "finite": true,
+    "inner": "single-trajectory",
+    "margins": [
+      40,
+      300,
+      2000
+    ],
+    "member": 0,
+    "method": "source_L3",
+    "order_match": true,
+    "shape": [
+      300,
+      2000
+    ],
+    "subset_sha16": "5a80022843ba3099",
+    "units": 30
+  },
+  "lock_sha256": "5604a383d4ca1bbdc03d939d63016e61def711d5da72c69d567a96e3b1fa110f",
+  "public_rebuild": {
+    "comparisons": 2816,
+    "decision": "retain",
+    "max_abs_diff": 3.552713678800501e-15,
+    "streams": [
+      {
+        "decision": "retain",
+        "delta": -0.0002551625936036712,
+        "n": 200,
+        "negative": 200,
+        "omit_max": -0.0002312528134094504,
+        "omit_min": -0.0002805721501463127,
+        "positive": 0,
+        "stream": 0,
+        "zero": 0
+      },
+      {
+        "decision": "retain",
+        "delta": -0.0004087206160822334,
+        "n": 200,
+        "negative": 200,
+        "omit_max": -0.000376041780275194,
+        "omit_min": -0.0004362488309021251,
+        "positive": 0,
+        "stream": 1,
+        "zero": 0
+      }
+    ]
+  },
+  "receipt": {
+    "audit": {
+      "D4500": {
+        "max_residual": 1.3877787807814457e-16,
+        "n": 400
+      },
+      "D5000": {
+        "max_residual": 1.3877787807814457e-16,
+        "n": 400
+      },
+      "W500": {
+        "max_residual": 8.881784197001252e-16,
+        "n": 400
+      }
+    },
+    "count": 400,
+    "lock": "5604a383d4ca1bbdc03d939d63016e61def711d5da72c69d567a96e3b1fa110f",
+    "rows_sha256": "82405cada923e6d1acb20e1544bb474b773f026c784646ec797ce0aa92e759f5"
+  },
+  "scripts": {
+    "audit018.py": "8176970d82ff91c6e4ba7bee75a764620186c9a84abc5ecb0d020d5b3653bf8a",
+    "export018.py": "edf30a2365fb0a52d131b399c5a606d3eab8f3785974709201dc9a19ae8bd59b",
+    "freeze018.py": "bf86d1bd37b6b2d35e8ebfc55ada586ceddf5ef0b86767497ecab1790df0b784",
+    "metrics018.py": "5aa4fc9a6801097eaa366b30a5e5cd768b515141dc421329bf7e4c589a2e6358",
+    "run018.py": "92df07e6b337475c805905191ea4be1531049d97ae9e321639e73cfbba509bf8",
+    "summarize018.py": "3893c86385145b3c6183eb302aa03d22e4bcee93a73ad0638ce233457845ed60",
+    "test_budget018.py": "bc3a2c40940bea11b9a67848410f1a9fa0bc89117d020760c8d525e080e7e930"
+  },
+  "tests": [
+    "test_all_nan_and_invalid_multiplier",
+    "test_checkpoint_reuse",
+    "test_decisions",
+    "test_isolation",
+    "test_leak_and_order",
+    "test_negative_and_tiny",
+    "test_paired_decomposition",
+    "test_shuffled_duplicate_missing",
+    "test_slices_reject_wrong_inputs",
+    "test_sync_omissions",
+    "test_wrong_hash"
+  ]
+}

@@ -1,9 +1,10 @@
 # PLAN-A
 
-研究训练数据归因的评估。第 015 轮用作者公开缓存复现 corrected-lds 图 2(a) 的一个点。第 016 轮检验 EK-FAC 固定倍率对 TRAK-10 的近似。第 017 轮在同一 CIFAR-10 / ResNet-9 评测库内逐行隔离校准、估计与参考种子，检验额外校准能否迁移到 SOURCE。此前的 dattri / MNIST + MLP 排名验证分支已在第 014 轮收尾。
+研究训练数据归因的评估。第 015 轮复现 corrected-lds 图 2(a) 的一个点，016、017 轮检验跨方法校准。第 018 轮在同一 CIFAR-10 / ResNet-9 库内比较只使用 500 份训练读出的 SOURCE 评分，并核对 5,000 份预算的不同用法。此前的 dattri / MNIST + MLP 排名验证分支已在第 014 轮收尾。
 
 ## 从这里开始
 
+- [第 018 轮 SOURCE 同预算比较](reports/018/REPORT.md) · [结果与误差分解](reports/018/summary.csv) · [逐重复预测](reports/018/repeat.csv) · [同步去一](reports/018/leave_one.csv) · [冻结和核验](reports/018/checks.json)
 - [第 017 轮 SOURCE 隔离校准](reports/017/REPORT.md) · [分流结果](reports/017/summary.csv) · [逐重复与九格校准](reports/017/repeat.csv) · [冻结和核验](reports/017/checks.json)
 - [第 016 轮倍率跨方法检验](reports/016/REPORT.md) · [主检验与分解](reports/016/summary.csv) · [逐重复配对标量](reports/016/repeat.csv) · [冻结和核验记录](reports/016/checks.json)
 - [第 015 轮单点复现](reports/015/REPORT.md) · [误差主表](reports/015/summary.csv) · [同抽样对照](reports/015/paired.csv) · [逐重复标量](reports/015/repeat.csv) · [核验记录](reports/015/checks.json)
@@ -23,7 +24,7 @@
 - [第 001 轮实验报告](reports/001/REPORT.md) · [结果汇总](reports/001/summary.csv) · [数值稳定性检查](reports/001/stability.csv)
 
 - 本轮任务见 [CODEX_NEXT.md](CODEX_NEXT.md)，交接记录见 [HANDOFF.md](HANDOFF.md)。
-- 执行约定见 [AGENTS.md](AGENTS.md)。用 Python 3.11+ 标准库在根目录执行 `python -B tools/summarize017.py` 可离线复算本轮。015、016 同理使用对应编号。作者缓存和独立环境的使用步骤见各轮报告。
+- 执行约定见 [AGENTS.md](AGENTS.md)。用 Python 3.11+ 标准库在根目录执行 `python -I -S -B tools/summarize018.py` 可离线复算本轮。015–017 同理使用对应编号。作者缓存和独立环境的使用步骤见各轮报告。
 - 早期 dattri 复现步骤见 [tools/CAPTURE.md](tools/CAPTURE.md)。下面的离线检查从仓库根目录执行。
 
 ```bash

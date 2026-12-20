@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-20 完成[第 017 轮](CODEX_NEXT.md) SOURCE 隔离校准。见[报告](reports/017/REPORT.md)、[主表](reports/017/summary.csv)、[逐重复与九格](reports/017/repeat.csv)及[核验](reports/017/checks.json)。
+- 2026-12-20 完成[第 018 轮](CODEX_NEXT.md) SOURCE 同预算比较。见[报告](reports/018/REPORT.md)、[主表](reports/018/summary.csv)、[逐重复预测](reports/018/repeat.csv)、[同步去一](reports/018/leave_one.csv)及[核验](reports/018/checks.json)。
+- **保留低预算噪声校准线索。** 同一行 5×100 份读出，两流各 200/200 有效。W500 对完整校正的 RMSE 差为 −0.000255163、−0.000408721，分别下降 5.53%、8.37%。所有同步去一仍为负，逐行却有 99 和 89 个反例。3 个非近零负分母均保留。D5000 对 Q5000、W5000 的 RMSE 均更低，只复用原校准端的 D4500 方向一致。共享读出和参考公式，不能推断真值、排名或外部表现。
+- 运行前冻结，预测落盘核验后才连接参考。仅 CPU，新增训练、归因重算和下载均为 0。本轮 11 项测试通过，双导出一致。运行 `python -I -S -B tools/summarize018.py` 可离线复核。保留 runs/report018、runs/rebuild018 及原有依赖。按约停止，未启动 019。
+
+## 第 017 轮
+
+- 2026-12-20 完成[第 017 轮](reports/017/TASK.md) SOURCE 隔离校准。见[报告](reports/017/REPORT.md)、[主表](reports/017/summary.csv)、[逐重复与九格](reports/017/repeat.csv)及[核验](reports/017/checks.json)。
 - **保留额外校准的迁移线索，未发现 EK-FAC 归因信息带来的额外优势。** 每流 200/200 有效。相对 SOURCE 自身完整校正，Q 的 RMSE 变化为 −0.000238292、−0.000432085。相对同预算噪声对照 W 则为 +0.000005491、+0.000015003。每行估计 500 份，校准额外 4,500 份，参考 6,000 份仅评分。共享训练库，不能宣称更接近真值、节省训练或实现外部验证。
 - 三侧种子逐行隔离，400 行均对回 015 断点。初版冻结回读的元组类型问题在下载 SOURCE 前修复，参数不变。CPU，新增训练和归因重算均为 0。11 项本轮测试通过，双导出一致，公开复算最大差 2.22×10⁻¹⁶。运行 `python -I -S -B tools/summarize017.py` 复核。保留 runs/report017、runs/rebuild017 与旧依赖。按约停止，未启动 018。
 

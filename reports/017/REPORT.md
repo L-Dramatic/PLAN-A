@@ -1,6 +1,6 @@
 # 第 017 轮 · 分开校准、估计和参考种子后，EK-FAC 校准能否迁移到 SOURCE？
 
-2026-12-20 · [任务书](../../CODEX_NEXT.md) · [分流主表](summary.csv) · [逐重复与九格校准](repeat.csv) · [冻结及核验](checks.json)
+2026-12-20 · [任务书](TASK.md) · [分流主表](summary.csv) · [逐重复与九格校准](repeat.csv) · [冻结及核验](checks.json)
 
 **保留额外校准可以迁移到 SOURCE 的研究线索。没有证据表明这次改善需要 EK-FAC 归因信息。** 两流各 200 对均有效。借用 EK-FAC 校准的预测 Q 在两流都比 SOURCE 自身完整校正 C_S 更接近高预算参考 R_S。但使用同一批校准读出、无需 EK-FAC 归因的噪声对照 W 在两流的 RMSE 都略低于 Q。
 
