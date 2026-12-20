@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-20 完成[第 014 轮离线收尾](CODEX_NEXT.md)。见[报告](reports/014/REPORT.md)、[信号与噪声主表](reports/014/summary.csv)、[同步去一](reports/014/leave_one.csv)、[重复内积](reports/014/repeat_inner.csv)和[核验记录](reports/014/checks.json)。
+- 2026-12-20 完成[第 015 轮](CODEX_NEXT.md) corrected-lds 图 2(a) 单点复现。见[报告](reports/015/REPORT.md)、[主表](reports/015/summary.csv)、[逐重复标量](reports/015/repeat.csv)、[配对表](reports/015/paired.csv)和[核验记录](reports/015/checks.json)。
+- CIFAR-10 / ResNet-9，单模型 EK-FAC 成员 0，100 个子集 × 5 个种子。原图 naive 和 corrected 均为 200/200，8 项最大绝对差 6.94×10⁻¹⁸。通过后复用原抽样，流 0、1 的 RMSE 分别降低 0.02805422、0.02813370，误差样本标准差分别增加 0.00097899、0.00100348。每流 200 对均更接近参考值。两流共享参考，不能合并为独立重复。参考也用校正公式，真实误差和归因排名优劣未测。
+- CPU，新增训练和归因重算均为 0。10 项本轮测试通过，两次公开导出字节一致。用 `python -B tools/summarize015.py` 离线复算。保留本机 runs/report015、runs/rebuild015、vendor/corrected-lds015 与 .venv015。未触及旧 MNIST 输入和留出目标。按约停止，不自行启动 016。
+
+## 第 014 轮
+
+- 2026-12-20 完成[第 014 轮离线收尾](reports/014/TASK.md)。见[报告](reports/014/REPORT.md)、[信号与噪声主表](reports/014/summary.csv)、[同步去一](reports/014/leave_one.csv)、[重复内积](reports/014/repeat_inner.csv)和[核验记录](reports/014/checks.json)。
 - **关闭“末图补位 F 带来稳定排名收益”的验证分支。** 保留 012 固定线性量方差下降的结论与 013 未通过的预算判断。每轮 12 个完整配对重复、20 个删除身份、原 297 个目标。011、012 的 G 主信号估计 Q_WW 为 +0.00181571、−0.00036404，去一分别 9 正 3 负、6 正 6 负。F 的六次平均噪声均方量为 0.05182347、0.05541801。中心化读出 z 的 Q_WW 为 −0.01983422、+0.00746293。当前预算未能稳定分辨信号，不能断言信号为零。
 - 新增训练 0。两轮 960 份已有记录只读核验，未重算归因或接触 201 个留出目标。170 项测试通过，三路核算与独立复算通过，两次重建的四份公开文件逐字节一致。公开复算运行 `python -B tools/summarize014.py`。保留 runs/report014、runs/rebuild014、runs/audit014 及历史输入。本分支到此停止，不自行追加实验或启动下一轮。
 

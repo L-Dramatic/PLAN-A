@@ -1,86 +1,89 @@
-# PLAN-A 第 014 轮 · 离线收尾，现有训练能分辨方法差吗？
+# PLAN-A 第 015 轮 · 复现 corrected-lds 图 2(a) 的一个点
 
-在 [L-Dramatic/PLAN-A](https://github.com/L-Dramatic/PLAN-A) 原工作区完成。**新增训练为零。** 013 的预算判据未通过。关闭“F 带来稳定排名收益”的验证分支。保留两面板上固定线性量方差下降的结论。本轮不寻找替代胜负标准，只诊断 6 次平均后的噪声和可跨重复复现的信号各有多大，并给出可从公开表独立重算的收尾记录。
+**给本地 Codex 的执行任务。** 在原 [L-Dramatic/PLAN-A](https://github.com/L-Dramatic/PLAN-A) 工作区开一条新的论文复现线。只复现 **CIFAR-10 / ResNet-9，EK-FAC 单模型，100 个训练子集，每个子集 5 个种子**。先按作者流程复原结果，再检查在完全相同的抽样输入下，两种估计器的误差有什么区别。只做这一个配置，完成后交接并停止。
 
-只读 011、012 已有缓存与冻结输入。不得重训、重算归因、换方法、换面板、触碰 201 个留出目标、使用付费服务或启动下一轮。两面板分开，保持原 297 个目标和 20 个删除身份。不按效果、数字或贡献大小筛选列。本轮全部为事后探索。结论不覆盖其他模型或任务。
+本轮**新增训练 0 次、重新计算训练数据归因分数 0 次**。允许下载作者的公开代码、必要依赖和两份指定的训练缓存。只用 CPU，不用付费服务。不要加载旧 MNIST 的数据、模型和 201 个留出目标，不重开第 014 轮已关闭的排名分支，不扫参数、不扩数据集、不自动开始 016。
 
-## 一、先确认输入
+## 一、固定版本和输入
 
-1. 检查 Git 状态、分支、远端，读 AGENTS、HANDOFF 和 [013 报告](https://github.com/L-Dramatic/PLAN-A/blob/760c147a25addb62cfee2ceeb8d89b47a43092a8/reports/013/REPORT.md)。实验提交 `760c147a25addb62cfee2ceeb8d89b47a43092a8`，之后 `2ed8757` 同步了对话。保留后续修改。原 013 任务 SHA-256 为 `682d5169a6d0c8b8a905c41e839c037ee9b65f8bb8992adabe300bfc786945bc`。根任务若吻合，原字节存入 `reports/013/TASK.md` 并更新报告链接后才将本文设为根任务。否则保留根任务，把本文放进 `reports/014/TASK.md`，不覆盖同名不同内容。
-2. 核对 `reports/013/checks.json` 的 SHA-256 为 `80f12ee29d97199546ad27dfb5dbb10391a575e1f718260ade523103af8d655a`，检查 013 的任务、脚本与五张表哈希。保留旧代码、锁与断点。运行 `python -B tools/export_pair_supplement.py` 与 `python -B tools/summarize013.py` 做公开核验，原环境执行 pip check 与单元测试，记录 161 项基线的实际结果。
-3. 新增脚本和测试以 014.py 结尾。记录脚本、输入、任务、口径和环境哈希，使用全新输出目录。优先复用 `freeze013.load()` 的只读迭代器。它返回 tag、source、y、a、b、test_labels、train_labels。若某轮不完整，标记该轮未测。能独立核对另一轮时，可使用 `export_pair_supplement.inputs` 和原有摘要只读复算。哈希有冲突先排查，禁止绕开校验。即使原始缓存不在，也要完成第五节可从公开表复算的部分。
+1. 先检查分支、远端、工作区、AGENTS、HANDOFF、当前根任务以及已有的 015 结果。014 实验提交 `4aa9fe02c08f4e3915f787dc1a1639721533c415`，之后 `0ee8e50` 同步对话。允许后续正常提交。保留用户修改，已有匹配缓存或断点先核验再复用。
+2. 若根目录 `CODEX_NEXT.md` 的原始 Git 内容 SHA-256 为 `b7a6bdcdd63c21e3b9f5cc018ba4f07d5acdc8fc9d949f4bbac01566c6cb238f`，把该原文按字节归档到 `reports/014/TASK.md`，修复 014 报告的任务链接，再将本任务设为根任务。若已是本文，查历史确保 014 原文已保存。遇到其他版本或同名冲突则保留原件，另存本轮任务到 `reports/015/TASK.md` 或未占用的同级文件并说明。勿改历史结果。
+3. 论文为 [Vary 等，Efficient and Accurate Causal Validation of Training Data Attribution](https://arxiv.org/abs/2611.19451)。固定 [simonvary/corrected-lds](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7) 提交 `3cccdeab679bbcd5597ddecfb5be3ec04904e1c7`。代码放在本地被忽略的 vendor 或 runs 目录。使用独立环境，Python ≥ 3.11、NumPy ≥ 1.26、SciPy ≥ 1.11。直接导入整份图脚本时装作者的 figs 依赖。保留旧环境，不改作者源码或旧依赖。
+4. 先独立读取 [作者作图文件](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/plotdata/fig2.json) 的 `rmse.cifar10` 和 `params`。按 kind、R、m 精确定位两行。它们只用于对照，不能填入实测列。先验证下方抽样摘要，即使下载缓存受阻也能完成这一步。
+5. 依据 [banks-manifest.json](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/banks-manifest.json) 的 `url` 与 `banks.cifar10`，只下载下面两项。固定数据提交 `8aabc7644540c272f5c10d88df608de6774a0657`。可调用 `corrected_lds.banks.hub.download(manifest["url"] + "/cifar10/" + filename, dest, sha256)`，已存在的文件先核对哈希。不运行全量 fetch-banks、全图重算或训练库构建。
 
-## 二、只看两个预先指定的量
+| 文件 | SHA-256 |
+|---|---|
+| cifar10/pool.npz | `28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1` |
+| cifar10/pool_tda_ekfac.npz | `596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3` |
 
-主读出仍为负真类 log odds。两侧 L 为保序压紧 C 与末图补位 F。A 为原始 TRAK-10，B 为十模型特征余弦。Y 形状为 [2,12,20,297]。以 float64 沿被删训练图 i 对每次读出中心化，得 z。冻结分数差 v = xA−xB。定义 G = Σ_i v_i z_i，同时核对用 Y 直接算出的投影。核对 012 主表 V 及 013 的原始 B6。保持原来每轮各自的面板和分数。
+两个文件都通过完整校验后，用作者的 `load_pool`、`load_pool_tda` 和 `predictions_tda(pool, pool_tda, [0])` 做配对检查。读出形状应为 (40, 300, 2000)，预测为 (300, 2000)。E=1 取第 0 个 EK-FAC 成员，不能用 30 个成员的平均。核对训练集和查询摘要、子集顺序、数值有限性。记下代码、数据、参数和环境版本，下载或校验失败时先查缓存、官方固定版本替代下载方式与本地依赖，不放宽校验。
 
-- **主诊断 X=G**。每个重复、每个目标一个标量。估计 Q_G = mean_t (E_r G_rt)²，描述两种分数与期望读出之间可复现的投影差有多大。
-- **解释性对照 X=z**。每个重复、每个目标一个 20 维向量。估计 Q_z = mean_t ‖E_r z_rt‖²，描述不同单图删除条件之间可复现的读出差异有多大。这里沿删除身份去掉了当次共同偏移，不代表相对全量模型的绝对删除效应。
+## 二、原样复现两个主结果
 
-固定单个删除身份时，两种排布下训练序列的边际分布相同，因此 G 和 z 的总体期望分别在 C、F 间相同。两侧共享随机数，**同一个 r 的 C 和 F 不独立**。这里只用不同 r 的乘积估计可复现信号。Q_z 与 Q_G 的方向和尺度不同，不将两值直接相除。Pearson 归一化能改变数值方差，但在范数为正时不会改变单目标 G 的符号。不要把 013 的结果简单归因于归一化。
+以 [paper/fig2.py 的单点循环](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/fig2.py#L78-L119)、[抽样划分](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_heldout.py) 和 [估计函数](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L65-L78) 为准。只写外层单点驱动，复用原始估计函数。不要调用另一个图的全量 compute。
 
-## 三、一次性估计信号与噪声
+- 对 b = 0 到 199，使用 `_heldout.split(40,b,20)`。20 个种子用于参考值，另 20 个供估计抽样。每个 b 用全部 300 个子集及参考种子调用 `_rmse_corrected._estimate("corrected", g, pool.margins[ref])`，两法共享该参考值。参考与估计的种子必须不重合。子集可以重合。按原代码使用 `with _heldout.seed_noise(pool):`，保留 CLIP=2.0。
+- 原论文普通估计 naive 用抽样流 0，校正估计 corrected 用流 1。每条流只初始化一次，连续抽取 200 次。先抽 100 个子集，再从估计侧抽 5 个种子。保留抽取顺序。每次调用 `_estimate(kind, g[masks], pool.margins[np.ix_(seeds, masks)])`。若中断续跑，可从头只回放抽样序列，跳过已校验的计算。
+- 每次误差为本次估计减同一 b 的参考值。bias 是误差均值，sd 是误差样本标准差（ddof=1），RMSE 是误差平方均值的平方根。按作者规则记录有效数和异常，不按结果删划分。N=500 是每次估计调用的已缓存训练结果数量，不能写成新训练次数。
 
-对每个面板、每个 X 分别做。r 始终是完整配对训练重复，n=12。令 W_r=(X_Cr+X_Fr)/2。对 L、M 取 C、F、W 定义
+| 作者对照值 | 有效数 | bias | sd | RMSE |
+|---|---:|---:|---:|---:|
+| naive | 200 | -0.032080289817421455 | 0.0031004125253865688 | 0.03222901627118319 |
+| corrected | 200 | 0.0008389872593809733 | 0.004122361722471112 | 0.004196760233971452 |
 
-```text
-K_LM(r,s) = mean_t < X_Lrt, X_Mst >
-Q_LM      = mean_{r != s} K_LM(r,s)
-V_L       = mean_t sum_k Var_r(X_Lrtk)           # ddof=1
-```
+作者参考值的均值为 0.1390340234376395，样本标准差为 0.00046388651783339834。**本轮数值验收**要求两行均为 200/200，参考值及上表共 8 个浮点统计与图表文件逐项绝对差 ≤ 1e−8。这是项目复现容差。另核对 RMSE² = bias² + (n−1)/n × sd²。输出每项实测、目标和绝对差。
 
-标量 G 仅有一个 k。保留 132 个不同重复的有序对，绝不把同一 r 的跨排布乘积计入 Q_CF。四个输出 Q_CC、Q_FF、Q_CF、Q_WW 估计同一个总体量，结果可以不相等。**以 Q_WW 作为主展示**，其余三个用于检查对评分来源的敏感性。核对以下等式。
+若未通过，先依次定位版本、输入、成员索引、种子切分、随机流消耗顺序、噪声估计器、平均顺序及数值精度。保留首次失败和修复记录。不按答案调公式、换随机种子或放宽门槛。若仍不一致，交付差异报告，第三节记未测。
 
-```text
-Q_WW = (Q_CC + Q_FF + 2 Q_CF)/4
-Q_LL = mean_t ‖mean_r X_Lrt‖² − V_L/n
-V_L  = mean_{r<s} [K_LL(r,r)+K_LL(s,s)−2K_LL(r,s)]/2
-```
+## 三、主复现通过后，只补一个同抽样对照
 
-三步独立实现。先用重复对直接内积，再用样本均值平方减噪声项，最后用附录总和公式。核对 X=G 时每一对的距离与原 half_sq_G、V 与原主表一致。仅作为计算校验，可按 v 的平方范数加权 z 的逐目标 V 再除以 19，核对 012 全排列线性参照。主对照 Q_z 始终不加权。
+**问题**　作者图中的两条曲线抽样不同。固定相同输入时，校正估计的 RMSE 是否仍更低、误差标准差是否仍更高？
 
-- 并列给出 Q_WW、Q_CC、Q_FF、Q_CF 和两侧 V_C/6、V_F/6。后两项估计平均 6 个独立重复时的噪声均方量。这里只比较同一种 X 的量。不要把 V_W/6 当成与单侧等成本，W 使用了两侧已存在的输出。
-- 同步去掉每个完整重复一次，用剩余 11 个重算所有量。展示最小、最大、正负平计数和原 12 行。负 Q 原样保留，不截零、不开方、不算需要小分母的比值，不用结果决定采用哪一侧。若 Q 不稳定，表述为“在当前预算下未能稳定分辨”，不能声称真实信号为零。
-- 若 Q_z 在两轮方向稳定而 Q_G 不稳定，说明可测的删图差异未必落在这两个方法的差方向。如果两者都不稳，记录现有预算的辨别局限。如果两者都稳定为正，也只说明某些目标存在可重复的投影差，仍不能证明 F 更常判对。报告所有面板不一致之处。内积单位是相应量的平方，不能换算成准确率。
-- 132 个配对、多个划分和目标共享模型，不能当作独立重复。既有 013 判据保持不变。任何结果都不启动新训练。
+复用前面 200 个参考值及两条流所有抽样。保留原始结果，只补两个空格。每格 200 次估计，无需新训练或新抽样。
 
-## 四、公开最小充分信息
+| 使用的子集和种子 | naive | corrected |
+|---|---|---|
+| 流 0 | 原图结果 | 补算 |
+| 流 1 | 补算 | 原图结果 |
 
-- `reports/014/repeat_inner.csv` 每轮、每个 X、每个 r,s 各一行，含面板、X、r、s、目标数、K_CC、K_FF、K_CF。r=s 的对角项要保留用于均值和方差重建，在计算 Q 时排除。K_FC(r,s)=K_CF(s,r)。聚合前核对完整目标顺序。完整时共 2×2×12×12=576 行，无逐目标、逐被删图或 ID 明细。
-- `summary.csv`、`leave_one.csv`、`checks.json`、`REPORT.md`、必要脚本与测试。只靠公开内积表重建全部 Q、V、去一与 6 次噪声项，同缓存计算一致。不得将某个目标的值拆出来。脚本默认只读公开表，需指定新目录才从原缓存生成。公开核验尽量仅依赖 NumPy，避免导入模型训练模块。记录实际误差、失败、未测和Windows 复算命令。两次从缓存新建输出比较字节。更新 README、HANDOFF，不改旧统计或预算判定。
-- 测试覆盖常量信号、零信号、负估计保留、同 r 两侧完全相同、反号、配对同步重排、内积对称与交叉转置、缺失、非有限和去一。用旧 `reports/012/repeat.csv` 的主读出 G 列当单一目标做代码回归，Q_WW 应分别为 011 的 +0.00035740719841 和 012 的 −0.00024383431941，绝对容差 1e−11。**这两个数字是跨目标先平均再平方的验证值，不能当作逐目标 Q_G。**
-- 原始 logits、模型、具体身份、逐例读出、私有路径和聊天保留在本机。按 AGENTS 交付，仅在获得用户授权时提交和推送至 L-Dramatic/PLAN-A。禁止强推。该分支到此收尾，不自动转成新实验或重复挑选指标。
+每条流分别报告两法的 bias、sd、RMSE 和 corrected 减 naive 的差。再按 b 配对，统计校正后绝对误差变小、变大、持平的次数及差值的 P10、中位数、P90。分母用两法共同有效划分，平局为绝对误差之差绝对值 ≤ 1e−12。另保留各自全有效统计，缺失列明原因。核对每条流两侧参考值一致且选择的子集、种子完全一致。不要合并两条流充当 400 次独立实验。按两条流各自方向解释，一致和反向都保留，不设新的成功门槛。
 
-## 五、公开表敏感性回归与文献界限
+参考值来自另组种子上的校正估计，仍有估计误差，并与校正方法共享公式。只能说某法离该参考值更近。不能据此宣布真实胜负、归因方法排名更准、所有数据集普遍受益或证明校正方法有漏洞。不要根据结果扩大范围。
 
-只读 `reports/013/digit_diagnostics.csv` 的十个互斥单数字行，按 n_G 加权重建 B6，按 n_d 重建 ΔP。逐一临时将一个数字的权重置零并重新归一化，其他目标等权。011 只有不计 8 时 B6 从正变负，约为 −0.001515。012 只有不计 1 时从负变正，约为 +0.000540。ΔP 在两轮各自的十种操作下均保持该轮原方向。收录一小张表或报告段落即可，仍以原 297 个目标为判定依据。另核对 `leave_one.csv` 中每面板去一 B 的平均等于完整 B6。每项用 6 个预测重复和 1 个线性评分重复，完全枚举时该等式由组合对称性决定。
+## 四、公开交付与停止
 
-研究背景可参考 Vary、Mousavi-Hosseini、Grosse 的 [Efficient and Accurate Causal Validation of Training Data Attribution](https://borowiecki.dev/pdf/2611.19451) 第 3.1 节及附录 D.1。已有工作讨论 LDS 中的重训练噪声、共享种子与跨子集中心化。此处只分析固定单图删除面板中两种排布及同一分数差方向的可辨识性。不能声称首次用跨重复信息估计信号，不能把文中的独立子集假设直接用于本面板。
+- 新增独立的 015 驱动、公开复算脚本和测试。公开复算默认只读公开表，不要求下载论文缓存。测试覆盖两流连续抽样、参考无交集、复用同一输入、缺失或非有限记录、错误哈希、样本标准差及 RMSE 恒等式。记录实际执行的命令、环境、测试和未测项。
+- `reports/015/REPORT.md` 写清版本、数据来源和署名、预算、原图复现与同抽样对照、失败及反例、结论边界。附 Windows 环境可运行的复算命令。更新 README 与 HANDOFF。
+- `summary.csv` 保留两条流 × 两种估计器及原图标记、有效分母、三项误差统计及适用的原图对照值。`repeat.csv` 完整时 400 行，每行一个流和 b，列含 stream、b、reference、naive、corrected、两侧误差、有效标记与异常原因。两法的值都是跨查询的标量汇总。主复现未通过时允许补算列为空，绝不把未测填成零。
+- `checks.json` 写入输入哈希、任务和脚本哈希、环境、两个抽样摘要、形状和配对检查、8 项复现差异、测试与公开重建误差。用独立脚本仅凭公开表重建两行原图结果、两条流的配对结果和参考值统计。参考值按 b 去重。能完成的部分都交付，下载受阻时明确区分“已读取作者数据”和“已由缓存复现”。
+- 依 AGENTS 逐项检查公开内容。第三方仓库、数据缓存、抽样下标、逐查询读出、模型、私有路径、下载凭证和原始聊天留在本机。注明作者、论文、代码和数据来源及适用许可。仅在已有授权范围内提交并推送到 L-Dramatic/PLAN-A，核对远端提交，禁止强推。汇报时给出报告链接、提交号和下一步判断。完成即停。
 
-## 附录　NumPy 复核实现
+## 附录　下载数据前可做的抽样回归
 
-X=G 时传入 `g[...,None]`。X=z 时将 [2,n,20,T] 转置为 [2,n,T,20]。q 顺序为 CC、FF、CF、WW，v 顺序为 C、F、W。
+以下仅检查抽样顺序，不生成模型结果。用本轮驱动实际生成的数组独立比对。摘要基于 NumPy 2.3.5，若版本差异导致不一致，先对齐抽样实现和环境并记录。
 
 ```python
+import hashlib
 import numpy as np
 
+def plan(flag):
+    rng = np.random.default_rng([0, 5, 100, flag, 2, len("cifar10")])
+    for b in range(200):
+        p = np.random.default_rng([0, 7, b]).permutation(40)
+        ref, available = np.sort(p[:20]), np.sort(p[20:])
+        masks = rng.choice(300, size=100, replace=False)
+        seeds = rng.choice(available, size=5, replace=False)
+        assert len(set(ref) | set(seeds)) == 25 and len(set(masks)) == 100
+        yield b, ref, masks, seeds
 
-def signal(x):
-    """x [2, n, T, K]. Linear contrasts use K=1. Axis 0 is C, F."""
-    x = np.asarray(x, dtype=np.float64)
-    if (x.ndim != 4 or x.shape[0] != 2 or x.shape[1] < 2 or
-            min(x.shape[2:]) < 1 or not np.isfinite(x).all()):
-        raise ValueError("shape or missing values")
-    n = x.shape[1]
-    def cross(a, b):
-        return ((a.sum(0)*b.sum(0)-(a*b).sum(0)).sum(-1)/(n*(n-1)))
-    c, f = x
-    w = (c+f)/2
-    q = np.stack([cross(c, c), cross(f, f), cross(c, f), cross(w, w)])
-    v = np.stack([y.var(axis=0, ddof=1).sum(-1) for y in (c, f, w)])
-    chk = np.stack([(y.mean(0)**2).sum(-1) for y in (c, f, w)]) - v/n
-    np.testing.assert_allclose(chk, q[[0, 1, 3]], atol=1e-10, rtol=1e-10)
-    np.testing.assert_allclose((q[0]+q[1]+2*q[2])/4, q[3],
-                               atol=1e-10, rtol=1e-10)
-    return q.mean(1), v.mean(1)
+for flag in (0, 1):
+    a = np.stack([np.r_[b, ref, masks, seeds] for b, ref, masks, seeds in plan(flag)])
+    assert a.shape == (200, 126)
+    print(flag, hashlib.sha256(a.astype("<i8").tobytes(order="C")).hexdigest())
 ```
+
+| 流 | 预期 SHA-256 |
+|---|---|
+| 0 | `91f84ce41dbab451700031832fc07a2d3234b760f66b5b25022e6ceb6c50eb96` |
+| 1 | `9661ccabdefd83cfc03271a5b60ff59f7914a2f8671948584b933e15926efa9c` |

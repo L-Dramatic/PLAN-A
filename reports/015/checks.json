@@ -1,0 +1,256 @@
+{
+  "budget": {
+    "attribution_recalculations": 0,
+    "cached_per_estimate": 500,
+    "new_training": 0
+  },
+  "csv_sha256": {
+    "paired.csv": "531d1fd3af0fd132a03685a5ef7adce3576066b8c78497df9761c649093d60f4",
+    "repeat.csv": "62f2067460a4e55d59f8b10d3f0836130d0dceb8adec3d13f6b1ac35fedc1d94",
+    "summary.csv": "c5a50f719c3d3b6053d2720d2bb23dd4f57b95b8cb5d6dbb613c198c9cf040c2"
+  },
+  "gate": {
+    "comparisons": {
+      "corrected.bias": {
+        "abs_diff": 2.168404344971009e-19,
+        "actual": 0.0008389872593809731,
+        "target": 0.0008389872593809733
+      },
+      "corrected.rmse": {
+        "abs_diff": 0.0,
+        "actual": 0.004196760233971452,
+        "target": 0.004196760233971452
+      },
+      "corrected.sd": {
+        "abs_diff": 0.0,
+        "actual": 0.004122361722471112,
+        "target": 0.004122361722471112
+      },
+      "naive.bias": {
+        "abs_diff": 6.938893903907228e-18,
+        "actual": -0.03208028981742146,
+        "target": -0.032080289817421455
+      },
+      "naive.rmse": {
+        "abs_diff": 0.0,
+        "actual": 0.03222901627118319,
+        "target": 0.03222901627118319
+      },
+      "naive.sd": {
+        "abs_diff": 0.0,
+        "actual": 0.0031004125253865688,
+        "target": 0.0031004125253865688
+      },
+      "reference.mean": {
+        "abs_diff": 0.0,
+        "actual": 0.1390340234376395,
+        "target": 0.1390340234376395
+      },
+      "reference.sd": {
+        "abs_diff": 1.6263032587282567e-19,
+        "actual": 0.0004638865178333982,
+        "target": 0.00046388651783339834
+      }
+    },
+    "counts": {
+      "corrected": 200,
+      "naive": 200,
+      "reference": 200
+    },
+    "passed": true,
+    "tolerance": 1e-08
+  },
+  "inputs": {
+    "bank": {
+      "M": 300,
+      "Q": 2000,
+      "R": 40,
+      "alpha": 0.5,
+      "code_version": "corrected-lds-0.1.0",
+      "dataset": "cifar10",
+      "n": 50000,
+      "query_hash": "72eeeba5111be6e3",
+      "train_hash": "0c79d6744e51f344"
+    },
+    "code": "3cccdeab679bbcd5597ddecfb5be3ec04904e1c7",
+    "draws_sha256": [
+      "91f84ce41dbab451700031832fc07a2d3234b760f66b5b25022e6ceb6c50eb96",
+      "9661ccabdefd83cfc03271a5b60ff59f7914a2f8671948584b933e15926efa9c"
+    ],
+    "driver": {
+      "inputs015.py": "67e65ab5448bdbec003e0ffff258397785c5fdc9d59c747454c00fe9cf144543",
+      "run015.py": "35adcfe1fd9c52d1d3bb4dc8513c1f19e41cbe5d70ef5249b179700106d8d184"
+    },
+    "environment": {
+      "device": "CPU",
+      "numpy": "2.3.5",
+      "python": "3.13.4",
+      "scipy": "1.16.3",
+      "system": "win32"
+    },
+    "expected_sha256": {
+      "pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+      "pool_tda_ekfac.npz": "596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3"
+    },
+    "git_blob_sha256": {
+      "banks-manifest.json": "9f658c27a202ce8ee4628ce3de186cdcb1ef2193cd9698d982a690e10e9fc34c",
+      "paper/plotdata/fig2.json": "b1db508db29dd10253ce697e343e4e8d92e065891c9eb8c3c5392e80361ecc85"
+    },
+    "noise": "seed_noise_variance_stacked",
+    "paired_identical_draws": [
+      200,
+      200
+    ],
+    "pairing": {
+      "finite": true,
+      "margins": [
+        40,
+        300,
+        2000
+      ],
+      "member_zero_equal": true,
+      "method": "ekfac",
+      "predictions": [
+        300,
+        2000
+      ],
+      "seed_mode": "nested",
+      "subset_order_sha16": "5a80022843ba3099",
+      "tda_shape": [
+        30,
+        300,
+        2000
+      ],
+      "train_query_and_subsets_match": true
+    },
+    "parameters": {
+      "B": 200,
+      "E": 1,
+      "R": 5,
+      "clip": 2.0,
+      "m": 100,
+      "member": 0,
+      "n_ref": 20,
+      "seed": 0
+    },
+    "targets": {
+      "corrected": {
+        "N": 500,
+        "bias": 0.0008389872593809733,
+        "m": 100,
+        "n_defined": 200,
+        "rmse": 0.004196760233971452,
+        "sd": 0.004122361722471112
+      },
+      "naive": {
+        "N": 500,
+        "bias": -0.032080289817421455,
+        "m": 100,
+        "n_defined": 200,
+        "rmse": 0.03222901627118319,
+        "sd": 0.0031004125253865688
+      },
+      "reference": {
+        "mean": 0.1390340234376395,
+        "sd": 0.00046388651783339834
+      }
+    },
+    "url": "https://huggingface.co/datasets/corrected-lds/data/resolve/8aabc7644540c272f5c10d88df608de6774a0657",
+    "verified_sha256": {
+      "pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+      "pool_tda_ekfac.npz": "596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3"
+    }
+  },
+  "public_rebuild": {
+    "identity_abs": {
+      "0.corrected": 3.3881317890172014e-21,
+      "0.naive": 2.930733997499879e-19,
+      "1.corrected": 3.3881317890172014e-21,
+      "1.naive": 2.473336205982557e-19
+    },
+    "max_abs_diff": 6.938893903907228e-18,
+    "paired": {
+      "0": {
+        "corrected_bias": 0.0009330636298529776,
+        "corrected_rmse": 0.004174793786507534,
+        "corrected_sd": 0.004079399825610805,
+        "delta_bias": 0.033013353447274435,
+        "delta_rmse": -0.028054222484675657,
+        "delta_sd": 0.0009789873002242363,
+        "larger": 0,
+        "median": -0.030385708519127655,
+        "n": 200,
+        "naive_bias": -0.032080289817421455,
+        "naive_rmse": 0.03222901627118319,
+        "naive_sd": 0.0031004125253865683,
+        "p10": -0.03262508297283996,
+        "p90": -0.022038803100656024,
+        "smaller": 200,
+        "ties": 0
+      },
+      "1": {
+        "corrected_bias": 0.0008389872593809731,
+        "corrected_rmse": 0.004196760233971452,
+        "corrected_sd": 0.004122361722471112,
+        "delta_bias": 0.03301941554842794,
+        "delta_rmse": -0.028133701663758948,
+        "delta_sd": 0.001003477491156128,
+        "larger": 0,
+        "median": -0.030881591603616698,
+        "n": 200,
+        "naive_bias": -0.032180428289046964,
+        "naive_rmse": 0.0323304618977304,
+        "naive_sd": 0.0031188842313149842,
+        "p10": -0.0326526573072146,
+        "p90": -0.022590661248017774,
+        "smaller": 200,
+        "ties": 0
+      }
+    },
+    "primary": {
+      "corrected": {
+        "bias": 0.0008389872593809731,
+        "n": 200,
+        "rmse": 0.004196760233971452,
+        "sd": 0.004122361722471112
+      },
+      "naive": {
+        "bias": -0.032080289817421455,
+        "n": 200,
+        "rmse": 0.03222901627118319,
+        "sd": 0.0031004125253865683
+      },
+      "reference": {
+        "mean": 0.1390340234376395,
+        "n": 200,
+        "sd": 0.0004638865178333982
+      }
+    },
+    "summary_identity_abs": {
+      "0.corrected": 3.3881317890172014e-21,
+      "0.naive": 1.4399560103323106e-19,
+      "1.corrected": 3.3881317890172014e-21,
+      "1.naive": 2.473336205982557e-19
+    }
+  },
+  "scripts": {
+    "export015.py": "2631efbbf89e42c99158d9fbb288552851b5f93538165fcbed81dfec5be87cf7",
+    "inputs015.py": "67e65ab5448bdbec003e0ffff258397785c5fdc9d59c747454c00fe9cf144543",
+    "run015.py": "35adcfe1fd9c52d1d3bb4dc8513c1f19e41cbe5d70ef5249b179700106d8d184",
+    "summarize015.py": "f8c34465bfaecce11265f3d7480e566df22cae2040a003862549ee99ffba7bce",
+    "test_point015.py": "ea166b457e98bcca365a2a98a2330e369ec7d1b226c32685546833f761158879"
+  },
+  "task_sha256": "2d854bbdeb0ed8f7fff6b1cc6b7fddbcf5dd6ee5b6c95f9ba1ae797fcabc2608",
+  "tests": [
+    "test_common_denominator",
+    "test_continuous_draws",
+    "test_duplicate_record",
+    "test_gate",
+    "test_input_reuse_and_checkpoint",
+    "test_invalid",
+    "test_overlap",
+    "test_public_roundtrip_and_tampering",
+    "test_sample_sd_and_identity",
+    "test_wrong_hash"
+  ]
+}

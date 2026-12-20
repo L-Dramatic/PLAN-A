@@ -1,9 +1,10 @@
 # PLAN-A
 
-用于复现 dattri 的 MNIST + MLP 训练数据归因基准。当前从 TRAK 与 LDS 的实现核验开始。
+研究训练数据归因的评估。第 015 轮用作者公开缓存复现 corrected-lds 图 2(a) 的一个点，固定 CIFAR-10、ResNet-9 和单模型 EK-FAC。此前的 dattri / MNIST + MLP 排名验证分支已在第 014 轮收尾。
 
 ## 从这里开始
 
+- [第 015 轮单点复现](reports/015/REPORT.md) · [误差主表](reports/015/summary.csv) · [同抽样对照](reports/015/paired.csv) · [逐重复标量](reports/015/repeat.csv) · [核验记录](reports/015/checks.json)
 - [第 014 轮离线收尾报告](reports/014/REPORT.md) · [信号与六次平均噪声](reports/014/summary.csv) · [同步去一](reports/014/leave_one.csv) · [重复内积](reports/014/repeat_inner.csv) · [核验记录](reports/014/checks.json)
 - [第 013 轮实验报告](reports/013/REPORT.md) · [逐目标交叉评分](reports/013/summary.csv) · [去一](reports/013/leave_one.csv) · [分半反序分解](reports/013/split_summary.csv) · [数字分组](reports/013/digit_diagnostics.csv) · [重复子集](reports/013/subsets.csv) · [核验与停止判断](reports/013/checks.json)
 - [第 012 轮实验报告](reports/012/REPORT.md) · [独立删除面板复验](reports/012/summary.csv) · [逐重复与同步去一](reports/012/repeat.csv) · [归因分数换行](reports/012/diagnostics.csv) · [分半结果与判定](reports/012/checks.json)
@@ -20,8 +21,8 @@
 - [第 001 轮实验报告](reports/001/REPORT.md) · [结果汇总](reports/001/summary.csv) · [数值稳定性检查](reports/001/stability.csv)
 
 - 本轮任务见 [CODEX_NEXT.md](CODEX_NEXT.md)，交接记录见 [HANDOFF.md](HANDOFF.md)。
-- 执行约定见 [AGENTS.md](AGENTS.md)，正式复现步骤见 [tools/CAPTURE.md](tools/CAPTURE.md)。
-- 新环境先运行离线检查。下面的命令从仓库根目录执行。
+- 执行约定见 [AGENTS.md](AGENTS.md)。第 015 轮在根目录执行 `python -B tools/summarize015.py`，只需 Python 3.11+ 标准库。使用作者缓存的独立环境和运行命令见[本轮报告](reports/015/REPORT.md)。
+- 早期 dattri 复现步骤见 [tools/CAPTURE.md](tools/CAPTURE.md)。下面的离线检查从仓库根目录执行。
 
 ```bash
 python -m pip install -r requirements.txt
