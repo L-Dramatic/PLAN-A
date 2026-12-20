@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-21 完成[第 024 轮](CODEX_NEXT.md)。见[报告](reports/024/REPORT.md)、[主表](reports/024/summary.csv)、[逐片与复用](reports/024/repeat.csv)、[诊断](reports/024/diagnostics.csv)、[连续分组](reports/024/batches.csv)、[同步去一](reports/024/leave_one.csv)与[核验记录](reports/024/checks.json)。
+- 2026-12-21 完成[第 025 轮](CODEX_NEXT.md)。见[报告](reports/025/REPORT.md)、[预报](reports/025/predictions.csv)、[主表](reports/025/summary.csv)、[块汇总](reports/025/blocks.csv)、[去一块](reports/025/leave_one.csv)、[副本差](reports/025/differences.csv)、[候选指标](reports/025/methods.csv)、[配对 MSE](reports/025/comparison.csv)与[核验](reports/025/checks.json)。
+- **合成真值主判保留联合偏差预报在四个指定条件下的优势。** 5 副本、τ=0.45 下，低噪声两格偏低，高噪声两格偏高。12 项余量均严格超过 3SE，64 次同步去一块均未改判。高噪声 m=100 的偏差约比预报大 20.86%，近似仍有误差。
+- T_J 通过 8 项筛查，仅列为后续候选。Q=2000 时四主格 RMSE 相对 T 下降 5.39%–27.14%，Q=1 时低噪声两格恶化，四格都不及等比缩小对照。仅限合成、独立同分布查询的 Pearson 核心，未验证真实任务或完整 C。
+- 正式计算 36 格共 147,456,000 次，验收含首次测试共 16,512 个原始查询。未打开真实训练或归因缓存，无训练、下载、归因重算、GPU 或付费。10 项测试、双导出和公开复算通过。执行 `python -I -S -B tools/summarize025.py` 复核。保留 runs/report025、runs/rebuild025 及历史记录。024 的 v1 和 020 仍为 stop，023 原判保留。已停止，未启动 026。
+
+## 第 024 轮
+
+- 2026-12-21 完成[第 024 轮](reports/024/TASK.md)。见[报告](reports/024/REPORT.md)、[主表](reports/024/summary.csv)、[逐片与复用](reports/024/repeat.csv)、[诊断](reports/024/diagnostics.csv)、[连续分组](reports/024/batches.csv)、[同步去一](reports/024/leave_one.csv)与[核验记录](reports/024/checks.json)。
 - **停止 v1 外推优势主张。** QNLI / BERT-base / TRAK-5 单元 0 的 g400(C)=0.009837005%，最接近旧 200 档减半的 v0。v1 两项余量为 −0.001922281、+0.006681342 个百分点。新 g200(C)=0.014650293%，未用于更新预测。Δtheta=0.004004816 个百分点，较预报高 3.689%，命中。固定 W 的偏移更接近减半，剩余差更接近不变。诊断不改主判。
 - 两档各 200 对，200 次同步去一均未改判。50,000 次同库重抽中 v0 最近 49,522 次，v1 最近 478 次，尾部跨界。第 0、9 个连续分组为反例。未检验独立真值或极限规律。
 - 仅用 023 两份本地缓存。实际评分 2,783 次，复用 217 次。训练、归因重算、数据下载、付费均为 0。13 项测试、双导出、公开复算与配对重抽复核通过。执行 `python -I -S -B tools/summarize024.py` 复核。保留 runs/report024、runs/rebuild024 和历史锁及断点。023 原判不变，020 继续为 stop。已停止，等待下一步分析，未启动 025。

@@ -1,191 +1,196 @@
-# PLAN-A 第 024 轮 · 用 400 个子集检验完整评分偏移的三种预测
+# PLAN-A 第 025 轮 · 用已知真值检验校正 Pearson 的偏差
 
-本任务交给本地 Codex。仅做 QNLI / BERT-base / TRAK-5 单元 0 的一次同库外推，复用第 023 轮两个本地文件。预算为 0 次训练、0 次归因重算、0 次新增下载、0 付费。只用 CPU，不碰 MNIST、201 个留出目标或其他任务库，不自动开始 025。
+交给本地 Codex 执行。只做合成实验和历史公开表复核。禁止打开任何真实训练或归因缓存、下载数据、训练、重算归因、使用 GPU 或付费。不要读 MNIST 和 201 个留出目标。执行到 025 即停。
 
-## 1. 这一轮要解决的分歧
+## 1. 为什么转向真值
 
-[023 报告](https://github.com/L-Dramatic/PLAN-A/blob/da97c6082abd337819d5ff20e06f67c222bc9a34/reports/023/REPORT.md) 的两个冻结检验都通过。每次评分所用的子集数 m 从 200 减到 100，完整校正分数 C 的分组偏移只变成 1.541391 / 1.519021 倍，接近 1.5 的下界。校正 Pearson 均值 theta 两档偏移之差为 0.00828021 / 0.00829042 个百分点，比预测高 6.40% / 6.53%。
+[024 报告](https://github.com/L-Dramatic/PLAN-A/blob/c78b22a21700acdec391413825c11f063084cbe7/reports/024/REPORT.md) 已停止常数项加反比项的外推优势主张。023 的两个原判保留，020 仍为 stop。校正 Pearson 的两档差在两轮都命中，但两个有相同方向误差的评分相减时，可能抵消掉它们共有的偏差。即使完全预测了差，也可能没有更接近真值。
 
-**事后观察，不能改判 023。** 在同一面板、同一子集集合内，若让四个五副本块共用 20 副本的转换因子 W，完整分数的偏移倍数回到 2.107154 / 1.981600。W 自身的偏移倍数仅 1.082964 / 1.198989。可能有一部分随 m 增长而下降较慢。固定 W 借用了 20 个副本，仅用于诊断。还不能推断这种差异在无限样本下仍然存在。
+**唯一主问题**为 5 个训练副本下，能否预报原校正 Pearson 相对已知总体相关的有符号偏差，且比零偏差、只用普通 Pearson 有限样本项、只用训练噪声项三个预报都更准？预期在低噪声下偏低，在高噪声下偏高。用同样的输入另测候选修正是否真的有用。
 
-**唯一主问题**为 m=400 时的完整 C 分组偏移，是否比“减半”和“保持不变”两个基准都更接近“常数项加反比项”的外推。旧的两个尺度恰好可以确定两个参数，只有第三个尺度才提供对这条外推的检验。全库共 400 个子集，此前都已进入过 023。这里使用同库未做过的新组合，不能称为新数据集、独立复现或留出真值。若已有相同组合读数，先登记实际已知信息和时间，不能补称事前预测。
+本轮模型对应 024 附录 B，限于单查询的校正 Pearson 核心 theta。相关真值为 τ。没有秩转换 W，也不模拟最终分数 C。不得用本轮结果宣称解释了 024 的全部偏移、原论文错误、实际任务节省训练或排名改善。
 
-## 2. 在计算任何新分数前固定全部口径
+## 2. 锁定顺序
 
-先检查 Git 状态、分支、远端、AGENTS.md、HANDOFF.md、任务和已有断点。保护无关修改。实验锚点为 `da97c6082abd337819d5ff20e06f67c222bc9a34`，随后 `0522ec3` 是对话同步。从锚点原字节归档 023 的 CODEX_NEXT.md 至 reports/023/TASK.md，更新旧任务引用，把本文件作为新的根 CODEX_NEXT.md。只改必要的引用，保留旧代码、数据、判定、锁与断点。020 继续为 stop。
+先查 Git 状态、远端、分支、断点、AGENTS.md、HANDOFF.md 与本任务。上轮实验提交 `c78b22a21700acdec391413825c11f063084cbe7`，其后 `967da48` 和 `0be1f30` 为对话同步。将 024 根任务从实验提交按原字节归档至 reports/024/TASK.md，更新旧任务引用，将本文件设为新的根 CODEX_NEXT.md。不得覆盖用户无关修改，勿改历史代码、判据、锁与实验数据。
 
-| 文件 | SHA-256 |
+| 历史输入 | SHA-256 |
 |---|---|
-| 023 原 CODEX_NEXT.md | `275eb7a4b9fc1071725dc9c2b4742b20b481947a678d19a6b6d570e3a4209b52` |
-| reports/023/checks.json | `c353cf0967af452dddbcea4a103dfadc0e5c00ff56a197af821e99b696168cf6` |
+| 024 原 CODEX_NEXT.md | `9fca198c7fe33d2cee8064865409593ef393833f79a19ec6cff65cb9ada540ac` |
+| reports/024/checks.json | `f6b75a7a37b944c72f7985904ed4c42e568894c2d8111514b29a2f90f369172e` |
+| reports/024/repeat.csv | `0e73cf4242c4953ac83856cfb5055e142bd1fa72914ffd210df7a87a8d4032fc` |
 | reports/023/repeat.csv | `d3d15de4d7c9b65096cae1a21544d6f108037cd64e389122c1bcc99430930876` |
-| runs/report023/qnli/pool.npz | `28af92131ebbbe4f6de719785944b018ef009e56266f849c730cd49e8fb96502` |
-| runs/report023/qnli/pool_tda_trak5.npz | `94bd4d098131d29f3fb472bc567bd05de21ab1047cfa0e4c906a879c11cd81dd` |
 
-先运行 `python -I -S -B tools/summarize023.py`、023 回归和文末公开表复算。使用 .venv015 和 [作者源码](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7) 的固定提交 `3cccdeab679bbcd5597ddecfb5be3ec04904e1c7`，数据版本 `8aabc7644540c272f5c10d88df608de6774a0657`。如原路径无文件，可找本项目内同 SHA 的副本并只读使用。冲突文件保留。若无法恢复，报告未完成，不更换输入。
+先跑 `python -I -S -B tools/summarize024.py` 及附录 A。新增 tools/*025.py 和测试，沿用现有 NumPy CPU 环境。先用非正式参数验证实现，如 m=31、τ=0.33、λ=0.8。先将任务、脚本、依赖、版本、正式网格、种子、理论表、候选式、统计判据、预算和异常处理写入 runs/report025 事前锁并回读，再生成正式模拟。如已提前看过正式模拟结果，记录范围，不能补称盲测。断点绑定锁、网格和块号，复用合格断点。不得先试多个公式再挑赢者。
 
-新增 tools/*024.py 和合成测试。新锁放 runs/report024，先记录并回读任务、脚本、版本、依赖、输入摘要、计划摘要、三个点预测、分界值、辅助预测、判据、预算和失败处理。新输出不得进入旧目录。锁定之后才运行真实评分。断点同时绑定锁、输入、有序切片、深度校验标记和实现版本，复用通过核验的结果。
+## 3. 生成模型与事前数值
 
-## 3. 预先固定的主检验
+每个查询生成 m 个独立子集。X 是归因预测，Y 是无训练噪声的输出，二者均为方差 1 的标准正态，相关 τ。令 Y=τX+√(1−τ²)F，其中 F 为独立标准正态。每个子集 r 次读出为 Y 加独立 N(0,λ) 噪声。Z 是该子集 r 次读出的均值。A、B、V 分别是 X 样本方差、X 和 Z 的样本协方差、Z 样本方差，分母均为 m−1。H 为各子集内 r 个读出的无偏样本方差在 m 个子集上的均值。这里的 H 是方差估计，与旧的 H 分数分开。
 
-在一个指定的子集集合内，B 为四个五副本组分别评分再平均，P 为 J 的 20 个副本一次评分。对子集分半时，在每个 b 内对左右半的 B、P 分别等权平均。始终先平均分数，再算相对偏移。
+沿用 024 核心公式。令 D=max(V−H/r,V/4)，原评分 T=clip(B/√(A D),−1,1)。保留分母触底、相关截断。H=0 合法，零噪声时 T 应还原到样本 Pearson。
+
+设 n=m−1，t=λ/r。按 024 附录 B，原评分的偏差预报为
 
 ```text
-g_m(X) = 100 × [mean_b B_m(X) / mean_b P_m(X) − 1]      单位为 %
+a = −τ(1−τ²)/(2n)                         普通 Pearson 有限样本项
+β(m,r,t) = (0.5t+0.75t²)/n + 0.75t²/[m(r−1)]
+d_r = τ β(m,r,t)                            噪声项
+p_r = a + d_r                               联合预报
 ```
 
-从 023 的逐片表分别取出每个面板、每个 b 的 B 和 P。在 m=100、200 各档各自合并两面板的 400 行后求均值之比，得到 x 和 y。禁止平均面板比值、逐行比值或倍数。以下数字按百分数记，0.014 表示 0.014%。计算使用下列固定常数，文末代码应与其相符，允许浮点复算误差 1e−10 个百分点。
-
-| 023 输入或 024 预测 | 计算 | 数值（%） |
-|---|---|---:|
-| x | 旧 g100(C) | 0.02910784099781072 |
-| y | 旧 g200(C) | 0.01903624571428786 |
-| v0，随 m 加倍而减半 | y/2 | 0.00951812285714393 |
-| v1，常数项加反比项 | (3y−x)/2 | 0.014000448072526428 |
-| v2，维持 200 档偏移 | y | 0.01903624571428786 |
-
-v0、v2 都锚定最近的 200 档。v1 由 g(m)=a+d/m 穿过两个旧点求得。三者是预报对比，拟合自由度不同。**不得用 024 新算的 200 档重定预测或边界。**
-
-令 z 为 024 的 g400(C)。主判只用 z。比较三个绝对误差，并报告带符号误差。只有以下两项未舍入余量同时严格为正才暂留 v1 外推。
-
-- z − (v0+v1)/2，即 z − 0.011759285464835179。
-- (v1+v2)/2 − z，即 0.016518346893407143 − z。
-
-任一为零或负即停止 v1 优势主张。平局单列。落在三预测范围外时还要标明偏离范围及距离，不能仅因最近就宣布规律成立。若主数据不全、非有限或 |mean P|≤1e−12，标为未完成，保留失败记录，不删行、不重抽。无论结果如何，不推断真实准确性、方法排名、训练节省或极限偏移。
-
-## 4. 评分方案和预算
-
-M 使用全部 400 个子集。每行 b 生成两个互补的 200 子集半面板 L、Rhalf 和四组五副本 I、B1、B2、B3。相同 b 在 M、L、Rhalf 上必须共用副本组，J 为全 20 副本。组内升序，抽取顺序不变。m=400 在 M 上直接评分，m=200 先在两个半面板分别评分，再平均得到该行 B200 和 P200。核对每行四条路径各自恰好使用 J×M 的 8,000 个单元一次。
+这来自局部二阶展开，未精确刻画触底与截断。5 与 20 副本的偏差预测之差为 d₅−d₂₀，公共项 a 被消去。本轮用原始相关单位，不能把它与 023/024 的百分数直接比较。以下只计算理论常数，事前生成并保存完整网格的未舍入预报。
 
 ```python
-import hashlib
-import numpy as np
-M = np.arange(400)
-J = np.arange(20)
-rows = []
-keys = set()
-for b in range(200):
-    halves = np.sort(np.random.default_rng([24,200,b]).permutation(M).reshape(2,200),axis=1)
-    groups = np.sort(np.random.default_rng([24,5,b]).permutation(J).reshape(4,5),axis=1)
-    rows.append(np.r_[b,halves.ravel(),groups.ravel()])
-    for m in (M,*halves):
-        for v in (J,*groups):
-            keys.add((tuple(m),tuple(v)))
-plan = np.array(rows,dtype="<i8")
-print(plan.shape,hashlib.sha256(plan.tobytes()).hexdigest(),len(keys))
+def theory(m,r,tau,lam):
+    t=lam/r
+    a=-tau*(1-tau*tau)/(2*(m-1))
+    d=tau*((0.5*t+0.75*t*t)/(m-1)+0.75*t*t/(m*(r-1)))
+    return a,d,a+d
+for tau in (0.45,0.25):
+    for m in (100,200,400):
+        for lam in (0.,0.18777943860856183,3.4301459729446515):
+            a,d,p=theory(m,5,tau,lam)
+            print(tau,m,lam,a,d,p,d-theory(m,20,tau,lam)[1])
 ```
 
-计划形状为 (200,421)，SHA-256 为 `88d04283b2d457da516dc3ce945e06fd331f713dd49afdbb2d636513977e7822`。总计 200×3×5=3,000 个逻辑键，精确去重后 2,783 个有序切片，上限为 2,783 次新评分。M 的 J 只算一次。保留每次复用映射及重数。P400 在所有 b 上必须完全相同。
+全网格 τ∈{0.45,0.25}、m∈{100,200,400}、λ∈{0,0.18777943860856183,3.4301459729446515}、r∈{5,20}，共 36 格。两档正 λ 沿用 023 中已知的噪声水平，τ 为设计常数。合成场景不等同于实际任务。只有下列四格用于主判，均为 τ=0.45，r=5。其余为无噪声校验、尺度和强度诊断，全部公开。
 
-- 复用 023 的 load_pool、load_pool_tda、predictions_tda(pool,tda,[0]) 口径，不调用下载入口。核查 bank_stamp、nested、训练和查询顺序、子集摘要、50,000 训练样本、占比 0.5、输出 20×400×2,000、预测 400×2,000、TRAK-5 的 e_features=5、单元 0、float64 和有限性。五个归因成员与五个训练副本属于不同维度。
-- 沿用 _heldout.seed_noise(pool)、作者 stacked 评分、CLIP=2、2,000 查询和原触底、截断、回退规则。m=200 用 components020.components。为 400 档新写适配，核对作者真实返回值和独立公式。旧 select、evaluate、components、candidate、beta 和 pair 的尺寸判断或分支含 100/200 假设，不能直接让 400 落入旧的半面板分支。勿改旧文件。
-- 在两档首尾 b 的必需切片上做独立逐查询与秩校验，验证 U=((m+1)N−3K)/(m−2) 和 Kendall 配对分母 m(m−1)/2，400 档为 79,800，200 档为 19,900。深度核验附在去重键上，避免再次评分。先用合成数据覆盖两档。
-- 保留 023 的逐片精度、原始 C、theta、rho、N、K、U、F、W、C_fixed、噪声诊断、触底及无效计数。可沿用其余辅助列，禁止为追求表格完整而改变作者计算。主判仅取作者的 C。辅助指标不可计算时标 NA 并写原因。
+| m | λ | 普通项 a | 噪声项 d₅ | 联合预报 p₅ |
+|---:|---:|---:|---:|---:|
+| 100 | 0.18777944 | −0.00181250 | +0.00009135 | −0.00172115 |
+| 400 | 0.18777944 | −0.00044972 | +0.00002267 | −0.00042705 |
+| 100 | 3.43014597 | −0.00181250 | +0.00356070 | +0.00174820 |
+| 400 | 3.43014597 | −0.00044972 | +0.00088423 | +0.00043451 |
 
-## 5. 机制诊断与不确定性，不改主判
+## 4. 精确生成统计量，控制运行成本
 
-**校正 Pearson 的两档差。** 使用新配对的 200 和 400 档，计算 Δtheta=g200(theta)−g400(theta)。仍取作者 [fig2.json](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/plotdata/fig2.json) 的 QNLI / TRAK-5 全库 lambda_median=0.18777943860856183。沿用 023 的工作近似，不重新拟合。令 t=λ/r。
+每格 64 个相互独立的块，每块 64,000 个单查询模拟，每格共 4,096,000 个查询。36 格最多 147,456,000 次轻量统计量计算。按块流式计算并存汇总，禁止保存全部逐查询数组。每次浮点运算用 float64，避免大规模生成 m×r 的原始模拟数据。
+
+使用下述二维高斯样本的等价抽样。原理是把中心化 Z 投影到中心化 X 的方向和正交补。前者有一个标准正态系数，后者占 n−1 个自由度。组内方差和组均值独立。对 r=5/20 复用同一 A、G、U 降低比较的模拟噪声，两个 H 使用各自的独立随机流。**这种配对只服务于两个边际期望的比较**，不能解读为真实的四个五副本组嵌套在二十个副本内。不要统计或外推这种人造配对的胜率、协方差与方差收益。
 
 ```text
-β(m,r) = (0.5t+0.75t²)/(m−1) + 0.75t²/[m(r−1)]
-预报(m) = 100 × [(1+β(m,5))/(1+β(m,20))−1]
-p = 预报(200)−预报(400) = 0.0038623320170350084 个百分点
+i 是 τ 在 (0.45,0.25) 中的零基序号，j 是 λ 在 (0,低,高) 中的零基序号
+b = 0,…,63，N=64000
+rng = np.random.default_rng([25,i,j,m,b,0])
+按序取 L=rng.chisquare(n,N)，G=rng.standard_normal(N)，U=rng.chisquare(n−1,N)
+对每个 r 另取 K=np.random.default_rng([25,i,j,m,b,r]).chisquare(m*(r−1),N)
+s=√(1−τ²+λ/r)，w=τ√L+sG
+A=L/n，B=√L w/n，V=(w²+s²U)/n，H=λK/[m(r−1)]
 ```
 
-仅在 0.5p < Δtheta < 1.5p 时记为命中。并列实测、预测、带符号和相对误差、距 0 和 2p 的差距。023 的两个面板均略高于预报，本次保留误差方向。该近似尚不能预测完整分数，机制诊断不得挽救失败的主判。
+实现验收至少包括两步。
 
-**固定 W 的定位对照。** 对每个无回退、分母有效的切片，按 023 复核 W=2sin(π clip(U,−1,1)/6)/rho，h(t)=6asin(clip(t,−1,1)/2)/π，C=h(theta×W)。C_fixed=h(theta_block×W_J)，其中 J 必须与当前块使用完全相同的子集，禁止把 M 的 W 借给 L 或 Rhalf。在两档报告 g(C)、g(theta)、g(W)、g(C_fixed) 和剩余差 D_m=g_m(C)−g_m(C_fixed)。给出 D400 相对 D200 和 D200/2 的距离，与固定 W 部分的对应距离。只用来检验“变化较慢的部分是否仍主要出现在转换时”的解释，不能把 D 当作 W 的独立因果效应。若 v1 最近但分解不支持，应明确写出两者分离。
+1. 在小规模直接生成 X、F 和全部原始噪声矩阵。从同一批原始数据反算 L、G、U、H，验证上述 A、B、V、T 与直接逐查询实现相符，绝对误差至多 1e−11。验证 5 和 20 两档与零噪声。另构造触底和截断例子，核对公式。
+2. 在非正式参数上用独立的原始生成、简化生成分别做分布检查，对照 A、B、V、H 的期望 1、τ、1+λ/r、λ 以及方差与 T 均值，报告样本量及模拟标准误。小测试合计至多 20,000 个原始查询。不同随机流不要求逐位相等。正式运行不得根据结果追加块、调参或替换种子。
 
-**分组敏感性。** 用同一 b 同步去一共 200 次，按原顺序分十组、每组 20 行复算。另用 np.random.default_rng([24,25])，每次从 0 到 199 有放回抽 200 个 b，共 50,000 次，可按每 1,000 次分块。所有路径与指标同步使用相同索引，每次重算均值之比，固定旧预测。给出 z、两项余量、Δtheta 的 2.5%、50%、97.5% 分位数，三预测分别最近的占比、平局和无效数。重抽范围跨主判边界时，直说对分组敏感。该分析只反映同一缓存内的重分组波动，不含旧预测拟合不确定性，不当作跨库置信度或成功概率。
+## 5. 主判只检验原评分 T 的偏差预报
 
-**配对价值。** 定义行量 q_m=100×(B_m/P_m−1)，只用于诊断，不能替代 g。对 C、theta、C_fixed 给出 q200−q400 正负平、两档相关和配对标准差。另列所有 b≠b′ 共 39,800 个错配差的总体标准差与配对总体标准差之比，均用 ddof=0。错配复用了相同行，不能当作独立样本。缺失或微小分母单列。新 g200 与 023 对应合并数值并列，说明分半与分组都变了。
+每格同时保留朴素偏差估计 mean(T−τ) 和一个预先指定的降噪估计。令
 
-## 6. 交付后停止
+```text
+Lcv = (B−τ) − τ[(A−1)+(V−H/r−1)]/2
+e = T−τ−Lcv
+```
 
-在 reports/024 交付 REPORT.md、summary.csv、repeat.csv、diagnostics.csv、leave_one.csv、batches.csv、checks.json 和复现命令。报告开头写 z、三预测的误差、两项余量、主判和 Δtheta 判定。保留每个 b、panel、group、m、r、slice_id、multiplicity、无效原因和反例。报告预算、真实耗时、版本、数据许可及未测项。重抽可只发布算法、种子及汇总。
+因为 E[A]=1、E[B]=τ、E[V−H/r]=1，所以 E[Lcv]=0，E[e]=E[T]−τ。这里使用未经触底的 V−H/r。**控制变量只放在真值评测器内**。切勿传入候选算法、用来算单查询 MSE 或作为实际可用改进。逐块记录 Lcv 均值，核对恒等式和零均值偏离，报告降噪前后标准误。任何异常均保留。
 
-测试包括尺寸误派、半面板混入、组重叠、输入配对、重复复用、旧预测锁定、均值之比、平局、阈值等号、微小分母、回退、无效值和断点。独立脚本仅凭公开表重算主判、机制诊断与同步去一，验证双导出一致。更新 HANDOFF.md，按仓库授权脱敏提交，获推送授权时核验远端。不要上传原始样本、具体排列、逐查询输出、模型、聊天、令牌或私有路径。不得重写旧判据、换库、换方法或加预算。任何结果到此结束。
+对每格的 64 个 e 块均值计算均值 b̂ 和 SE=样本标准差/√64。对主判四格，各对照 c∈{0,a,d₅}，以 b̂ 到两个预报中点的有向距离为余量
 
-## 附录 A · 023 的事后复核与 024 常数生成
+```text
+margin(c) = sign(p₅−c) × [b̂−(p₅+c)/2]
+```
 
-在仓库根运行，仅用公开 CSV 和 NumPy。q 的逐行检查将原面板范围借作描述，不能视为新增 400 次预设检验。重抽只描述当前库内的敏感性。
+正数代表联合预报更近。3SE 仅作事先设定的模拟精度门槛，不作多重检验的显著性声明。主判不使用其他分数。
+
+- 12 项余量全都严格大于对应 3SE，保留联合近似在四个指定条件下的优势。
+- 任一项严格小于 −3SE，停止该优势主张，定位失败格，不更换公式。
+- 其他完整结果为分辨率不足，平局也落入此项。不要为了过线追加模拟。
+- 正式块缺失、核心量非有限、实现验收失败则未完成。不得删去异常行后改算。
+
+每格报告 a、d、p、b̂、朴素实测、SE、到四个预报的带符号与绝对误差、主判余量和去一块反例。另按相同 b 核对 5 减 20 的实测差和 d₅−d₂₀，展示“差值可预测”和“绝对偏差可预测”是否分离。0 噪声不是主判格，因 d=0 时有预报重合。
+
+## 6. 与主判分开的五副本实用性诊断
+
+把评分器与知道真值的模拟器、评测器隔离。候选仅接收 A、B、V、H、m、r，不能知道 τ、λ、i、j、其他格、20 副本结果或块内其他查询。下列候选全部逐查询实现，最后统一截断至 [−1,1]。原始 T 先按作者规则截断。
+
+```text
+t_hat = H/(r D)                  D=max(V−H/r,V/4)
+b_hat = β(m,r,t_hat)
+f = (1−T²)/[2(m−1)]
+T       原校正 Pearson
+T_beta  T/(1+b_hat)              只消除估计噪声项
+T_F     T(1+f)                   仅普通 Pearson 有限样本修正
+T_J     T(1+f)/(1+b_hat)         联合候选
+T_L     T(m−2)/(m−1)             简单等比缩小基线
+```
+
+这些候选为本轮 Pearson 层的诊断，T_beta 与历史完整 H 的定义不同。不要直接在完整 C 上叠加 T_F，C 已含秩去偏。理论上使用真实 λ 得出的 d_r 与候选使用的逐查询估计 t_hat 要严格区分。零噪声时强制检查 T_beta=T、T_J=T_F。
+
+只在 r=5 做全部五种评分。以 τ 为真值，报告有符号偏差、绝对偏差、标准差、RMSE、相对 T 的 RMSE 变化和触底、截断、反例。逐查询的平方误差必须使用原始误差，不能使用控制变量后的误差。
+
+- Q=1 时，用同一查询比较各方法的平方误差。
+- Q=2000 时，将每块原顺序拆为 32 组各 2,000 查询，每种方法先在组内平均分数再算相对 τ 的平方误差。共 2,048 组。这里只是假设独立同分布查询的合成对照。现实查询通常共享训练过程。
+- 分别比较 T_J 与 T、T_beta、T_F、T_L 的配对 MSE 差，负数有利。以 64 个同编号块差的样本标准差除以 √64 得 SE。另列 T_beta 对 T 的差，重点检查减小两档差是否会恶化真实误差。报告各格方向、幅度和不确定性。不可把 5 个候选当作独立样本。
+- 若 T_J 在四个主格、Q=2000 均低于原 T，且高噪声两格相对 T_beta 和 T_F 的 MSE 差都小于 −3SE，可将其列为后续候选。仍须明确报告等比缩小对照和 Q=1 的任何恶化。其余情形先定位未通过项，不能宣称已有实用新算法。该辅助筛查不影响第 5 节主判。
+
+## 7. 交付与停止
+
+reports/025 至少包含 REPORT.md、summary.csv、blocks.csv、predictions.csv、comparison.csv、checks.json、独立复算入口。按 (i,j,m,r,b) 对齐，每个独立块一行，声明 r=20 只有原评分诊断。保存足以复原均值、方差、两种 MSE、块间 SE、配对比较、主判和去一的高精度分块汇总。零项与 NA 分开。不需要千万行原始模拟输出。明确哪些是合成结论，哪些是 024 事后分析。
+
+测试必须覆盖随机流绑定、自由度、直接生成对照、触底、截断、零噪声、候选信息隔离、先平均后平方、控制变量不能进入 MSE、方向相反的预报、阈值等号、缺失、断点和重建。双导出逐字节一致。独立脚本只用公开表重算结果，检查哈希。更新 HANDOFF.md，公开提交遵循现有授权与脱敏规则，核验远端。不得推送私有路径、聊天、模型、缓存、原始查询或大数组。完成后停止，不能启动 026 或自行新增真实数据。
+
+## 附录 A · 复算 024 的额外诊断
+
+在仓库根运行，仅依赖公开 CSV 和 NumPy。幂律点来自 024 前的讨论，未进入冻结主判。下式是事后恒等分解，切勿把 u 代回去改判。x、y 是 023 合并的 100、200 档偏移，u、z 是 024 新的 200、400 档偏移。
 
 ```python
 import csv
 from pathlib import Path
 import numpy as np
-
-with Path("reports/023/repeat.csv").open(encoding="utf8") as f:
-    data=list(csv.DictReader(f))
-slots=["M","L","Rhalf"]
-groups=["I","B1","B2","B3","J"]
-def key(z):
-    return (slots.index(z["panel"]),groups.index(z["group"]),int(z["a"]),int(z["b"]))
-data.sort(key=key)
-assert [key(z) for z in data]==list(np.ndindex((3,5,2,200)))
-assert all(z["valid"]=="1" and z["fallback"]=="0" for z in data)
-def pair(k,m):
-    v=np.array([float(z[k]) for z in data]).reshape(3,5,2,200)
-    u=v[0] if m==200 else v[1:].mean(0)
-    return u[:4].mean(0),u[4]
-def g(k,m,pool=False):
-    a,b=pair(k,m)
-    axis=None if pool else 1
-    return 100*(a.mean(axis)/b.mean(axis)-1)
-def q(k,m):
-    a,b=pair(k,m)
-    return 100*(a/b-1)
-def forecast(m):
-    def beta(r):
-        t=0.18777943860856183/r
-        return (.5*t+.75*t*t)/(m-1)+.75*t*t/(m*(r-1))
-    return 100*((1+beta(5))/(1+beta(20))-1)
-p=forecast(100)-forecast(200)
-for k in ("C","theta","W","C_fixed"):
-    u,v=q(k,100),q(k,200)
-    d=u-v
-    mis=(u[:,:,None]-v[:,None,:])[:,~np.eye(200,dtype=bool)]
-    print(k,"factor",g(k,100)/g(k,200),"positive",(d>0).sum(1),
-          "sd_ratio",mis.std(1)/d.std(1))
-    if k=="theta":
-        print("outside",np.argwhere(abs(d-p)>=p/2))
-for a in (0,1):
-    rng=np.random.default_rng([23,24,a])
-    raw=np.array([x[a] for m in (100,200) for x in pair("C",m)])
-    take=[]
-    for _ in range(50):
-        u,v,s,t=raw[:,rng.integers(200,size=(1000,200))].mean(2)
-        take.append((100*(u/v-1),100*(s/t-1)))
-    x,y=np.concatenate(take,axis=1)
-    print(a,"pass",((y>0)&(x>1.5*y)&(x<2.5*y)).mean(),
-          "quantiles",np.quantile(x/y,[.025,.5,.975]))
-x,y=[g("C",m,True) for m in (100,200)]
-v0,v1,v2=y/2,1.5*y-.5*x,y
-print("x y",x,y,"points",v0,v1,v2,"bounds",(v0+v1)/2,(v1+v2)/2)
-print("theta",forecast(200),forecast(400),forecast(200)-forecast(400))
+def load(tag):
+    with Path('reports',tag,'repeat.csv').open(encoding='utf8') as f:
+        rows=list(csv.DictReader(f))
+    def key(t):
+        return (int(t.get('a',0)),int(t['b']),
+                ['M','L','Rhalf'].index(t['panel']),
+                ['I','B1','B2','B3','J'].index(t['group']))
+    rows.sort(key=key)
+    shape=(2 if tag=='023' else 1,200,3,5)
+    assert [key(t) for t in rows]==list(np.ndindex(shape))
+    assert all(t['valid']=='1' and t['fallback']=='0' for t in rows)
+    def pairs(k):
+        a=np.array([float(t[k]) for t in rows]).reshape(shape)
+        s=a[:,:,1:].mean(2)
+        v=a[:,:,0]
+        return np.stack((s[:,:,:4].mean(2),s[:,:,4],v[:,:,:4].mean(2),v[:,:,4]))
+    return np.stack([pairs(k) for k in ('C','C_fixed','theta')])
+old,new=map(load,['023','024'])
+def gap(r):
+    return 100*(r[...,::2]/r[...,1::2]-1)
+allg=np.concatenate([gap(a.mean((2,3))) for a in (old,new)],axis=-1)
+x,y,u,z=allg[0]
+D=allg[0]-allg[1]
+print('C',x,y,u,z,'power',y*y/x,'v1 error',z-(3*y-x)/2)
+print('baseline shift, change residual',u-y,(x-y)/2-(u-z))
+print('D share',(D[2]-D[1])/(u-y),'C change ratio',(u-z)/(x-y))
+print('retained fractions old, new, across',y/x,z/u,z/y)
+print('theta',allg[2])
+# 额外敏感性分析。先分别重抽旧两面板，再独立重抽新轮。
+rng=np.random.default_rng([24,23,25])
+blocks=[]
+for _ in range(100):
+    indices=[rng.integers(200,size=(500,200)) for _ in range(3)]
+    draws=[a[:,ix].mean(2).T for a,ix in zip(
+        [old[0,:,0],old[0,:,1],new[0,:,0]],indices)]
+    blocks.append(np.column_stack((gap(draws[0]+draws[1]),gap(draws[2]))))
+x,y,u,z=np.concatenate(blocks).T
+print('v0 closer than v1',np.mean(abs(z-y/2)<abs(z-(3*y-x)/2)))
+for a in (u-y,(x-y)/2-(u-z),z-u/2):
+    print(np.quantile(a,[.025,.50,.975]))
 ```
 
-预期 C 的两档逐行差共 323/400 为正，theta 为 400/400，仅面板 1 的 b=69 超出原面板幅度范围。C 两面板分别重抽，过原单面板门槛的比例为 75.806% / 65.782%。保留 023 原始全表判定。
+预期联合重抽下 v0 比 v1 更近占 96.524%。它仅描述同库内这两次抽样设计的分组敏感性，旧两面板仍固定。024 固定旧预测的 99.044% 是另一种口径。两者都不代表真实成功概率。
 
-## 附录 B · 为什么优先观察校正 Pearson 的两档差
+## 推导依据
 
-这段是工作近似的推导，供解释结果，无需运行额外实验。只讨论每个查询的 [校正 Pearson 核心](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/src/corrected_lds/estimator.py)。不把后面的秩转换和完整 C 纳入该近似。
-
-假定各子集独立，单个查询的归因预测 X 和无噪声输出 Y 联合高斯，均值为零、方差为 1、相关为 τ。每个子集有 r 次独立重复，噪声为与 X、Y 独立的同方差高斯，方差为 λ。令 Z 为该子集的重复均值，t=λ/r，n=m−1。取样本协方差 S，令 A=Sxx、B=Sxz、V=Szz−H/r，这里的 H 是各子集内无偏噪声方差的平均，和历史实验中的 H 分数无关。此时 (A,B,V) 的均值为 (1,τ,1)。高斯条件下，每个子集内的样本均值与样本方差独立。
-
-在 |τ|<1、t<3 且远离截断和触底边界时，对 B/√(AV) 在均值处作二阶局部展开。由[高斯样本协方差的矩公式](https://jepusto.netlify.app/posts/distribution-of-sample-variances/index.html)和组内方差的抽样方差得到
-
-```text
-Var A = 2/n                       Cov(A,V) = 2τ²/n
-Var V = 2(1+t)²/n + 2t²/[m(r−1)]
-Cov(B,A) = 2τ/n                   Cov(B,V) = 2τ(1+t)/n
-```
-
-二阶项代入后的近似均值为
-
-```text
-τ + 3τ(Var A+Var V)/8 + τ Cov(A,V)/4 − [Cov(B,A)+Cov(B,V)]/2
-= τ × [1 − (1−τ²)/(2n) + β(m,r)]
-```
-
-同一 m 下比较 r=5 与 r=20，共同的有限样本项在相减时消去。对多个异质查询，若平均 τ 远离零，相对偏移的一阶近似是 100×Σ_q τ_q[β_q(m,5)−β_q(m,20)]/Σ_q τ_q。用已发布的噪声中位数代替这些查询的实际分布是额外近似。保留 023 的比值预测有利于检验外推，但它不是精确期望。023 的小幅低估可能来自异质性、高阶项或模型假设偏离，暂不能区分。实际缓存的重复与分组共享同一训练库，也不能据此直接套用独立样本推断。
+沿用 [024 任务附录 B](https://github.com/L-Dramatic/PLAN-A/blob/c78b22a21700acdec391413825c11f063084cbe7/CODEX_NEXT.md) 的局部近似。普通 Pearson 偏差项可参看 [Zimmerman、Zumbo 与 Williams，2003，第 134 页](https://www.uv.es/psicologica/articulos1.03/9.ZUMBO.pdf)，高斯样本协方差的生成参看 [Tierney，Computer Intensive Statistics，Bartlett 分解](https://homepage.divms.uiowa.edu/~luke/classes/STAT7400/modules/mod_sim.pdf#page=60)。联合预报、候选和停止条件都是本项目的待检验设计，不将其归于原论文。
