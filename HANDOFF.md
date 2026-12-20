@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-21 完成[第 021 轮](CODEX_NEXT.md)。见[报告](reports/021/REPORT.md)、[主表](reports/021/summary.csv)、[逐重复组件](reports/021/repeat.csv)、[反例](reports/021/changes.csv)、[分块协方差](reports/021/covariance.csv)、[同步去一](reports/021/leave_one.csv)及[冻结复核](reports/021/checks.json)。
+- 2026-12-21 完成[第 022 轮](CODEX_NEXT.md)。见[报告](reports/022/REPORT.md)、[主表](reports/022/summary.csv)、[逐片组件](reports/022/repeat.csv)、[诊断](reports/022/diagnostics.csv)、[参考误差](reports/022/reference.csv)、[异常](reports/022/counts.csv)、[同步去一](reports/022/leave_one.csv)与[冻结复核](reports/022/checks.json)。
+- **保留本库两个尺度近似倍数关系的线索。** TRAK-10 第 0 单元，每行四条路径分别使用同一批 4,000 份输出各一次。完整 C 分组相对偏移 g100 为 +0.793593% / +0.786440%，g200 为 +0.394864% / +0.388751%。倍数 2.009788 / 2.022993。两流各档 200 对，六项余量严格为正，200 次同步去一均通过。100 子集档不存在整行无触底裁剪的样本，子组方向未测。分组 C 的参考 RMSE 在各格都高于直接 C。
+- 新增 5,200 次 CPU 评分，复用 800 次，无新增训练、归因重算、下载或付费。预测、主判定与同步去一先于旧参考连接。13 项测试和 020、021 回归通过，双导出一致。执行 `python -I -S -B tools/summarize022.py` 复核。保留 runs/report022、runs/rebuild022 和历史缓存。保留 019–021 原判，020 仍为 stop。未确认函数形式或跨库规律，按约停止，未启动 023。
+
+## 第 021 轮
+
+- 2026-12-21 完成[第 021 轮](reports/021/TASK.md)。见[报告](reports/021/REPORT.md)、[主表](reports/021/summary.csv)、[逐重复组件](reports/021/repeat.csv)、[反例](reports/021/changes.csv)、[分块协方差](reports/021/covariance.csv)、[同步去一](reports/021/leave_one.csv)及[冻结复核](reports/021/checks.json)。
 - **保留本次 SOURCE 对比对五种子选择敏感的线索。** 固定两流各自的评测子集和 20 种子分母，四格各 200/200 对。流 1 减流 0 从 +0.296691 变为 −0.181069 个百分点。三项余量为 +0.231069、+0.246691、+0.181069 个百分点。200 次同步去一均通过。逐行从 I₀ 换到 I₁ 时分别有 91、83 行下降。四块分别评分再平均后，流间差为 +0.007239 个百分点，每行共用 20×200 份读出。
 - 同库事后追查，不能区分种子频率、组合和训练机制。保留 019 原判与 020 的 stop。先保存互换判定，再算三个新增块。1,600 次新增评分全部有效，仅 CPU，无新增训练、归因重算、下载或付费。15 项本轮测试和 020 回归通过，双导出一致。执行 `python -I -S -B tools/summarize021.py` 可公开复核。保留 runs/report021、runs/rebuild021 和旧缓存。按约停止，未启动 022。
 
