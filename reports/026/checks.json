@@ -1,0 +1,405 @@
+{
+  "banks": {
+    "cifar10": {
+      "decision_sha256": "bbca0fea4d8e6a05039ef9a8bd3cc9fa80c25ea00a4d88a01d560377825db8de",
+      "distinct_mean": 84.9873046875,
+      "first_last": [
+        2.0870084672583317e-14,
+        2.0317081350640365e-14
+      ],
+      "inputs": {
+        "bank": "cifar10",
+        "dtype": "float64",
+        "features": 10,
+        "files": {
+          "report015/cifar10/pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+          "report016/pool_tda_trak10.npz": "f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c"
+        },
+        "finite": true,
+        "lock": "8c0e793afe1da976807e961cb9dbd52457ebda2bdf6102a262fefef4876823ce",
+        "matched": true,
+        "method": "trak10",
+        "seed_mode": "nested",
+        "shape": [
+          40,
+          300,
+          2000
+        ],
+        "stamp": {
+          "M": 300,
+          "Q": 2000,
+          "R": 40,
+          "alpha": 0.5,
+          "code_version": "corrected-lds-0.1.0",
+          "dataset": "cifar10",
+          "n": 50000,
+          "query_hash": "72eeeba5111be6e3",
+          "train_hash": "0c79d6744e51f344"
+        },
+        "subset_sha16": "5a80022843ba3099",
+        "unit": 0
+      },
+      "leave": [
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain",
+        "retain"
+      ],
+      "repeat_count": 47042,
+      "sealed": {
+        "chunks": "d02b0d38330af3dc1a2a3cfa702952d40a8e354b19ba787519a1503279f09b0b",
+        "inputs": "6d7a5bb2b1fb109a9f3730fc5a94e5bc245991859a5a028bddf06f7f9a7f2284",
+        "seconds": 15.003973699058406
+      },
+      "target": {
+        "Q": 2000,
+        "lambda_quartiles": [
+          2.692224554785432,
+          3.0905515002707395,
+          3.512225040584821
+        ],
+        "target": 0.2540725087412649,
+        "target_hi": 0.22017864720054423,
+        "target_lo": 0.28796637028198563,
+        "ties": 0,
+        "truth_max_abs": 7.216449660063518e-16
+      },
+      "target_sha256": "7184fbcccc917595d9c8461a1bb88e14fe1702ccb1e3fc3cf0b17bb89256f6d5",
+      "timing": {
+        "seconds": 3.127872299985029
+      },
+      "verdict": "retain"
+    },
+    "qnli": {
+      "decision_sha256": "dc182b0fd0d3d07a8bf589be556b7249272d7ebc235600932f3e830bade413e9",
+      "distinct_mean": 88.63525390625,
+      "first_last": [
+        1.462200146352923e-15,
+        1.1079850943215686e-15
+      ],
+      "inputs": {
+        "bank": "qnli",
+        "dtype": "float64",
+        "features": 5,
+        "files": {
+          "report023/qnli/pool.npz": "28af92131ebbbe4f6de719785944b018ef009e56266f849c730cd49e8fb96502",
+          "report023/qnli/pool_tda_trak5.npz": "94bd4d098131d29f3fb472bc567bd05de21ab1047cfa0e4c906a879c11cd81dd"
+        },
+        "finite": true,
+        "lock": "8c0e793afe1da976807e961cb9dbd52457ebda2bdf6102a262fefef4876823ce",
+        "matched": true,
+        "method": "trak5",
+        "seed_mode": "nested",
+        "shape": [
+          20,
+          400,
+          2000
+        ],
+        "stamp": {
+          "M": 400,
+          "Q": 2000,
+          "R": 20,
+          "alpha": 0.5,
+          "code_version": "corrected-lds-7a1a04f",
+          "dataset": "qnli",
+          "n": 50000,
+          "query_hash": "c6a11dfc0feaeb7f",
+          "train_hash": "1615f1b2274e6f81"
+        },
+        "subset_sha16": "e1af8c170d91a981",
+        "unit": 0
+      },
+      "leave": [
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient",
+        "insufficient"
+      ],
+      "repeat_count": 85870,
+      "sealed": {
+        "chunks": "c5460012dd3e77a43fe2f86c3afa03cf777a1cf930d487afc5ba89ff440633f9",
+        "inputs": "ee8fbb4f5a5fe5fe79828a5accd2a18d8cc4f37e6fc559b5033ba6cc9e7fb54e",
+        "seconds": 14.995844699675217
+      },
+      "target": {
+        "Q": 2000,
+        "lambda_quartiles": [
+          0.1544896508091905,
+          0.17717407813245817,
+          0.21231567259125544
+        ],
+        "target": 0.458608081826417,
+        "target_hi": 0.42857660756630755,
+        "target_lo": 0.48863955608652637,
+        "ties": 0,
+        "truth_max_abs": 1.27675647831893e-15
+      },
+      "target_sha256": "b93c9f9db13e68f1df8831d54418b63fb44984d634a209e2e1540ce4150f033b",
+      "timing": {
+        "seconds": 1.840271099936217
+      },
+      "verdict": "insufficient"
+    }
+  },
+  "csv_sha256": {
+    "comparison.csv": "5fddb4333f1b0bea40bb1416f6dbec0cafa7d0a7b9e5a8633f50892574e9ca9b",
+    "decomposition.csv": "7b8bb62b084736300aed42bbb98c0b0a43a0e8dc6b8d369336da88db62a35d0c",
+    "leave_one.csv": "e815d1e60cfddd632799e4eb8bc57035975914ec3d01ef9b93497d3ea204444c",
+    "repeat.csv": "21533d06ec04b89bd5cdb5fa732a0a110a9020e1c18d192b7333d6bda1fd7cab",
+    "summary.csv": "905d57a3ed64973fdb054b15f7b023e1ce6bac81d9c938b6f61818c2a537eca5"
+  },
+  "frozen": {
+    "budget": {
+      "B": 2048,
+      "Q": 2000,
+      "attribution": 0,
+      "banks": 2,
+      "chunk": 32,
+      "downloads": 0,
+      "m": 100,
+      "paid": 0,
+      "r": 5,
+      "replay025": 16384000,
+      "score_calls": 4096,
+      "training": 0
+    },
+    "data": "8aabc7644540c272f5c10d88df608de6774a0657",
+    "diagnostics": "64 synchronous omissions of 32 b. signed U,V_ind,V_cross,K. stable median split of lambda ddof=0. no rescue",
+    "environment": {
+      "device": "CPU",
+      "numpy": "2.3.5",
+      "python": "3.13.4",
+      "scipy": "1.16.3",
+      "system": "Windows",
+      "threads": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "failure": "missing/nonfinite or bad input incomplete per bank. no dropping or redrawing. other bank unchanged",
+    "history": {
+      "reports/025/TASK.md": "49150cfb487a8f50874e2c5010abfdd5c0b522319775a36faa425ee28fc4d5cc",
+      "reports/025/blocks.csv": "46f63f246224da0f1161fbc712ce39ebf1ecffc040d55fdf1a5778371bf19f52",
+      "reports/025/checks.json": "e73a8b00dc4adbbef57126d3bee5f14f44de5323d3024f40e32b2e72f4543b5b",
+      "reports/025/methods.csv": "1a64dbd283f1e0d4aee98f19add325476cd9fb7ca33d113743611ef295d406d2",
+      "tools/score025.py": "6719f08d95ef9b07f26f369594b3d7006e2751af8094161788f4cc37cf466685",
+      "tools/sim025.py": "49e82687445147e4943d4f3fd8decefc3191f6459ee8d4e36ba4bd4454df1f37"
+    },
+    "inputs": {
+      "cifar10": {
+        "report015/cifar10/pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+        "report016/pool_tda_trak10.npz": "f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c"
+      },
+      "qnli": {
+        "report023/qnli/pool.npz": "28af92131ebbbe4f6de719785944b018ef009e56266f849c730cd49e8fb96502",
+        "report023/qnli/pool_tda_trak5.npz": "94bd4d098131d29f3fb472bc567bd05de21ab1047cfa0e4c906a879c11cd81dd"
+      }
+    },
+    "methods": [
+      "T",
+      "T_F",
+      "T_beta",
+      "T_L",
+      "T_J"
+    ],
+    "plans": {
+      "cifar10": "8ed81213ac283a3d90905f678196e10aa5838b79b993c058e801aa340449f61d",
+      "qnli": "785e0854e3ac68560eaad0e169488d50f56d2098dd6d0c4d3ab3b5623e736f89"
+    },
+    "rng": "int64 default_rng([26,k,b,0]) M draws, [26,k,b,1] M x r draws, replacement, shared Q",
+    "rule": "CIFAR primary, QNLI separate. paired squared mean error TJ minus each other method. all upper<0 retain, any lower>0 stop, else insufficient. +/-3 sample SE",
+    "scripts": {
+      "evaluate026.py": "9607e851a2bcbb3471133b8b0209b73df7ddc340fde68b0014c03e8b55a48082",
+      "freeze026.py": "4e9172698b788ffe0209834f3954bd4495c1a0bd60ad3e6597acdd908140f8a5",
+      "metrics026.py": "9841bb4a3fae27a83973cce01eae13288e9ff45e81ab0b64dcfa4dd069434816",
+      "predict026.py": "19132fb7085631224d10ba1999cc9a8faac9bccb55a2fb94a979dde6a7cb2d20",
+      "summarize026.py": "f72c150481fb75ea43302e6c701ab72e01a950599970042502e297397a78d40a",
+      "test_shared026.py": "69987669624a5ee20c29e30bcdb022483f392792572e2c263f926527905e8554"
+    },
+    "source": "3cccdeab679bbcd5597ddecfb5be3ec04904e1c7",
+    "stamps": {
+      "cifar10": {
+        "M": 300,
+        "Q": 2000,
+        "R": 40,
+        "alpha": 0.5,
+        "code_version": "corrected-lds-0.1.0",
+        "dataset": "cifar10",
+        "n": 50000,
+        "query_hash": "72eeeba5111be6e3",
+        "train_hash": "0c79d6744e51f344"
+      },
+      "qnli": {
+        "M": 400,
+        "Q": 2000,
+        "R": 20,
+        "alpha": 0.5,
+        "code_version": "corrected-lds-7a1a04f",
+        "dataset": "qnli",
+        "n": 50000,
+        "query_hash": "c6a11dfc0feaeb7f",
+        "train_hash": "1615f1b2274e6f81"
+      }
+    },
+    "target": "mean Pearson across all 2000 columns of X and unadjusted conditional mean Y over all rows",
+    "task_sha256": "9cb932ec0468e86a0fce78e305bb2e7e2725b31b8d3c78024a1a281cf50f156e",
+    "tests_sha256": "e5ec88709393b6473c7b3aa01aec1dfa2a9c8695f34732cc4d092906db69a0f9",
+    "upstream": {
+      "banks-manifest.json": "9f658c27a202ce8ee4628ce3de186cdcb1ef2193cd9698d982a690e10e9fc34c",
+      "docs/hf-dataset-card.md": "de06acdea12c5eb48c20654e33c6f63bebe270c334f7bd0810496fd6b71a4cc1",
+      "paper/plotdata/fig2.json": "b1db508db29dd10253ce697e343e4e8d92e065891c9eb8c3c5392e80361ecc85"
+    }
+  },
+  "lock_sha256": "8c0e793afe1da976807e961cb9dbd52457ebda2bdf6102a262fefef4876823ce",
+  "public": {
+    "comparisons": 190730,
+    "max_abs": 4.996003610813204e-16,
+    "max_pct": 3.3306690738754696e-14,
+    "verdicts": {
+      "cifar10": "retain",
+      "qnli": "insufficient"
+    }
+  },
+  "tests": {
+    "passed": [
+      "test_cancel",
+      "test_checkpoint_export_rebuild",
+      "test_explicit_covariance",
+      "test_gate",
+      "test_input",
+      "test_replacement_shared",
+      "test_score_boundary",
+      "test_zero_clip",
+      "test_zero_truth"
+    ],
+    "scripts": {
+      "evaluate026.py": "9607e851a2bcbb3471133b8b0209b73df7ddc340fde68b0014c03e8b55a48082",
+      "freeze026.py": "4e9172698b788ffe0209834f3954bd4495c1a0bd60ad3e6597acdd908140f8a5",
+      "metrics026.py": "9841bb4a3fae27a83973cce01eae13288e9ff45e81ab0b64dcfa4dd069434816",
+      "predict026.py": "19132fb7085631224d10ba1999cc9a8faac9bccb55a2fb94a979dde6a7cb2d20",
+      "summarize026.py": "f72c150481fb75ea43302e6c701ab72e01a950599970042502e297397a78d40a",
+      "test_shared026.py": "69987669624a5ee20c29e30bcdb022483f392792572e2c263f926527905e8554"
+    }
+  }
+}

@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-21 完成[第 025 轮](CODEX_NEXT.md)。见[报告](reports/025/REPORT.md)、[预报](reports/025/predictions.csv)、[主表](reports/025/summary.csv)、[块汇总](reports/025/blocks.csv)、[去一块](reports/025/leave_one.csv)、[副本差](reports/025/differences.csv)、[候选指标](reports/025/methods.csv)、[配对 MSE](reports/025/comparison.csv)与[核验](reports/025/checks.json)。
+- 2026-12-21 完成[第 026 轮](CODEX_NEXT.md)。见[报告](reports/026/REPORT.md)、[主表](reports/026/summary.csv)、[逐重复](reports/026/repeat.csv)、[配对比较](reports/026/comparison.csv)、[分解](reports/026/decomposition.csv)、[同步去块](reports/026/leave_one.csv)和[冻结核验](reports/026/checks.json)。
+- **CIFAR-10 主判通过，QNLI 证据不足。** m=100、r=5、Q=2,000，经验总体均分 RMSE 对最强对照分别下降 3.7641%（T）和 0.0815%（T_F）。CIFAR-10 的四项差均值加 3SE 都为负，但对 T 仍有 938/2,048 次误差更大。QNLI 对 T_F 未过线。各 64 次去一块均未改判。两库原评分 T 的噪声组偏差均同号，未见组间系统抵消。结论限当前库的平均 Pearson。
+- 两库各 2,048 次，预测先封存再评测。新增训练、归因重算、下载和付费均为零。9 项验收、双导出、公开复算通过。执行 `python -I -S -B tools/summarize026.py` 复核。保留 runs/report026、runs/rebuild026 及旧锁。025、023 原判保留，020、024 仍为 stop。已停止，未启动 027。
+
+## 第 025 轮
+
+- 2026-12-21 完成[第 025 轮](reports/025/TASK.md)。见[报告](reports/025/REPORT.md)、[预报](reports/025/predictions.csv)、[主表](reports/025/summary.csv)、[块汇总](reports/025/blocks.csv)、[去一块](reports/025/leave_one.csv)、[副本差](reports/025/differences.csv)、[候选指标](reports/025/methods.csv)、[配对 MSE](reports/025/comparison.csv)与[核验](reports/025/checks.json)。
 - **合成真值主判保留联合偏差预报在四个指定条件下的优势。** 5 副本、τ=0.45 下，低噪声两格偏低，高噪声两格偏高。12 项余量均严格超过 3SE，64 次同步去一块均未改判。高噪声 m=100 的偏差约比预报大 20.86%，近似仍有误差。
 - T_J 通过 8 项筛查，仅列为后续候选。Q=2000 时四主格 RMSE 相对 T 下降 5.39%–27.14%，Q=1 时低噪声两格恶化，四格都不及等比缩小对照。仅限合成、独立同分布查询的 Pearson 核心，未验证真实任务或完整 C。
 - 正式计算 36 格共 147,456,000 次，验收含首次测试共 16,512 个原始查询。未打开真实训练或归因缓存，无训练、下载、归因重算、GPU 或付费。10 项测试、双导出和公开复算通过。执行 `python -I -S -B tools/summarize025.py` 复核。保留 runs/report025、runs/rebuild025 及历史记录。024 的 v1 和 020 仍为 stop，023 原判保留。已停止，未启动 026。

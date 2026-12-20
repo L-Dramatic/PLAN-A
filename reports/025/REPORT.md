@@ -4,7 +4,7 @@
 
 **联合候选 T_J 通过 8 项独立于主判的筛查，仅列为后续候选。** 对 2,000 个独立同分布查询的平均分，四个主格的 RMSE 相对原评分下降 5.39%–27.14%。对单查询，低噪声两格的 RMSE 分别上升 0.16645% 和 0.04100%，而且四格都高于等比缩小对照 T_L。没有实测真实任务。
 
-2026-12-21 · [任务](../../CODEX_NEXT.md) · [主表](summary.csv) · [冻结预报](predictions.csv) · [分块汇总](blocks.csv) · [去一块](leave_one.csv) · [副本差](differences.csv) · [候选指标](methods.csv) · [配对差](comparison.csv) · [锁和核验](checks.json)
+2026-12-21 · [任务](TASK.md) · [主表](summary.csv) · [冻结预报](predictions.csv) · [分块汇总](blocks.csv) · [去一块](leave_one.csv) · [副本差](differences.csv) · [候选指标](methods.csv) · [配对差](comparison.csv) · [锁和核验](checks.json)
 
 ## 1. 主判只看原评分 T
 
