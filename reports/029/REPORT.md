@@ -2,7 +2,7 @@
 
 **试跑策略 J 明确输给历史规则 H，按预设判据停止试跑优势主张。历史方向迁移成功，查询数反转也复现。** 在 CIFAR-10 同一训练库的第 1 归因单元，J 的等权 RMSE 比 H 高 5.58650%。直接比较三对分差时，250×2 优于 100×5。单独估计 TRAK-10 在全部 2,000 个查询上的均分时，100×5 优于 250×2。若改为随机 100 个查询自身的均分，则 250×2 更好。
 
-2026-12-21 · [任务书](../../CODEX_NEXT.md) · [主表](summary.csv) · [试跑](pilot.csv) · [逐重复](repeat.csv) · [配对比较](comparison.csv) · [同步去块](leave_one.csv) · [核验](checks.json)
+2026-12-21 · [任务书](TASK.md) · [主表](summary.csv) · [试跑](pilot.csv) · [逐重复](repeat.csv) · [配对比较](comparison.csv) · [同步去块](leave_one.csv) · [核验](checks.json)
 
 ## 主判与反例
 

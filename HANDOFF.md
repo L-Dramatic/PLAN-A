@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-21 完成[第 029 轮](CODEX_NEXT.md)。见[报告](reports/029/REPORT.md)、[主表](reports/029/summary.csv)、[试跑](reports/029/pilot.csv)、[逐重复](reports/029/repeat.csv)、[比较](reports/029/comparison.csv)、[去块](reports/029/leave_one.csv)与[核验](reports/029/checks.json)。
+- 2026-12-21 完成[第 030 轮](CODEX_NEXT.md)。见[报告](reports/030/REPORT.md)、[预报](reports/030/forecast.json)、[主表](reports/030/summary.csv)、[逐重复](reports/030/repeat.csv)、[比较](reports/030/comparison.csv)、[配对](reports/030/pairing.csv)、[去块](reports/030/leave_one.csv)和[核验](reports/030/checks.json)。
+- **跨库预报优势证据不足。** QNLI / BERT-base，G(2000) 的 A−B MSE 变化预报 −88.103183×10⁻⁶，实测 −95.283379×10⁻⁶。方向与零变化两项过线，对忽略协方差的 h1 未过线。也未胜过 h_short 或 h_scale，后者点估计最接近实测。64 次同步去块均未改判。
+- 同样 500 份读出，A（250×2）比 B（100×5）合并分差 RMSE 低 35.6671%。G 与 TRAK-5 均分在 k=100、2000 均由理论和实测支持 A，CIFAR 两种反转均未复现。排名没有区分度。029 错配诊断仅作事后复核。020、024、029 仍为 stop，027 仍证据不足。
+- 仅补齐 QNLI 的 EK-FAC 与 TracIn 公开缓存，训练、归因重算和付费均为零。6 组合成验收、双导出、298,713 项复算通过。执行 `python -I -S -B tools/summarize030.py` 复核。保留 runs/report030、runs/rebuild030 和旧锁。已停止，未启动 031。
+
+## 第 029 轮
+
+- 2026-12-21 完成[第 029 轮](reports/029/TASK.md)。见[报告](reports/029/REPORT.md)、[主表](reports/029/summary.csv)、[试跑](reports/029/pilot.csv)、[逐重复](reports/029/repeat.csv)、[比较](reports/029/comparison.csv)、[去块](reports/029/leave_one.csv)与[核验](reports/029/checks.json)。
 - **停止本轮试跑优势主张。** 同一 CIFAR-10 库第 1 归因单元，G 与 P 等权，每个任务 500 份。J 对固定 A、B 的等权 RMSE 分别低 14.09%、3.95%，却比按任务选择的 H 高 5.59%。J−H 的 MSE 差为 +1.667879×10⁻⁶，3SE 下端为正。64 次同步去块均未改判。评分位置减少和选择改变分别贡献约 58.35%、41.65% 的额外风险。
 - 历史方向迁移。直接 A 相对 B 的 G 合并 RMSE 下降 13.86%。P 在 k=100 下降 10.46%，k=2,000 升高 50.78%，反转复现。共享试跑改善了对忽略协方差的比较，但仍输给 H。020、024、027、028 原判不变。
 - 7 组合成验收、双导出和 479,167 项公开复算通过。用 `python -I -S -B tools/summarize029.py` 复核。保留 runs/report029、runs/rebuild029 及旧锁。新增训练、归因重算、下载和付费均为零。已停止，等待下一步分析，未启动 030。

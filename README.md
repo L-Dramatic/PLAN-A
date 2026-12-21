@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 030 轮 预算分配预报迁移到 QNLI](reports/030/REPORT.md) · [封存预报](reports/030/forecast.json) · [主表](reports/030/summary.csv) · [逐重复](reports/030/repeat.csv) · [比较](reports/030/comparison.csv) · [配对](reports/030/pairing.csv) · [去块](reports/030/leave_one.csv) · [核验](reports/030/checks.json)
 - [第 029 轮 先试跑再分配是否值得](reports/029/REPORT.md) · [主表](reports/029/summary.csv) · [试跑](reports/029/pilot.csv) · [逐重复](reports/029/repeat.csv) · [配对比较](reports/029/comparison.csv) · [去一块](reports/029/leave_one.csv) · [核验](reports/029/checks.json)
 - [第 028 轮 500 份读出怎样分配](reports/028/REPORT.md) · [事前预报](reports/028/forecast.json) · [主表](reports/028/summary.csv) · [逐重复](reports/028/repeat.csv) · [配对比较](reports/028/comparison.csv) · [共享诊断](reports/028/pairing.csv) · [去一块](reports/028/leave_one.csv) · [核验](reports/028/checks.json)
 - [第 027 轮 联合修正跨归因方法检验与整组删一对照](reports/027/REPORT.md) · [主表](reports/027/summary.csv) · [逐重复](reports/027/repeat.csv) · [配对比较](reports/027/comparison.csv) · [分差](reports/027/gaps.csv) · [去一块](reports/027/leave_one.csv) · [核验](reports/027/checks.json)
