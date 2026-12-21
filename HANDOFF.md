@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-22 完成[第 038 轮](CODEX_NEXT.md)。[报告](reports/038/REPORT.md) · [主表](reports/038/summary.csv) · [配对比较](reports/038/comparison.csv) · [副本变化](reports/038/replica.csv) · [逐重复](reports/038/repeat.csv) · [参考](reports/038/reference.csv) · [合并 RMSE](reports/038/pooled.csv) · [核验](reports/038/checks.json)
+- 2026-12-22 完成[第 039 轮](CODEX_NEXT.md)。[报告](reports/039/REPORT.md) · [主表](reports/039/summary.csv) · [预报与误差](reports/039/forecast.csv) · [分解](reports/039/risk.csv) · [逐重复清单](reports/039/REPORT.md#公开数据与复算) · [去块与去单元](reports/039/leave_one.csv) · [配对比较](reports/039/comparison.csv) · [核验](reports/039/checks.json)
+- **唯一主判确认。** CIFAR-10 / ResNet-9 / TRAK-10，单元 24、25，64 行。128 份增加到 192 份时，Orig 的 RMSE 在随机 64 查询上下降 7.6112%，全部 2,000 查询上升 49.9597%。三减二 ΔMSE 分别为 −98.962743 [−108.153585, −89.771901] 和 +34.584181 [30.437116, 38.731246]，单位 10⁻⁶。仍有 42 和 55 次反例。32 次去块与两次去单元均未改判。
+- 事前预报根 214.19 与点估计的 192–256 变号网格一致，256 区间含零，明确负到明确正为 192–384，未确认精确阈值。七点预报 MAE 4.5273×10⁻⁶。小组内波动收益随查询增加而减弱，偏差平方代价仍在。Ratio 和 Plug 的三减二在全部网格均明确改善，Ratio 在部分同档比较输给简单方法。EK-FAC 的 Orig 全量方向不明，QNLI 复用单元 18、19，Orig 全网格受益。同库互斥参考仍有误差。
+- 锁 `075602cf351e51f09a352e1bc2c0e88f6f606527ba2ef930a6a86bced91550bd`。保留 runs/report039 与 runs/rebuild039，先执行 `python -I -S -B tools/summarize039.py` 复核。7 项测试、240 次作者评分对照、131,072 行重复表、两次 18 文件导出与 1,549,038 项公开字段核验通过。正式计算无失败，测试与汇总草稿修正见报告。训练、归因重算、下载与付费均为零。已停止，等待安排，未启动 040。
+
+## 第 038 轮
+
+- 2026-12-22 完成[第 038 轮](reports/038/TASK.md)。[报告](reports/038/REPORT.md) · [主表](reports/038/summary.csv) · [配对比较](reports/038/comparison.csv) · [副本变化](reports/038/replica.csv) · [逐重复](reports/038/repeat.csv) · [参考](reports/038/reference.csv) · [合并 RMSE](reports/038/pooled.csv) · [核验](reports/038/checks.json)
 - **主判确认。** CIFAR-10 / ResNet-9 / TRAK-10，64×3、192 份相同读出、单元 22 和 23、全 2,000 查询。对互斥完整 H，Orig 与 Ratio 的 RMSE 为 0.00762068 和 0.00419086，降低 45.0068%。ΔMSE 为 −40.511521 [−46.564070, −34.458972]×10⁻⁶。512 次中 101 次变差，32 次去块与两次去单元均未改判。
 - 64 行由两份增至三份时，原 Pearson 的 RMSE 上升 40.3980%，完整 Orig 上升 48.9797%，Ratio 下降 14.4075%。两项冻结次检验均通过。主点 Ratio 胜 Beta 和 Med，与 Num 未分清。CIFAR P 32×2 输 Orig 2.2645%，四档合并输按 r 拟合的事后缩放。QNLI 复用 18、19，Orig 四格均从第三份获益，TracIn 的 Skip 四档点估计最低。未验证独立训练库、排名或真实成本。
 - 首锁 CIFAR 首次协方差复核超限，保留失败与原锁，改独立逐行累加后按原容差重验，全部 QNLI 候选数值逐项不变。8 组测试、80 个作者端点、16,384 行候选、4,096 行参考、14 文件双导出、703,743 项公开检查及 4,096 个增益键复核通过。执行 `python -I -S -B tools/summarize038.py` 与 `python -B tools/audit038.py`。保留 runs/report038、runs/rebuild038、runs/report038_failed1 与历史锁。新增训练、归因重算、实验下载和付费为零。已停止，未启动 039。

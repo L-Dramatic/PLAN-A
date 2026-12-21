@@ -185,7 +185,7 @@ CIFAR P 上，Ratio 相对 Orig 合并 RMSE 降低 26.9443%，比事后共用一
 
 ### 原公式和各对照
 
-[任务书](../../CODEX_NEXT.md)固定了[原文](https://arxiv.org/abs/2611.19451)附录 C.3 公式 (19) 与固定版本 [paper/_rmse_corrected.py](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py) 的 corrected 路径。先在每个查询上计算，再跨全部 2,000 个查询取均值。
+[任务书](TASK.md)固定了[原文](https://arxiv.org/abs/2611.19451)附录 C.3 公式 (19) 与固定版本 [paper/_rmse_corrected.py](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py) 的 corrected 路径。先在每个查询上计算，再跨全部 2,000 个查询取均值。
 
 - Z 为按物理副本号升序提取的 r 份 Y 的行均值。p 为 X、Z 的普通 Pearson 均值。V 是 Z 的跨行无偏方差，S 为各行副本无偏方差的行均值。令 D=max(V−S/r,V/4)，θ 是逐查询 clip(p_q√(V/D)) 的均值。触底使用严格小于，等号、保护前非正和相关裁剪独立计数。所有 clip 均截到 [−1,1]。
 - N 用平均秩求 Spearman 再跨查询平均。K 用 Kendall tau-a，同秩对贡献零，分母 m(m−1)/2。s=[(m+1)N−3K]/(m−2)，沿用作者的 U 统计量去偏。Bridge(s,f)=(6/π)asin(clip(2f sin(π clip(s)/6))/2)。Orig=Bridge(s,F)，F=θ/p。H 只计算 Orig。

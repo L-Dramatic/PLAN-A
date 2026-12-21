@@ -1,0 +1,33 @@
+bank,attr,m,unit,score,intervals,last_negative,next_positive
+cifar10,P,64,all,Orig,192-256 up,192,384
+cifar10,P,64,all,Ratio,NA,2000,NA
+cifar10,P,64,all,Plug,NA,2000,NA
+cifar10,P,64,all,P99,384-512 up,384,1024
+cifar10,P,32,all,Orig,128-192 up,128,256
+cifar10,P,32,all,Ratio,NA,2000,NA
+cifar10,P,32,all,Plug,NA,2000,NA
+cifar10,P,32,all,P99,384-512 up,256,1024
+cifar10,E,64,all,Orig,1024-2000 up,512,NA
+cifar10,E,64,all,Ratio,NA,2000,NA
+cifar10,E,64,all,Plug,NA,2000,NA
+cifar10,E,64,all,P99,NA,1024,NA
+cifar10,E,32,all,Orig,1024-2000 up,512,NA
+cifar10,E,32,all,Ratio,NA,2000,NA
+cifar10,E,32,all,Plug,NA,2000,NA
+cifar10,E,32,all,P99,NA,1024,NA
+qnli,P,64,all,Orig,NA,2000,NA
+qnli,P,64,all,Ratio,NA,2000,NA
+qnli,P,64,all,Plug,NA,2000,NA
+qnli,P,64,all,P99,384-512 up,128,NA
+qnli,P,32,all,Orig,NA,2000,NA
+qnli,P,32,all,Ratio,NA,2000,NA
+qnli,P,32,all,Plug,NA,2000,NA
+qnli,P,32,all,P99,384-512 up,192,NA
+qnli,Tn,64,all,Orig,NA,2000,NA
+qnli,Tn,64,all,Ratio,NA,2000,NA
+qnli,Tn,64,all,Plug,NA,2000,NA
+qnli,Tn,64,all,P99,NA,2000,NA
+qnli,Tn,32,all,Orig,NA,2000,NA
+qnli,Tn,32,all,Ratio,NA,2000,NA
+qnli,Tn,32,all,Plug,NA,2000,NA
+qnli,Tn,32,all,P99,NA,2000,NA
