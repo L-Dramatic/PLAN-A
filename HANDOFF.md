@@ -1,6 +1,14 @@
 # 当前进度
 
-- 2026-12-22 完成[第 035 轮](CODEX_NEXT.md)。[报告](reports/035/REPORT.md) · [主表](reports/035/summary.csv) · [逐重复清单](reports/035/REPORT.md#逐重复清单) · [配对比较](reports/035/comparison.csv) · [去块与去单元](reports/035/leave_one.csv) · [机制](reports/035/mechanism.csv) · [方法分差](reports/035/gaps.csv) · [旧轮复核](reports/035/history.txt) · [核验](reports/035/checks.json)
+- 2026-12-22 完成[第 036 轮](CODEX_NEXT.md)。[报告](reports/036/REPORT.md) · [冻结预报](reports/036/forecast.json) · [方向](reports/036/direction.csv) · [主表](reports/036/summary.csv) · [逐重复清单](reports/036/REPORT.md#逐重复清单) · [量级误差](reports/036/mae.csv) · [校准](reports/036/comparison.csv) · [去块与去单元](reports/036/leave_one.csv) · [核验](reports/036/checks.json)
+- **双向主判通过。** CIFAR-10 / TRAK-10 单元 14–17、2,000 查询、同一 H。40×2 的有符号误差 −0.00185492，区间 [−0.00208646, −0.00162339]。40×3 为 +0.00574629，区间 [0.00554100, 0.00595158]。2,048 次中有 597 次两副本高估、64 次三副本低估。64 次去块和 4 次去单元均未改判。80 与 120 份读出预算不同。
+- 相对 H 的偏差预报 −1.4062%、+2.2836%，实测 −0.7067%、+2.1278%。CIFAR P 六档 MAE 为 0.2449 个百分点。只放宽上限至 2.25 也从负转正，实测 +2.2727%，RMSE 却增加。CIFAR S、E 同样出现反转。QNLI 未使用 CIFAR 预报，所有档均零触底回退。
+- GCal 相对 U 在 CIFAR P 六档均改善，40×2、40×3 的 RMSE 降幅为 2.0714%、33.4378%。160×2 输 Step、P99 和 K19。只验证经验库内的局部高斯近似和均分精度。
+- 9 组测试、22 文件双导出、294,912 行逐重复、2,123,904 项公开复算、513 个增益键独立核验通过。执行 `python -I -S -B tools/summarize036.py` 和 `python -B tools/audit036.py`。保留 runs/report036、runs/rebuild036 与旧锁。新增训练、归因重算、实验下载及付费为零。已停止，未启动 037。
+
+## 第 035 轮
+
+- 2026-12-22 完成[第 035 轮](reports/035/TASK.md)。[报告](reports/035/REPORT.md) · [主表](reports/035/summary.csv) · [逐重复清单](reports/035/REPORT.md#逐重复清单) · [配对比较](reports/035/comparison.csv) · [去块与去单元](reports/035/leave_one.csv) · [机制](reports/035/mechanism.csv) · [方法分差](reports/035/gaps.csv) · [旧轮复核](reports/035/history.txt) · [核验](reports/035/checks.json)
 - **主判通过。** CIFAR-10 / ResNet-9 / TRAK-10、单元 10–13、全 2,000 查询、互斥代理参考 H。C(A400) 比 U(B500) 少用 100 份不同读出，RMSE 从 0.002983135 降到 0.002436794，下降 18.3143%。配对 Δ=−2.961127×10⁻⁶，3MCSE 区间 [−3.456224, −2.466030]×10⁻⁶。保留 725 次变差。64 次去块和 4 次去单元均未翻转。
 - C(A400) 明确胜四档原评分，M3 是 498 份。原 A400 输原 B500，校准自身使 A400 的 RMSE 降低 32.4383%。Step(A400) 也胜原 B500，降幅 20.4650%。C(A400) 比 Step(A400) 高 2.7041%，比 C(A500) 高 19.4973%。预算结论仅限读出数，未测真实训练费用。
 - 固定 η=0.10。CIFAR 三方法各档同档 C 对 U 均改善，QNLI 触底率零，C 保持 U。CIFAR 合并方法分差 RMSE 在 A500、A400 分别下降 3.8546%、3.0807%，排序保持不变。
