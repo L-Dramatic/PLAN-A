@@ -1,6 +1,14 @@
 # 当前进度
 
-- 2026-12-22 完成[第 034 轮](CODEX_NEXT.md)。[报告](reports/034/REPORT.md) · [主表](reports/034/summary.csv) · [逐重复](reports/034/repeat.csv) · [配对比较](reports/034/comparison.csv) · [去块与去单元](reports/034/leave_one.csv) · [机制](reports/034/mechanism.csv) · [旧轮复核](reports/034/history.txt) · [核验](reports/034/checks.json)
+- 2026-12-22 完成[第 035 轮](CODEX_NEXT.md)。[报告](reports/035/REPORT.md) · [主表](reports/035/summary.csv) · [逐重复清单](reports/035/REPORT.md#逐重复清单) · [配对比较](reports/035/comparison.csv) · [去块与去单元](reports/035/leave_one.csv) · [机制](reports/035/mechanism.csv) · [方法分差](reports/035/gaps.csv) · [旧轮复核](reports/035/history.txt) · [核验](reports/035/checks.json)
+- **主判通过。** CIFAR-10 / ResNet-9 / TRAK-10、单元 10–13、全 2,000 查询、互斥代理参考 H。C(A400) 比 U(B500) 少用 100 份不同读出，RMSE 从 0.002983135 降到 0.002436794，下降 18.3143%。配对 Δ=−2.961127×10⁻⁶，3MCSE 区间 [−3.456224, −2.466030]×10⁻⁶。保留 725 次变差。64 次去块和 4 次去单元均未翻转。
+- C(A400) 明确胜四档原评分，M3 是 498 份。原 A400 输原 B500，校准自身使 A400 的 RMSE 降低 32.4383%。Step(A400) 也胜原 B500，降幅 20.4650%。C(A400) 比 Step(A400) 高 2.7041%，比 C(A500) 高 19.4973%。预算结论仅限读出数，未测真实训练费用。
+- 固定 η=0.10。CIFAR 三方法各档同档 C 对 U 均改善，QNLI 触底率零，C 保持 U。CIFAR 合并方法分差 RMSE 在 A500、A400 分别下降 3.8546%、3.0807%，排序保持不变。
+- 12 组测试、17 文件双导出、245,760 行矩核对、1,715,582 项公开检查通过。执行 `python -I -S -B tools/summarize035.py`。保留 runs/report035、runs/rebuild035 和旧锁。新增训练、归因重算、实验下载及付费为零。已停止，未启动 036。
+
+## 第 034 轮
+
+- 2026-12-22 完成[第 034 轮](reports/034/TASK.md)。[报告](reports/034/REPORT.md) · [主表](reports/034/summary.csv) · [逐重复](reports/034/repeat.csv) · [配对比较](reports/034/comparison.csv) · [去块与去单元](reports/034/leave_one.csv) · [机制](reports/034/mechanism.csv) · [旧轮复核](reports/034/history.txt) · [核验](reports/034/checks.json)
 - **主判通过。** CIFAR-10 / ResNet-9、TRAK-10 单元 6–9、A（250×2）、2,000 查询、互斥代理参考 H。固定 C=(1−0.10f)t，RMSE 从 0.003342400 降到 0.002007216，降幅 39.9469%。C−U 的 Δ 与 3MCSE 区间为 −7.142720 [−7.595939, −6.689501]×10⁻⁶。2,048 次中保留 307 次变差。64 次去块、4 次去单元均未变号或改判。
 - 原 A 比原 B 的 RMSE 高 14.6104%，校准 A 比原 B 低 31.1728%。P99 和 Step 已降 39.6587%，C 相对它们仅低 0.4775%。CIFAR 的 B 档、500 查询时 P99 胜 C。主收益来自偏差平方降低，实际 f 相对错配或固定均值的点差较小。
 - CIFAR 全查询 A 的 SOURCE、EK-FAC 降幅分别为 12.7777%、8.9649%。QNLI 三方法均未触底，C 与 U 相同。仅验证同库新单元与新流，不推断排名或新训练库收益。

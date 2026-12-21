@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 035 轮 400 份校准读出与 498–500 份原评分的比较](reports/035/REPORT.md) · [主表](reports/035/summary.csv) · [逐重复清单](reports/035/REPORT.md#逐重复清单) · [配对比较](reports/035/comparison.csv) · [去块与去单元](reports/035/leave_one.csv) · [机制](reports/035/mechanism.csv) · [方法分差](reports/035/gaps.csv) · [旧轮复核](reports/035/history.txt) · [核验](reports/035/checks.json)
 - [第 034 轮 按 Pearson 分母触底比例校准均分](reports/034/REPORT.md) · [主表](reports/034/summary.csv) · [逐重复](reports/034/repeat.csv) · [配对比较](reports/034/comparison.csv) · [去块与去单元](reports/034/leave_one.csv) · [机制](reports/034/mechanism.csv) · [旧轮复核](reports/034/history.txt) · [核验](reports/034/checks.json)
 - [第 033 轮 互斥留出评测下的预算建议](reports/033/REPORT.md) · [主表](reports/033/summary.csv) · [逐重复](reports/033/repeat.csv) · [配对比较](reports/033/comparison.csv) · [去块与去单元](reports/033/leave_one.csv) · [旧轮复核](reports/033/history.txt) · [核验](reports/033/checks.json)
 - [第 032 轮 CIFAR 上 500 查询的总误差选择翻转](reports/032/REPORT.md) · [预报](reports/032/forecast.json) · [主表](reports/032/summary.csv) · [逐重复](reports/032/repeat.csv) · [比较](reports/032/comparison.csv) · [去块与去单元](reports/032/leave_one.csv) · [固定组](reports/032/panels.csv) · [旧表诊断](reports/032/history.json) · [核验](reports/032/checks.json)
