@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-21 完成[第 032 轮](CODEX_NEXT.md)。[报告](reports/032/REPORT.md) · [预报](reports/032/forecast.json) · [主表](reports/032/summary.csv) · [逐重复](reports/032/repeat.csv) · [比较](reports/032/comparison.csv) · [去块与去单元](reports/032/leave_one.csv) · [固定组](reports/032/panels.csv) · [旧表诊断](reports/032/history.json) · [核验](reports/032/checks.json)
+- 2026-12-22 完成[第 033 轮](CODEX_NEXT.md)。[报告](reports/033/REPORT.md) · [主表](reports/033/summary.csv) · [逐重复](reports/033/repeat.csv) · [配对比较](reports/033/comparison.csv) · [去块与去单元](reports/033/leave_one.csv) · [旧轮复核](reports/033/history.txt) · [核验](reports/033/checks.json)
+- **唯一主判支持 A。** CIFAR-10 的 TRAK-10 单元 2–5、k=500，每档 500 份不同读出，U 对互斥参考 H。A（250×2）相对 B（100×5）的 Δ 为 −5.211276×10⁻⁶，3MCSE 区间 [−5.793956, −4.628596]×10⁻⁶，RMSE 低 9.5079%。保留 B 胜出的 499 次。64 次去块、4 次去单元均未变号或改判。
+- 032 的 L 和 N 共同建议在此有效，无法区分两者。U/G 和错配 H 仍选 A，改为 U/τ 则选 B，F/τ 证据不足。CIFAR 全部 2,000 个查询时 U/H 选 B。QNLI 的三种 k 均选 A。H 与候选共享子集，副本互斥但有依赖，只是同库代理参考。
+- 8 组合成验收、6 文件双导出、440,546 项公开复算通过。执行 `python -I -S -B tools/summarize033.py`。保留 runs/report033、runs/rebuild033 及旧锁。训练、归因重算、实验下载及付费均为零。历史判断不变，已停止，未启动 034。
+
+## 第 032 轮
+
+- 2026-12-21 完成[第 032 轮](reports/032/TASK.md)。[报告](reports/032/REPORT.md) · [预报](reports/032/forecast.json) · [主表](reports/032/summary.csv) · [逐重复](reports/032/repeat.csv) · [比较](reports/032/comparison.csv) · [去块与去单元](reports/032/leave_one.csv) · [固定组](reports/032/panels.csv) · [旧表诊断](reports/032/history.json) · [核验](reports/032/checks.json)
 - **CIFAR 的 500 查询总误差翻转通过。** 在 031 单元 0 事后观察基础上预先固定 k=500，本轮使用同一库的新流和单元 2–5。读出预算为 500，A=250×2，B=100×5。四单元等权 A−B MSE 差 W 为 +6.549610、L 为 −2.684219（10⁻⁶）。64 次去块、4 次去单元均保持。固定查询组 128/128 点估计翻转，113/128 两项区间过线。
 - L-A 比 W-B 的 RMSE 低 9.2632%，无放回修正 N-A 比 L-A 再低 1.4079%。不能主张 L 有独特优势。QNLI 全部选 A。J 预报在 CIFAR 上优于零变化，两库均未证实优于直接代入全查询预报。L、N 的风险不能代替原 W 风险。
 - 9 组合成验收、8 文件双导出和 999,964 项公开复算通过。执行 `python -I -S -B tools/summarize032.py` 复核。保留 runs/report032、runs/rebuild032 及旧锁。训练、归因重算、实验数据下载和付费均零。020、024、029 仍为 stop，027、030 仍为证据不足，031 原判不变。已停止，未启动 033。

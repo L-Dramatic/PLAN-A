@@ -2,7 +2,7 @@
 
 **冻结主判通过。** 在 CIFAR-10 / ResNet-9 / TRAK-10 上，固定 500 份训练读出、评价随机 500 个查询自身的平均分。独立有放回 W 下，100×5（B）的均方误差更低。平衡重复模式 L 后，250×2（A）更低。L-A 比 W-B 的 RMSE 低 **9.2632%**。更简单的位置内无放回加有限总体校正 N-A 比 L-A 又低 **1.4079%**。固定的 128 组查询均出现 W 到 L 的点估计翻转，113 组的两个区间都过线。QNLI / BERT-base / TRAK-5 未翻转，三种方案都支持 A。
 
-2026-12-21 · [任务书](../../CODEX_NEXT.md) · [预报](forecast.json) · [主表](summary.csv) · [逐重复](repeat.csv) · [比较](comparison.csv) · [去块与去单元](leave_one.csv) · [固定组](panels.csv) · [旧轮诊断](history.json) · [核验](checks.json)
+2026-12-21 · [任务书](TASK.md) · [预报](forecast.json) · [主表](summary.csv) · [逐重复](repeat.csv) · [比较](comparison.csv) · [去块与去单元](leave_one.csv) · [固定组](panels.csv) · [旧轮诊断](history.json) · [核验](checks.json)
 
 **为什么是 500 个查询。** 031 完成后，依据单元 0 公开表的事后分析选出了这个问题。本轮事先固定 k=500，换用新抽样流和相继的单元 2、3、4、5。查询数已知，经验库沿用旧库，没有独立新训练。031 对全部 2,000 个查询的判定保持不变。
 
