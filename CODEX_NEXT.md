@@ -1,175 +1,156 @@
-# PLAN-A 第 031 轮 · 有限训练库中，重复抽到同一副本会改变预算选择吗？
+# PLAN-A 第 032 轮 · 相同读出预算下，改变抽样方式会改变总误差更低的配置吗？
 
-给本地 Codex。只执行本轮，到判定和交付为止。仅 CPU，使用已有 CIFAR-10 与 QNLI 缓存。新增训练、归因重算、下载和付费均为零。保留 201 个留出目标的隔离，不读 MNIST、GPT-2 或其他库。
+给本地 Codex。只执行 032，完成后停止。仅使用已有 CIFAR-10 和 QNLI 训练输出及 TRAK 缓存，单机 CPU。新增训练、归因重算、实验数据下载、付费均为零。禁读 MNIST、201 个留出目标、GPT-2 或其他任务的缓存。不要新建任务仓库、修改账号配置或改造交接流程。
 
-## 1. 为什么先查抽样协议
+## 1. 研究问题和事前承诺
 
-[030 报告](https://github.com/L-Dramatic/PLAN-A/blob/46d4cf61bda869aff975fd9ca2cc9e0178284e5c/reports/030/REPORT.md)在 QNLI 的三对分差上测得 A 比 B 的 RMSE 低 35.67%。一阶预报方向正确，对忽略协方差的 h1 未过门槛，也未确认胜过简式。CIFAR 的两种反转没有迁移。保持原判。下面是 028–030 的事后发现，仅用于选题。
+[031](https://github.com/L-Dramatic/PLAN-A/blob/65891edfeed080e2c220a8c409242e816b68b86a/reports/031/REPORT.md) 的唯一主判通过。CIFAR-10 单元 0 在 2,000 个查询上，平衡重复模式后 TRAK 的 A、B 方差优劣翻转，总均方误差仍支持 B。QNLI 仍支持 A。保持原判。附录是读取 031 后的事后分析，必须标明 500 这个查询数的来源。
 
-令 D 是一次重抽中，**同一子集位置内副本编号相同的无序槽位对总数**。不统计不同位置之间的相同编号。三份同号贡献 3 对。r=2 时 D 就是旧表 duplicate，r=5 时必须重建。若两份完全相同，该位置的样本方差为零，可能同时影响很多查询的扣噪幅度。
+**唯一主问题**为 CIFAR-10 / ResNet-9 / TRAK-10 上，用新重抽流、固定归因单元 2、3、4、5，评价从 2,000 个查询中均匀无放回抽取 500 个查询自身的均分，四单元等权平均的 MSE 是否在 W 选 B、在 L 选 A？
 
-| 轮次 | A 的 D 与 TRAK 有符号均分误差 z 的相关 | 该线性拟合解释的方差 | A 三对分差的合并解释比例 | B 的 D 与 TRAK z 的相关 |
-|---|---:|---:|---:|---:|
-| 028，CIFAR 单元 0 | −0.83871 | 70.34% | 8.74% | −0.59067 |
-| 029，CIFAR 单元 1 | −0.85074 | 72.38% | 9.51% | −0.59014 |
-| 030，QNLI 单元 0 | −0.32882 | 10.81% | 0.42% | −0.12897 |
+这里有两个不同的 500。训练读出预算固定为 500 份，A=250 个子集位置各取 2 份，B=100 个位置各取 5 份。查询数 k=500 是用多少个查询计算平均 Pearson。每次读出同时覆盖查询。单元分别独立评分后平均损失，禁止先平均归因预测、分数或有符号误差再平方。各单元共享抽样，统计分母仍是每库 2,048 个 b。四单元固定取相继的编号，不选表现最好的单元。新随机数和单元仍来自同一个经验库，不能宣称独立新训练或全新数据集。
 
-在 A、B 内各减去带截距回归的**中心化拟合项**，保留原均值。028、029 的 TRAK 方差差 A−B 由 +6.476、+7.368 变为 −2.371、−2.107，MSE 差却仍为 +4.072、+5.349，单位均为 10⁻⁶。回归不能确定干预效果。两轮共用同一训练输出库。030 的另一条线索是 TRAK 全查询的 A−B 实测 MSE 差 −6.483，预报 −3.511，其中偏差平方差 −2.578 约占两者差距的 86.72%。因此必须把方差与总误差分开。
+保留两条对照。位置内无放回且修正扣噪的 N 用于检验一个简单方案能否得到同样甚至更低的风险。QNLI / BERT-base / TRAK-5 固定作为另一噪声环境的对照。二者皆不挽救主判。不额外引入试跑、Jackknife 评分、N0、新公式调参或新查询数搜索。
 
-**唯一主问题**为在 CIFAR-10 单元 0、TRAK-10、全 2,000 个查询下，保持每个位置内的抽样分布、评分器和预算相同，只减小每次重抽之间 D 的波动，A 与 B 的**方差**优劣是否翻转？同步锁定 MSE、分差、QNLI 和位置内无放回诊断，均不改主判。这里研究有限库中重抽的误差。如果要估计原独立有放回协议的风险，不能用改变依赖结构后的风险直接替代它。
+## 2. 归档和隔离
 
-## 2. 归档、输入与隔离
+先查分支、Git 状态、远端、AGENTS.md、HANDOFF.md、已有锁、断点和用户修改。实验锚点 `65891edfeed080e2c220a8c409242e816b68b86a`，随后 `dabff46` 仅同步脱敏对话。将 031 原 CODEX_NEXT.md 按 Git 原字节归档为 `reports/031/TASK.md`，已有则比对。只维护必要链接，以本文件作为根 CODEX_NEXT.md。保留旧锁、数据、代码、判断与已有修改。020、024、029 仍为 stop，027、030 仍为证据不足。若已完成 032 则只回报，不重跑。
 
-先查 Git、本地改动、远端、AGENTS.md、HANDOFF.md、旧锁及已有运行。实验锚点 `46d4cf61bda869aff975fd9ca2cc9e0178284e5c`，随后 `05c6d8e` 同步对话。按 Git 原字节把 030 根任务归档为 `reports/030/TASK.md`，已有先比对，仅维护必要链接。将本文件作为根 CODEX_NEXT.md。不得覆盖用户改动或修改历史代码、锁、数据、判断。020、024、029 仍为 stop，027、030 仍为证据不足。
-
-| 旧文件 | SHA-256 |
+| 历史文件 | SHA-256 |
 |---|---|
-| 030 原 CODEX_NEXT.md | `9ff47f4f640f7f18666b47519c823551a320e284b8adf92a462a5a1ec739b402` |
-| reports/030/checks.json | `8e5071d4a41cc37ee08783dbff5cf4380ae48d873a1f2b2b0a6fa60b2103d952` |
-| reports/030/forecast.json | `c2bbddc0d02908b4b2827a82f1ce3aee641f5c1bf7144566161e74afbb6ef424` |
-| reports/030/repeat.csv | `21688de28a4522a1f59e90df72a79ce95001a7123d4ea81a77f3d7bc01e6ddd5` |
-| reports/029/repeat.csv | `7e0f33f30d6d032a6591708f3bd515b8d61849a25b38d96e5f8c1d6d90e6fd5a` |
-| reports/028/repeat.csv | `0c3d5987b151d63090ba120afed8cc7a68df001c7f020a205cdfef4a7c4993a4` |
-| reports/028/forecast.json | `24d9d72ed48dc24315171dbfbb3eabd90f13e1acf92101523097a4150c84f5a9` |
-| tools/freeze028.py | `d40641690b0477e04f50a3f216119bdb7843782420702acc0429225aa3fdf5b5` |
-| tools/freeze030.py | `877005a6f83ae9090677aa0b89c3e3c7e400dd0eb19c569b6c5d17d048a51d7b` |
-| tools/forecast030.py | `62775ed0d85bf224fae884b1decc0cebc14a1fc484654bda938d754beef7b2a8` |
-| tools/predict030.py | `a387acf9bfa78e2ed506426220396d97ab8e11d8b51ab03d594c0f1918042975` |
+| 031 原 CODEX_NEXT.md | `789239235006985bf8a87fe50f9f02237460f44b9a1667cc249587cba97ca228` |
+| reports/031/checks.json | `0024f547460810794e9b7a4c004eaf2cf2bd2fdfea5de6f77a5fcd39ec58efcc` |
+| reports/031/forecast.json | `b22acab4fd2ad58bcebecd4ddd912a46c691c6f10d1544fdd627c5011fefd382` |
+| reports/031/repeat.csv | `1b04b46c88acc92661ad95bb319194a2f68a272e8e3621f6478a22cc0ccf23ea` |
+| reports/031/summary.csv | `f399118fdf2c0ce3d50f53750c8b5be31c115a61243e928b19bb8e5cf604b209` |
+| tools/freeze031.py | `5dee67c67cb97fd8e8c7291093d6e5d334fbbcc9dc7f70af1b6dbfc5712754fe` |
+| tools/predict031.py | `fa832bab70a760f8fd26c6df1b310674ecbc81cfa44dd1a85f966a70226e3f3e` |
+| tools/forecast031.py | `2726f16f05643d4d203240d38b9e7e060f932cbdcb341cd5b3eee4d46e1dbc55` |
 
-运行 `python -I -S -B tools/summarize030.py` 和 `python -B -m unittest discover -s tools -p "test_*030.py"`。另写只读程序复核第 1 节。用三轮各自的 freeze 脚本中的 plan 算法，核对旧计划哈希及 duplicate、distinct，再由所有 j<k 的相等指示量重算 D。分差合并解释比例为三对各自的拟合方差之和除以原方差之和。旧统计不参与新评分和调参。
+先跑 `python -I -S -B tools/summarize031.py`、`python -B -m unittest discover -s tools -p "test_*031.py"` 和文末附录。新增 tools/*032.py，沿用 .venv015、NumPy 2.3.5、float64、CPU 单线程。按[作者固定源码](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7)、[清单](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/banks-manifest.json)与[数据卡](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/docs/hf-dataset-card.md)核验。数据版本 `8aabc7644540c272f5c10d88df608de6774a0657`。
 
-- 沿用 .venv015、NumPy 2.3.5、单线程、[固定源码](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7)，[数据版本](https://huggingface.co/datasets/corrected-lds/data/tree/8aabc7644540c272f5c10d88df608de6774a0657)。从已核验的两份 freeze 脚本的 FILES 取路径和哈希，各 4 份原料。只读，禁止调用会写旧目录的 load、fetch 或 run。逐份验证文件、上游清单和数据卡，沿用各轮的匹配检查。使用 load_pool、load_pool_tda、predictions_tda(pool,tda,[0])，核对 tda.g[0]、nested、bank_stamp、训练与查询顺序、子集摘要、float64 和有限性。
-- CIFAR-10 / ResNet-9，Y[R,M,Q]=[40,300,2000]，S=SOURCE L3、E=EK-FAC、P=TRAK-10。QNLI / BERT-base，[20,400,2000]，E=EK-FAC、Tn=TracIn、P=TRAK-5。均用第 0 单元，X 各 [M,Q]。029 单元 1 仅用公开表。缺库或方法记录未完成，继续可做的部分，不替换方法，不改配额。
-- 新增 tools/*031.py。通过小矩阵验收后，在加载正式数组前，于 runs/report031 封存并回读任务、源码、依赖、输入、环境、抽样计划摘要、判据及既有观察。明确记录已看过历史重抽和本任务的计划摘要，未看新流评分。先用全库计算真值和下文预报，回读封存后才开始新重抽。评分模块只用当前观测、r 和预先指定的扣噪系数，不读取真值、预报、D 或旧回归。预测分块封存并回读完整后再评测。每 32 个 b 一块，绑定两次封存、实现、文件、单元、维度与索引切片。仅复用完整匹配的断点。
+| 只读缓存 | SHA-256 |
+|---|---|
+| runs/report015/cifar10/pool.npz | `28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1` |
+| runs/report016/pool_tda_trak10.npz | `f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c` |
+| runs/report023/qnli/pool.npz | `28af92131ebbbe4f6de719785944b018ef009e56266f849c730cd49e8fb96502` |
+| runs/report023/qnli/pool_tda_trak5.npz | `94bd4d098131d29f3fb472bc567bd05de21ab1047cfa0e4c906a879c11cd81dd` |
 
-## 3. 区分改变重复次数的波动与取消重复
+1. 小矩阵通过后、加载正式数组前，在 runs/report032 写入并回读事前锁，绑定任务书、代码与依赖、已有观察、输入、采样摘要、128 组查询摘要、判据和全部分析。记录是否曾在旧工作中见过这些单元。不要将本轮称为事前未知 k 的盲测。
+2. 逐库核对 nested、bank_stamp、训练和查询顺序、子集摘要、方法、单元类型、特征数、维度和有限性。CIFAR 的 Y[R,M,Q]=[40,300,2000]，TRAK-10 共 50 个单元。QNLI 对应 [20,400,2000]、TRAK-5 共 20 个单元。通过 load_pool、load_pool_tda 与 `predictions_tda(pool,tda,[u])` 逐单元取 X[M,Q]，核对等于 tda.g[u]。不得一次传四个编号做集成。不要调用会写旧目录的旧入口。
+3. 全库模块只计算真值和第 4 节预报。不读取新计划上的风险。封存 forecast.json 和本地真值，回读后再开始评分。评分模块只用当次观测和指定常数，不能读取真值、预报、旧回归或查询面板来调整评分。按库、配置、每 32 个 b 分块，绑定代码、输入、计划切片、单元、维度、两次封存和摘要。预测完整回读后再评测。
+4. 正式评分为 2 库 × 2 档 × 3 方案 × 2,048 次，每次共用观测计算 4 个单元。按块流式处理。工作区足够时预测数组共约 1.57 GB。缺某库先独立处理另一库，缺单元如实记缺，不能缩小主判分母。允许仅复用完全匹配的断点。失败、缺 b、零核心方差、非有限、摘要冲突均不得补抽、换单元或覆盖。
 
-每库 2,048 个新 b。A 为 m=250、r=2，B 为 m=100、r=5。每档每次 500 份带重数的读出，每份覆盖全部查询。子集位置始终独立有放回，A、B 共用前 100 个位置。不同位置即使抽中同一子集也重新取副本。方法和查询共用抽样。三个方案共用子集和每位置的有序不同编号列表。A、B 共用随机数配对，副本未强制保持旧轮的前缀嵌套，按新计划比较，不能按 b 与历史轮拼接。
+## 3. 固定抽样设计
 
-| 方案 | 位置内如何选副本 | 扣噪系数 c |
-|---|---|---:|
-| W | 独立均匀有放回，与 028、030 的单配置分布相同 | 1/r |
-| L | 平衡各位置的重复模式，单位置的有序 r 元组仍均匀有放回 | 1/r |
-| N | 每个位置独立取 r 个不同编号，位置内无放回 | 1/r−1/R |
-| N0 | 完全复用 N 的观测统计量，只换扣噪系数 | 1/r |
+在新脚本中按已校验的 `tools/freeze031.py` 原样实现 table、balance、moments、plans。只把 plans 内的种子前缀 `[31,R,b,j]` 改为 `[32,R,b,j]`。保持 j=0…4 的调用顺序、permuted 和 permutation 区别、K=R⁵、平移和模式排序，计划每行依次为 b、250 个位置、A 的 W/L/N 各 500 个编号、B 同样三组，矩阵形状 (2048,3251)，按 C 顺序以小端 int64 字节求 SHA-256。不要调用带旧 PIN 的 get_plan。A、B 配对，共用前 100 个位置。重复的物理子集在新位置重新取副本。相同库内所有单元、查询与诊断共用计划。
 
-N 的修正来自有限库内简单随机无放回均值的方差，位置内样本方差分母 r−1，E[h]=(R/(R−1)) Var_t(Y)。给定子集，Var(均值)=(1/r−1/R) E[h]。N0 用来显示继续原样扣噪会怎样。W 对 L 是主比较。N 同时改变位置内分布与校正，不能靠 W 对 N 单独断定原因。N 无法保证不同位置不重复同一物理读出。上游[图 1 的预算脚本](https://github.com/simonvary/corrected-lds/blob/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7/paper/_rmse_corrected.py#L101-L106)的子集也无放回、所有子集共用一组种子编号，且使用另一目标和评分。这里不声称复现该协议。
+- W 每一位置的 r 个编号独立均匀有放回，各位置独立。
+- L 沿用平移格点与随机秩。每个位置的有序 r 元组与 W 同分布，位置间依赖改变。D 是同一位置内同编号无序槽位对的总数，三份同号贡献三对。L 平衡的是重复模式，不能断言非线性评分的变化全部由 D 单独造成。
+- N 每位置独立无放回取 r 个副本，子集位置仍有放回。按有限总体修正。它与 W 同时改变了位置内分布和扣噪，不用 W 与 N 的差识别单一原因。
 
-### 固定计划生成器
+另固定 128 组各 500 个查询。每组内部无放回，组间可重叠。第 h 组在全部 b、配置、方案和单元中固定不变。这是次诊断，不能替换主判的解析期望。
 
-模式按编号首次出现的顺序编码。举例 `[8,3,8,1,3]` 对应 `[0,1,0,2,1]`。含 d 个不同编号的模式有 (R)₍d₎ 个有序赋值。按同号对数、模式字典序排序。W 采独立均匀整数。L 在等距网格上共用一个随机平移，再按独立于物理编号和子集的均匀随机秩分配到位置。每个位置的整数边际仍精确均匀。两档均实施平衡，不给 A 单独优待。只在内存或本地受限目录保留索引。
-
-```python
-import itertools, math, hashlib
+~~~python
 import numpy as np
-
-def table(R,r):
-    items=[]
-    for t in itertools.product(range(r),repeat=r):
-        if t[0] or any(t[j]>max(t[:j])+1 for j in range(1,r)):
-            continue
-        d=sum(t[i]==t[j] for i in range(r) for j in range(i))
-        items.append((d,t,math.perm(R,max(t)+1)))
-    d,p,w=zip(*sorted(items))
-    K=R**5
-    edges=np.cumsum(np.array(w,dtype=np.int64)*(K//R**r))
-    assert edges[-1]==K
-    return np.array(d),np.array(p),edges
-
-def plans(R,M):
-    tables=[table(R,r) for r in (2,5)]
-    K=R**5
-    digest=hashlib.sha256()
-    for b in range(2048):
-        def rng(j): return np.random.default_rng([31,R,b,j])
-        a=rng(0).integers(M,size=250,dtype=np.int64)
-        labels=rng(1).permuted(np.tile(np.arange(R,dtype=np.int64),(250,1)),axis=1)[:,:5]
-        u=rng(2).integers(K,size=250,dtype=np.int64)
-        tie=rng(3).permutation(250)
-        shift=rng(4).integers(K,size=2,dtype=np.int64)
-        row=[np.array([b]),a]
-        block=[]
-        for c,(m,r) in enumerate([(250,2),(100,5)]):
-            d,p,edges=tables[c]
-            ix=np.lexsort((tie[:m],u[:m]))
-            v=np.empty(m,dtype=np.int64)
-            v[ix]=(np.arange(m,dtype=np.int64)*K+shift[c])//m
-            L=labels[:m,:r]
-            def indices(z):
-                pattern=p[np.searchsorted(edges,z,side='right')]
-                return np.take_along_axis(L,pattern,axis=1)
-            arms=(indices(u[:m]),indices(v),L)
-            row.extend(t.ravel(order='C') for t in arms)
-            block.append(arms)
-        record=np.concatenate(row).astype('<i8')
-        assert record.size==3251
-        digest.update(record.tobytes())
-        yield a,block,digest.hexdigest()
-```
-
-每库完整走完 plans，核对最后一个摘要，禁止以本机新算值覆盖。Windows 也显式使用 64 位整数。遇不符先检查 NumPy 版本、字节序、permuted 与 permutation 的差异、搜索边界和模式排序，保留失败记录。
-
-| R、M | 总计划 SHA-256 |
-|---|---|
-| 40、300 | `ea3492d3cea7a31e870bae5086655ee5a86769b0fc7ea397cc40687db370229f` |
-| 20、400 | `8cd1a7da258e64fb844f456f1c9288b0b79b5f77864fee85d9c00b9ef373fad0` |
-
-W 的 D 均值为 m·r(r−1)/(2R)，方差为均值乘 (1−1/R)，共享一槽的两对相等指示量也两两不相关。L 的 D 只由 shift 决定。取升序去重断点 {0,K}∪{m·edge mod K}。每段 [lo,hi) 以 lo 代入 shift，求所有网格点模式的同号对数总和，再按 (hi−lo)/K 加权求总体矩，不用实际重抽估计理论方差。
-
-| 库 | 档 | W 与 L 的 E[D] | Var_W(D) | Var_L(D) |
-|---|---|---:|---:|---:|
-| CIFAR | A | 6.25 | 6.09375 | 0.1875 |
-| CIFAR | B | 25 | 24.375 | 1.36171875 |
-| QNLI | A | 12.5 | 11.875 | 0.25 |
-| QNLI | B | 50 | 47.5 | 2.5 |
-
-## 4. 先预报哪些方差会变
-
-目标始终是经验库上的均分。μ=E_t Y，每个子集上用全部 R 个副本，τ_i(q)=Pearson_s(X_i,μ)，目标为 mean_q τ_i。不得对 μ 再扣噪。按 030 的总体分母计算每列标准化后的 x_i、d，以及 ε=(Y−μ)/sd_s μ、ν=E_t ε²。与 028、030 各自的均分真值、全查询 C0,C1,C2 和 W 的两档 L 值逐项比对，绝对差 ≤10⁻¹¹。028 的 G 在 forecast 字段。每个库单独计算，方法对必须在同一位置先取差。
-
-对单方法取 x=x_i、τ=τ_i、a=a_i。对方法对取三者各自的差，其中 a_i=x_i d−τ_i(x_i²+d²)/2。先按 q 平均得到 A_s=mean_q a、l_st=mean_q[(x−τd) ε_t] 和 w_stu=−mean_q(τ ε_t ε_u)/2。C0=E A_s²，C1=E l_st²，C2=2E w_stu²。t,u 独立均匀含同号。按 t=u 和 t≠u 分开报告对 C2 的**带概率权重**贡献。下面只预报 k=Q 的方差，W、L 用下式，N 与 N0 只测量。
-
-~~~text
-η = mean_{s,q} τ_q ν_sq
-β_r = −R η / [(R−1) m r(r−1)]
-V_W^lin(r) = [r C0 + C1 + C2/(r−1)] / 500
-V_L^lin(r) = V_W^lin(r) − β_r² [Var_W(D) − Var_L(D)]
-C2_count = η² / [2(R−1)]
+from hashlib import sha256
+def panels(R):
+    p=np.asarray([np.random.default_rng([32,R,9000,h]).permutation(2000)[:500]
+                  for h in range(128)],dtype='<i8')
+    assert p.shape==(128,500) and all(len(set(v))==500 for v in p)
+    return p,sha256(p.tobytes(order="C")).hexdigest()
 ~~~
 
-推导必须写入报告。线性误差 Z 是跨位置平均的 A_s 加槽位均值 l 加无序槽位对均值 w。给定重复模式后，对子集和不同物理编号积分，前两项期望均为零。w 在两槽同号时均值为 −η/2，异号时为 η/[2(R−1)]。故 E[Z|全部模式]=β_r(D−E D)。给定模式后各位置独立。W 与 L 的每个位置模式边际相同，故全方差公式中的期望条件方差相同，只有条件均值的方差变化。这对该线性误差成立。真实 T 的偏差、触底与高阶项可以破坏近似。C2_count 对应 W 下的 β_r² Var_W(D)·500(r−1)，它与对角线贡献是两个不同统计量，不能相加。验证 0≤C2_count≤C2。
+| 库 | 训练读出抽样计划 | 查询组计划 |
+|---|---|---|
+| CIFAR | `a9e2f7c17a1abcfb08230f5244bf9c08c7953e471607d2c70253bf71373d783a` | `17832a2c6e718d93fa8f3e21975a587b0b6dbced78523868daa338a9c6edc046` |
+| QNLI | `bb007b3e788ddfc797c6d6f4442177bfeaf0b0cb375bc9b64331f14689afcaea` | `b0c3d5c6ceb7b0c60d5508a4d75f6908c90202d85410b4bb7619fbc85ec6cf8b` |
 
-每个方法、三对、合并 G 报上式与比例、W 和 L 的 A−B 方差差、二者差值。G 的各项由三对**分别求平方后平均**，不得对 β 的均值平方。额外对照为只看单个位置分布的预测，认为 W→L 的方差变化为零。预报在评分前固定。无需用任何新旧 z 拟合。理论输入需要全库，抽样器本身只用 R、M、m、r、随机数。
+以上摘要已用 NumPy 2.3.5 检查。若不符先排查生成器、字节序和索引顺序，不得改写预设摘要。具体序列及查询编号留在本地。
 
-## 5. 实测与判定
+## 4. 冻结理论预报
 
-逐位置取副本均值 Z 和样本方差 h，H=mean h。A_x、V、Bxy 为所取 X 与 Z 的样本方差和协方差，分母 m−1。逐列
+预报唯一针对从 W 改为 L 时 **A−B 差值的变化量**。预报材料来自全库，不能称为只用 500 份读出就能执行的选择器。对各库和各单元分别计算。
+
+1. 逐子集 μ=mean_t Y，逐查询 τ_q=Pearson_s(X,μ)，真值均分为 mean_q τ_q。μ 不再扣噪。用中心化点积和独立相关双算，误差应 ≤10⁻¹¹。令 λ_q=mean_{s,t}(Y_ts,q−μ_s,q)²/Var_s μ_s,q，总体分母，g_q=τ_q λ_q。
+2. 对固定查询组 I，令 η_I=mean_{q∈I}g_q。031 的线性化误差中，条件于重复模式的期望为 β_r(I)(D−ED)，其中 β_r(I)=−R η_I/[(R−1) m r(r−1)]。对均匀无放回 k 查询，E η_I² 可解析积分。先平方再跨单元平均。
+3. 令 α_k=(Q−k)/[k(Q−1)]。W、L 的 Var(D) 用 031 的精确矩，不能用本轮实测值替换。
 
 ~~~text
-T = clip(Bxy / sqrt(A_x · max(V−cH,V/4)), −1, 1)
-e = T_i−τ_i 或 (T_i−τ_i)−(T_j−τ_j)
-z = mean_q e       s = mean_q e²
+U(k) = (1−α_k)·(mean_q g_q)² + α_k·mean_q g_q²
+F_r(k) = [R/((R−1)m r(r−1))]² · U(k) · [Var_W(D)−Var_L(D)]
+Ĵ(k) = mean_u [F_2(k)−F_5(k)]
 ~~~
 
-首尾 b 逐列独立核对，N 与 N0 必须复用观测。记录触底、扣噪后非正、截断、重复位置、副本重数、D 与不同子集数。任何非有限、核心方差为零、缺 b 或锁不匹配，受影响项记未完成，不重抽、不删行。分差三对先各自算 z、s。G 是三对风险平均，不给 G 虚构一个有符号 z。
+这对一阶误差方差变化成立，真实非线性 MSE 还含偏差与高阶项。仅锁定 k=100、500、2,000。预报 Ĵ(500) 与实测 J、零变化、用 Ĵ(2000) 直接代入的简式比较。后一项检验在预报变化量时是否确实需要 k 修正。若不能胜过简式，明确写出。禁止用 031 的实测偏差调数。不要从 Ĵ 单独推断 A 或 B 更准确。
 
-**主判仅 CIFAR 单元 0、P、k=2,000。** 对每个配置取 2,048 个 z 的方差 V（分母 2,048）。记 Δ_W=V_W(A)−V_W(B)，Δ_L 同理。报告 Δ_W、Δ_L、J=Δ_W−Δ_L 及相应线性预报。同步删一 b 的 jackknife，SE=√(n−1)·std₀(所有删一估计)，n=2,048，std₀ 使用总体分母。每次重算均值与方差，不能把偏差当已知。区间用点估计 ±3SE，仅表征条件于本库的模拟精度。
+## 5. 计算和唯一主判
 
-1. Δ_W 下端 >0 且 Δ_L 上端 <0，保留“控制重复模式后，TRAK 方差优劣翻转”。
-2. Δ_W 上端 <0 或 Δ_L 下端 >0，停止这项定向翻转主张。
-3. 其他完整情形含等号记证据不足，缺主数据优先未完成。J 不再充当一份独立证据。同步删连续 32 个 b 做 64 次整套复核，每次 n=2,016。不得追加重复。
-4. 对 J 的预报是否胜过零单列。报告 (Ĵ−J)²−J²，其中 Ĵ 为冻结预报，J 为实测，用同一删一法。上端 <0 才支持该定量优势，不用它挽救主判。实际 W 的 z 对 D 的回归斜率也与 β_r 比对，保留不符。
+保持 031 的 T。每位置副本读出均值 Z，位置内样本方差 h 的分母 r−1，H=mean h。样本方差 A_x、V 和协方差 Bxy 的分母 m−1。W、L 的 c=1/r，N 的 c=1/r−1/R。逐列
 
-**最重要的次结果是实际 MSE。** 所有库和方案，分别报告各单方法、各方法对及 G 的全查询 MSE=mean_b z²、方差、偏差平方、RMSE。偏差与方差分母一致。对每种方案报 A−B MSE 和方差、两档 W−L、N−W、N0−N 及其同步删一 SE，G 一律按同 b 三对等权合并。MSE 差上端 <0 表示 A 更准，下端 >0 表示 B 更准，其他不确定。明确回答以下问题。
+~~~text
+T = clip(Bxy / sqrt(A_x max(V−cH,V/4)), −1, 1)
+e_q = T_q−τ_q
+z = mean_q e_q                 s = mean_q e_q²
+o = [(Σ_q e_q)²−Σ_q e_q²] / [Q(Q−1)]
+R_bu(k) = (1−α_k) z² + α_k s = s/k + (1−1/k) o
+~~~
 
-- 在两库内，W、L、N 的 TRAK 总误差分别偏向哪档？若只有方差翻转，标题里直接写“仅方差翻转”，说明剩余偏差平方有多大。不能声称推荐配置随之改变。若 W 的方向不复现，一并报告。
-- 比较 G 与 P 时，重复模式的影响是否同样大？N 与 N0 有多大区别？如 QNLI 结果或分差与 CIFAR 不同，分开解释，不合并库。
-- 另报两档 P、G 在 k=100 的条件期望 MSE，使用 (1−α)z²+αs，α=(Q−100)/[100(Q−1)]。评价所抽查询自身的均分。列 G(2000)、P(2000)、P(100) 三个方向，检验两种旧反转是否保留。仅对 W、L 的 P 全查询做主判所述完整去块，其他次项不改变原判。
+o 是不同查询上有符号误差的平均乘积，可为负，含系统偏差。不可称为纯协方差。R_bu 是所抽 k 个查询**自身均分**的条件期望平方误差。先验证两种计算一致，再得到同一 b 内四单元的风险均值。记录不同子集数、重数、D、触底、扣噪后非正、截断和反例。首尾 b 全列独立核验。未删任何极端值。
 
-## 6. 验收、公开交付和停止
+每个方案 a，令 δ_ab(k)=mean_u[R_Aabu(k)−R_Babu(k)]，Δ_a=mean_b δ_ab。负数表示 A 的总误差更低。先平均 MSE 再开方得到 RMSE。差值和交互项均用 b 同步配对，SE=sd_b(ddof=1)/√2048，区间为均值 ±3SE，只反映给定经验库和单元的模拟精度。
 
-- 小矩阵至少覆盖 r=2、5 的模式计数 2、52，所有整数权重和、排序边界、随机秩的同值处理、N 不重复、L 的 D 精确矩、W 的同号概率、位置边际相等、物理编号均匀。用可穷举的小 R、m、r=2，枚举随机平移、位置顺序及编号，独立验证条件均值与两套线性方差。另用 r=5 小库按模式枚举检验，不能只用生成器自证。核对 r=R 时 N 的 c=0、无放回均值方差的有限总体公式、异方差、同方法零分差、正负相关、截断与触底、缺项、等号、断点损坏、评分隔离、删一快算与暴力重算。
-- 完整预算为 2 库 × 2 配置 × 3 套抽样 × 2,048 次，N0 不另抽。可按库、块流式处理。只需封存预测及必要元数据，不保存逐抽观测副本数据。记录 CPU 时间和内存口径。只用已存在缓存，未测、失败和反例全部保留。
-- 交付 `reports/031/REPORT.md`、`forecast.json`、`summary.csv`、`repeat.csv`、`comparison.csv`、`leave_one.csv`、`checks.json`、旧数据诊断、代码测试、标准库只读复算入口、HANDOFF.md。完整 repeat 为 2 库 × 2 档 × 4 方案 × 6 对象 × 2,048 = 196,608 行。每行含 bank、config、arm、scope、b、m、r、R、c、score、target、z、s、D、duplicate、distinct、触底、非正、截断等。分差 s 必须来自同查询误差差值平方。可按库拆表。输出精度须可往返，保留极值和正负平。不得把三对、两档或各方案充作独立重抽。
-- 公开数据应能复核主次差、预测、方差和偏差平方、重抽斜率和同步去块。双导出逐字节比对，绑定哈希。只发布脱敏汇总和必要代码，遵守上游许可和 AGENTS.md。具体抽样序列、逐查询数组、原始数据和聊天、私有路径、密钥留在本机。仅按既有授权提交推送，逐项审查并核验远端，不强推。
-- 报告先回答方差、实际 MSE、无放回敏感性和预报误差。结论只适用于本轮条件经验库与平均 Pearson。未测真实新训练、无限种子总体、完整 Spearman LDS、排行榜、节省训练成本或大模型。平衡方案改变不同位置的依赖结构，即使方差降低，也不能声称它无偏估计了 W 协议的风险。完成或记录阻塞后停止，不启动 032。
+**主判固定 CIFAR，k=500，四单元等权，W 和 L。**
+
+- Δ_W 下端 >0 且 Δ_L 上端 <0，保留“抽样方式改变总误差更低的配置”。
+- Δ_W 上端 <0 或 Δ_L 下端 >0，停止这项指定方向的翻转主张。
+- 其余含等号记证据不足，缺任一主数据优先记未完成。同步去掉 64 个连续 32 次块，每次剩余 2,016 个 b，逐次复核。次项和去块不能替代主判，不追加重复或挑选 k。
+- 报 J=Δ_W−Δ_L 的配对区间。若 J 很大但两项同号，不能称翻转。两个对照 h∈{0,Ĵ(2000)} 的预报损失差为 (Ĵ(500)−h)[Ĵ(500)+h−2(δ_Wb−δ_Lb)]，固定预报，报均值及 ±3SE，上端<0 才支持定量优势。预报检验不改主判。
+
+### 次诊断
+
+1. **核对选择与绝对收益。** 两库逐单元和等权合并报 W、L、N 在 k=100、500、2,000 的 Δ、RMSE、负正平、极值和 b。固定 k=500 比较 L-A 与 W-B、L-A 与 W-A、L-B 与 W-B、N-A 与 L-A、N-B 与 L-B、N-A 与 W-B，给出配对 MSE 差和 RMSE 降幅。写清哪一档变好、哪一档变坏。若 N 同等或更好，明确限制 L 的方法优势。N 不估计 W 协议的原风险。检查若删去任意一个单元，剩余三个等权的主方向是否保持，不将单元当独立重复。
+2. **拆开变化。** 在 k=500 对 Δ_W、Δ_L、Δ_N 和 J 分别给出 s/k 与 (1−1/k)o 两项的均值和配对区间，按 b 核对和式。另对每个配置和单元，用全部 b 的逐查询 e 求均值向量 μ_e。将 mean_b o 拆为不同查询均值的乘积均值 off(μ_e) 与剩余的不同查询误差协方差均值，off(v)=[(Σv)²−Σv²]/[Q(Q−1)]。协方差分母取 n，另可报 n/(n−1) 修正，主恒等式用未修正量。只保存汇总，不上传查询向量。按 32 次块累计向量，避免构造 Q×Q 矩阵。公开每单元的 mean_q μ_e² 与 mean_q μ_e 即可复算。区分方向一致的偏差和共同波动，不能根据交叉项大就断言机制已完全解释。
+3. **真正固定查询组。** 对 128 组 I_h，逐 b 算 mean_u[(mean_{q∈I_h}e_q)²]，再作 A−B。按 h 报三方案 Δ 和 ±3SE，统计 W 正且 L 负的组数、两者各自区间都过线的组数，以及 W 正且 N 负的组数，给出反例和分位数。用块矩阵乘法一次算多组。各组共用 b 且可重叠，不能按 128×2048 推断。若均值翻转但多数固定组不翻转，明确说明。不得把 128 组的平均替代主判解析值。
+4. **边界。** 仅作诊断，由每方案的 Δ(1) 与 Δ(Q) 两端求零点 k*=Q[Δ(Q)−Δ(1)]/[QΔ(Q)−Δ(1)]，Δ(1) 直接从 s 得到。不在 [1,Q] 或两端同号时写区间内无交点，等于零、恒等和分母为零单列。不以搜索到的新点改主判。保留 k=2,000 的方差与偏差平方分解，按单元分别平方后等权。
+
+## 6. 验收与交付
+
+- 小矩阵验收覆盖 031 的模式、边际、有限总体扣噪、重数、评分隔离和断点损坏。另对小 Q 枚举全部非空子集，逐项核对 U(k)、R_bu、交叉项分解和组内均值真值，核验恒定误差、零和误差、单元误差互相抵消、交点退化、等号及缺项。直接循环与矩阵乘法核验固定组。确保没有把 4 个单元或 128 组计为额外重复。
+- 交付 reports/032 下的 REPORT.md、forecast.json、summary.csv、repeat.csv、comparison.csv、leave_one.csv、panels.csv、checks.json、旧轮诊断及对应代码、测试、标准库只读复算入口，更新 HANDOFF.md。repeat 共 2 库 × 2 档 × 3 方案 × 4 单元 × 2,048 = 98,304 行，含 bank、config、arm、unit、b、m、r、R、c、score、target、z、s、D、duplicate、distinct、floor、nonpos、clip。由 z、s 即可复算所有 k 的期望风险。panels 按库、h、方案公开 A、B 风险均值、配对差的和与平方和、n、SE、方向和区间，足以核算组数，严禁上传查询编号。所有数值用可往返精度，双导出逐字节比对。
+- 报告首段回答是否按冻结主判翻转、绝对精度是否改善、N 是否更好、固定查询组是否支持、QNLI 是否同向。写清实际耗时、资源、失败项、来源和许可。只报告经验库的 Pearson 平均分误差。未测真实新训练、完整 Spearman LDS、榜单或成本节省。不将平衡后得到的 MSE 当作原独立抽样风险的无偏估计。
+- 上游派生汇总按原数据卡和项目许可交付。具体索引、原始数据、逐查询数组、锁中的私有路径、令牌和原始聊天留在本地。遵守 AGENTS.md，按已有授权逐项审查、提交推送、核验远端，不强推。完成或记录阻塞后停止，不启动 033。
+
+## 附录 · 031 事后复核，不能回写原判
+
+旧表已包含每次重抽的 z 和 s，因而仅凭公开数据就能计算任意 k 下的期望风险。以下 500 查询结果是看到 031 后选出的复核问题。区间仅为逐点模拟精度，不能当作搜索整个 k 区间后的同时置信带。
+
+~~~python
+import csv, numpy as np
+with open("reports/031/repeat.csv",encoding="utf8",newline="") as f:
+    rows=[r for r in csv.DictReader(f) if r["scope"]=="P"]
+d={(r["bank"],r["config"],r["arm"],int(r["b"])):r for r in rows}
+assert len(d)==len(rows)==32768
+for bank in ("cifar10","qnli"):
+    delta={}
+    for arm in ("W","L","N","N0"):
+        def get(key):
+            return np.array([[float(d[bank,c,arm,b][key]) for b in range(2048)] for c in "AB"])
+        z,s=get("z"),get("s")
+        t=s[0]-s[1]
+        f=z[0]**2-z[1]**2
+        off=(2000*f-t)/1999
+        a=3/1999
+        v=(1-a)*z*z+a*s
+        x=delta[arm]=v[0]-v[1]
+        np.testing.assert_allclose(x,t/500+499*off/500,atol=1e-16,rtol=1e-12)
+        pct=100*(1-np.sqrt(v[0].mean()/v[1].mean()))
+        root="none"
+        if t.mean()*f.mean()<0:
+            root=2000*(f.mean()-t.mean())/(2000*f.mean()-t.mean())
+        print(bank,arm,x.mean()*1e6,3*x.std(ddof=1)/np.sqrt(len(x))*1e6,pct,root)
+    j=delta["W"]-delta["L"]
+    print("W-L",j.mean()*1e6,3*j.std(ddof=1)*1e6/np.sqrt(len(j)))
+~~~
+
+CIFAR 的 Δ(500) 单位 10⁻⁶，W 为 +6.937804 ±2.297063，L 为 −2.745887 ±1.150158，N 为 −1.501437 ±1.100674。W、L、N 的点估计交点约 292、697、605。J 约 9.68369，其中不同查询误差乘积项约 9.67761，单查询平方项约 0.00608。N-A 的 RMSE 又比 L-A 低约 1.32%。QNLI 在三种方案下均支持 A。以上均为已知的 031 单元 0 结果，不得当作 032 的独立检验。

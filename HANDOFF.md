@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-21 完成[第 031 轮](CODEX_NEXT.md)。[报告](reports/031/REPORT.md) · [预报](reports/031/forecast.json) · [主表](reports/031/summary.csv) · [逐重复](reports/031/repeat.csv) · [比较](reports/031/comparison.csv) · [去块](reports/031/leave_one.csv) · [旧表诊断](reports/031/history.json) · [核验](reports/031/checks.json)
+- 2026-12-21 完成[第 032 轮](CODEX_NEXT.md)。[报告](reports/032/REPORT.md) · [预报](reports/032/forecast.json) · [主表](reports/032/summary.csv) · [逐重复](reports/032/repeat.csv) · [比较](reports/032/comparison.csv) · [去块与去单元](reports/032/leave_one.csv) · [固定组](reports/032/panels.csv) · [旧表诊断](reports/032/history.json) · [核验](reports/032/checks.json)
+- **CIFAR 的 500 查询总误差翻转通过。** 在 031 单元 0 事后观察基础上预先固定 k=500，本轮使用同一库的新流和单元 2–5。读出预算为 500，A=250×2，B=100×5。四单元等权 A−B MSE 差 W 为 +6.549610、L 为 −2.684219（10⁻⁶）。64 次去块、4 次去单元均保持。固定查询组 128/128 点估计翻转，113/128 两项区间过线。
+- L-A 比 W-B 的 RMSE 低 9.2632%，无放回修正 N-A 比 L-A 再低 1.4079%。不能主张 L 有独特优势。QNLI 全部选 A。J 预报在 CIFAR 上优于零变化，两库均未证实优于直接代入全查询预报。L、N 的风险不能代替原 W 风险。
+- 9 组合成验收、8 文件双导出和 999,964 项公开复算通过。执行 `python -I -S -B tools/summarize032.py` 复核。保留 runs/report032、runs/rebuild032 及旧锁。训练、归因重算、实验数据下载和付费均零。020、024、029 仍为 stop，027、030 仍为证据不足，031 原判不变。已停止，未启动 033。
+
+## 第 031 轮
+
+- 2026-12-21 完成[第 031 轮](reports/031/TASK.md)。[报告](reports/031/REPORT.md) · [预报](reports/031/forecast.json) · [主表](reports/031/summary.csv) · [逐重复](reports/031/repeat.csv) · [比较](reports/031/comparison.csv) · [去块](reports/031/leave_one.csv) · [旧表诊断](reports/031/history.json) · [核验](reports/031/checks.json)
 - **CIFAR 单元 0 的 TRAK-10 仅方差翻转，主判通过。** 500 份读出，A=250×2，B=100×5。A−B 方差差从独立有放回 W 的 +8.336533 降到平衡重复模式 L 的 −1.925276，单位均为 10⁻⁶。J 预报 +10.634978，实测 +10.261809，优于零预报。64 次去块没有改判。
 - L 下 A 的偏差平方仍多 6.461003×10⁻⁶，MSE 多 4.535726×10⁻⁶。W、L、位置内无放回修正 N 的全查询 TRAK 总误差均在 CIFAR 选 B、QNLI 选 A。CIFAR 的目标和查询数反转都保留，QNLI 都没有。N0 复用 N 的观测，未修正时 CIFAR 误差大增，QNLI 的 B 档反而改善。L 的风险不能替代 W。
 - 8 组合成验收、7 文件双导出、1,384,805 项公开复算通过。执行 `python -I -S -B tools/summarize031.py` 复核。保留 runs/report031、runs/rebuild031 和旧锁。新增训练、归因重算、下载与付费均为零。020、024、029 仍为 stop，027、030 仍证据不足。按要求停止，未启动 032。

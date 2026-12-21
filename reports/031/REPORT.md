@@ -4,7 +4,7 @@
 
 位置内无放回并修正扣噪后，两库的配置选择均未改变。若复用相同无放回观测却按有放回扣噪，CIFAR 两档总误差都大增，QNLI 的 100×5 反而改善。事前预报的 CIFAR 方差差变化量比实测高 0.373169×10⁻⁶，按预设标准优于零变化预报。
 
-2026-12-21 · [任务书](../../CODEX_NEXT.md) · [封存预报](forecast.json) · [主表](summary.csv) · [逐重复](repeat.csv) · [配对比较](comparison.csv) · [去块](leave_one.csv) · [旧表诊断](history.json) · [核验](checks.json)
+2026-12-21 · [任务书](TASK.md) · [封存预报](forecast.json) · [主表](summary.csv) · [逐重复](repeat.csv) · [配对比较](comparison.csv) · [去块](leave_one.csv) · [旧表诊断](history.json) · [核验](checks.json)
 
 ## 方差翻转的直接证据
 
