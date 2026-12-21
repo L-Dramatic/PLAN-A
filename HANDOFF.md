@@ -1,6 +1,14 @@
 # 当前进度
 
-- 2026-12-22 完成[第 036 轮](CODEX_NEXT.md)。[报告](reports/036/REPORT.md) · [冻结预报](reports/036/forecast.json) · [方向](reports/036/direction.csv) · [主表](reports/036/summary.csv) · [逐重复清单](reports/036/REPORT.md#逐重复清单) · [量级误差](reports/036/mae.csv) · [校准](reports/036/comparison.csv) · [去块与去单元](reports/036/leave_one.csv) · [核验](reports/036/checks.json)
+- 2026-12-22 完成[第 037 轮](CODEX_NEXT.md)。[报告](reports/037/REPORT.md) · [主判与分解](reports/037/replica.csv) · [主表](reports/037/summary.csv) · [逐重复清单](reports/037/REPORT.md#逐重复清单) · [配对比较](reports/037/comparison.csv) · [去块与去单元](reports/037/leave_one.csv) · [冻结预报](reports/037/forecast.json) · [预报误差](reports/037/mae.csv) · [核验](reports/037/checks.json)
+- **主判确认。** CIFAR-10 / ResNet-9 / TRAK-10，64 个子集、单元 18–21、2,000 查询、2,048 次配对。128 份增至 192 份，原 U 对共同 H 的 RMSE 从 0.00461863 升至 0.00659368，增加 42.7627%。ΔMSE 为 +22.144861 [20.579399, 23.710323]×10⁻⁶。偏差平方增加 26.575929×10⁻⁶，误差方差下降 4.431068×10⁻⁶。仍有 316 次改善。64 次去块和 4 次去单元均未改判。
+- GCal、Cal1、Cal3 的三减二 RMSE 分别下降 14.3859%、14.4883%、14.6090%。三者三份均胜原 U 两份和 P99 三份。Cal3 对 Cal1 在 64×3 的增量证据不足。P99 自身三减二区间跨零。
+- QNLI P 32×2 的 Cal3 比 U 降低 22.7974%，比 Cal1 降低 6.9822%，与 T_J 未分清。保留 b=1754、1907 两次罕见触底。QNLI TracIn 六档 Cal3 均输 U。两库等权预报 MAE 以简单相加 S 最小，为 0.101709 个百分点。结论限同库均分与有限参考。
+- 首次直接法因大尺度方差的求和舍入差超限停止。保留原锁和失败记录，统一累加顺序后重新封存，预测、判据与计划未变。11 组测试、24 文件双导出、221,184 行逐重复、4,064,644 项公开复算及 24,576 行增益核验通过。执行 `python -I -S -B tools/summarize037.py` 与 `python -B tools/audit037.py`。保留 runs/report037、runs/rebuild037、两者的 _failed1 目录与历史锁。新增训练、归因重算、实验下载和付费均为零。已停止，未启动 038。
+
+## 第 036 轮
+
+- 2026-12-22 完成[第 036 轮](reports/036/TASK.md)。[报告](reports/036/REPORT.md) · [冻结预报](reports/036/forecast.json) · [方向](reports/036/direction.csv) · [主表](reports/036/summary.csv) · [逐重复清单](reports/036/REPORT.md#逐重复清单) · [量级误差](reports/036/mae.csv) · [校准](reports/036/comparison.csv) · [去块与去单元](reports/036/leave_one.csv) · [核验](reports/036/checks.json)
 - **双向主判通过。** CIFAR-10 / TRAK-10 单元 14–17、2,000 查询、同一 H。40×2 的有符号误差 −0.00185492，区间 [−0.00208646, −0.00162339]。40×3 为 +0.00574629，区间 [0.00554100, 0.00595158]。2,048 次中有 597 次两副本高估、64 次三副本低估。64 次去块和 4 次去单元均未改判。80 与 120 份读出预算不同。
 - 相对 H 的偏差预报 −1.4062%、+2.2836%，实测 −0.7067%、+2.1278%。CIFAR P 六档 MAE 为 0.2449 个百分点。只放宽上限至 2.25 也从负转正，实测 +2.2727%，RMSE 却增加。CIFAR S、E 同样出现反转。QNLI 未使用 CIFAR 预报，所有档均零触底回退。
 - GCal 相对 U 在 CIFAR P 六档均改善，40×2、40×3 的 RMSE 降幅为 2.0714%、33.4378%。160×2 输 Step、P99 和 K19。只验证经验库内的局部高斯近似和均分精度。
