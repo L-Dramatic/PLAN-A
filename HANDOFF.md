@@ -1,6 +1,14 @@
 # 当前进度
 
-- 2026-12-22 完成[第 033 轮](CODEX_NEXT.md)。[报告](reports/033/REPORT.md) · [主表](reports/033/summary.csv) · [逐重复](reports/033/repeat.csv) · [配对比较](reports/033/comparison.csv) · [去块与去单元](reports/033/leave_one.csv) · [旧轮复核](reports/033/history.txt) · [核验](reports/033/checks.json)
+- 2026-12-22 完成[第 034 轮](CODEX_NEXT.md)。[报告](reports/034/REPORT.md) · [主表](reports/034/summary.csv) · [逐重复](reports/034/repeat.csv) · [配对比较](reports/034/comparison.csv) · [去块与去单元](reports/034/leave_one.csv) · [机制](reports/034/mechanism.csv) · [旧轮复核](reports/034/history.txt) · [核验](reports/034/checks.json)
+- **主判通过。** CIFAR-10 / ResNet-9、TRAK-10 单元 6–9、A（250×2）、2,000 查询、互斥代理参考 H。固定 C=(1−0.10f)t，RMSE 从 0.003342400 降到 0.002007216，降幅 39.9469%。C−U 的 Δ 与 3MCSE 区间为 −7.142720 [−7.595939, −6.689501]×10⁻⁶。2,048 次中保留 307 次变差。64 次去块、4 次去单元均未变号或改判。
+- 原 A 比原 B 的 RMSE 高 14.6104%，校准 A 比原 B 低 31.1728%。P99 和 Step 已降 39.6587%，C 相对它们仅低 0.4775%。CIFAR 的 B 档、500 查询时 P99 胜 C。主收益来自偏差平方降低，实际 f 相对错配或固定均值的点差较小。
+- CIFAR 全查询 A 的 SOURCE、EK-FAC 降幅分别为 12.7777%、8.9649%。QNLI 三方法均未触底，C 与 U 相同。仅验证同库新单元与新流，不推断排名或新训练库收益。
+- 9 组测试、7 文件双导出、98,304 行独立矩核验和 468,332 项公开复算通过。独立复算器修正了 f 分位数插值口径，原锁与数据未改。运行 `python -I -S -B tools/summarize034.py`。保留 runs/report034 和 runs/rebuild034。训练、归因重算、实验下载、付费均为零。原有判断不变，已停止，未启动 035。
+
+## 第 033 轮
+
+- 2026-12-22 完成[第 033 轮](reports/033/TASK.md)。[报告](reports/033/REPORT.md) · [主表](reports/033/summary.csv) · [逐重复](reports/033/repeat.csv) · [配对比较](reports/033/comparison.csv) · [去块与去单元](reports/033/leave_one.csv) · [旧轮复核](reports/033/history.txt) · [核验](reports/033/checks.json)
 - **唯一主判支持 A。** CIFAR-10 的 TRAK-10 单元 2–5、k=500，每档 500 份不同读出，U 对互斥参考 H。A（250×2）相对 B（100×5）的 Δ 为 −5.211276×10⁻⁶，3MCSE 区间 [−5.793956, −4.628596]×10⁻⁶，RMSE 低 9.5079%。保留 B 胜出的 499 次。64 次去块、4 次去单元均未变号或改判。
 - 032 的 L 和 N 共同建议在此有效，无法区分两者。U/G 和错配 H 仍选 A，改为 U/τ 则选 B，F/τ 证据不足。CIFAR 全部 2,000 个查询时 U/H 选 B。QNLI 的三种 k 均选 A。H 与候选共享子集，副本互斥但有依赖，只是同库代理参考。
 - 8 组合成验收、6 文件双导出、440,546 项公开复算通过。执行 `python -I -S -B tools/summarize033.py`。保留 runs/report033、runs/rebuild033 及旧锁。训练、归因重算、实验下载及付费均为零。历史判断不变，已停止，未启动 034。
