@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 038 轮 完整 Spearman LDS 比值校准与副本反升](reports/038/REPORT.md) · [主表](reports/038/summary.csv) · [配对比较](reports/038/comparison.csv) · [副本变化](reports/038/replica.csv) · [逐重复](reports/038/repeat.csv) · [参考](reports/038/reference.csv) · [合并 RMSE](reports/038/pooled.csv) · [核验](reports/038/checks.json)
 - [第 037 轮 增加训练副本对均分误差的影响与三阶校准](reports/037/REPORT.md) · [主判与分解](reports/037/replica.csv) · [主表](reports/037/summary.csv) · [逐重复清单](reports/037/REPORT.md#逐重复清单) · [配对比较](reports/037/comparison.csv) · [去块与去单元](reports/037/leave_one.csv) · [冻结预报](reports/037/forecast.json) · [预报误差](reports/037/mae.csv) · [核验](reports/037/checks.json)
 - [第 036 轮 校正 Pearson 均分偏差的双向预测与干预](reports/036/REPORT.md) · [冻结预报](reports/036/forecast.json) · [方向](reports/036/direction.csv) · [主表](reports/036/summary.csv) · [逐重复清单](reports/036/REPORT.md#逐重复清单) · [量级误差](reports/036/mae.csv) · [校准](reports/036/comparison.csv) · [去块与去单元](reports/036/leave_one.csv) · [核验](reports/036/checks.json)
 - [第 035 轮 400 份校准读出与 498–500 份原评分的比较](reports/035/REPORT.md) · [主表](reports/035/summary.csv) · [逐重复清单](reports/035/REPORT.md#逐重复清单) · [配对比较](reports/035/comparison.csv) · [去块与去单元](reports/035/leave_one.csv) · [机制](reports/035/mechanism.csv) · [方法分差](reports/035/gaps.csv) · [旧轮复核](reports/035/history.txt) · [核验](reports/035/checks.json)
