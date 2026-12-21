@@ -2,7 +2,7 @@
 
 **事前预报通过全部三项门槛。实测 250×2 的合并分差误差更低。计入方法间协方差有增益。** 在本 CIFAR-10 经验库，250 个子集位置各读 2 份（A）相对 100 个位置各读 5 份（B），三对分差的合并 RMSE 从 0.005021645 降至 0.004256825，绝对下降 0.000764820，相对下降 **15.23048%**。MSE 变化实测 −7.09636×10⁻⁶，全库共享预报 −8.08712×10⁻⁶，忽略协方差则预报 +1.33487×10⁻⁶，方向相反。单独估计 TRAK-10 的均分时，A 的 RMSE 反而高 42.45%。
 
-2026-12-21 · [任务书](../../CODEX_NEXT.md) · [事前预报](forecast.json) · [主表](summary.csv) · [逐重复](repeat.csv) · [配对比较](comparison.csv) · [共享诊断](pairing.csv) · [同步去块](leave_one.csv) · [核验](checks.json)
+2026-12-21 · [任务书](TASK.md) · [事前预报](forecast.json) · [主表](summary.csv) · [逐重复](repeat.csv) · [配对比较](comparison.csv) · [共享诊断](pairing.csv) · [同步去块](leave_one.csv) · [核验](checks.json)
 
 ## 预报是否准确
 

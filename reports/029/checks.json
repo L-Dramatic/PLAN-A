@@ -1,0 +1,339 @@
+{
+  "choices": {
+    "binding": {
+      "inputs": "ff9a0cc6b5c2b8b0d874ad4ddfe2ff59a5c237ada8715f0ff8cffcf8a63d033d",
+      "lock": "a661146f99a533422a1fd9456ae08442a56936fe95a36b1cd2b16895dd21d933",
+      "shape": [
+        40,
+        300,
+        2000
+      ],
+      "unit": 1
+    },
+    "chunks": "0a1b7a03087c8a1bf6c01ba75a003a0fc60ef897810b0fb6f017dba6e3002629",
+    "seconds": 26.065499300137162
+  },
+  "csv_sha256": {
+    "comparison.csv": "e03c4076d2e0e7200456d511649e256b1771bf9930b3471879338741d03040ce",
+    "leave_one.csv": "819428bde46033e921d31386dc910c7191a2e6170ee08ff172cf6d039890d831",
+    "pilot.csv": "60c7c1803cb34e4a9e12ada3173093cc25f05d32e94ba74f1eb33903d67d455c",
+    "repeat.csv": "7e0f33f30d6d032a6591708f3bd515b8d61849a25b38d96e5f8c1d6d90e6fd5a",
+    "summary.csv": "2168bb672d3d419b968b20cd35465a3c3af86af6805fad46efbb1821fe015be8"
+  },
+  "decision_sha256": "1ddf9ad297f98860cc73f95d19bb1319e56a4e154b2355fa1eb0ff804945fb62",
+  "evaluate": {
+    "peak_bytes": 1047032128,
+    "seconds": 10.710497600026429
+  },
+  "frozen": {
+    "attributes": [
+      "S",
+      "E",
+      "P"
+    ],
+    "budget": {
+      "B": 2048,
+      "Q": 2000,
+      "attribution": 0,
+      "chunk": 32,
+      "config": {
+        "A": [
+          250,
+          2
+        ],
+        "Ap": [
+          225,
+          2
+        ],
+        "B": [
+          100,
+          5
+        ]
+      },
+      "downloads": 0,
+      "extra": 400,
+      "paid": 0,
+      "pilot": [
+        25,
+        4
+      ],
+      "reads": 500,
+      "score_calls": 18432,
+      "training": 0
+    },
+    "data": "8aabc7644540c272f5c10d88df608de6774a0657",
+    "diagnostics": "direct transfer, virtual A cost, decision, weight lines, ignore covariance, P k=100/2000 only, 64 synchronous omissions",
+    "environment": {
+      "device": "CPU",
+      "numpy": "2.3.5",
+      "python": "3.13.4",
+      "scipy": "1.16.3",
+      "system": "Windows",
+      "threads": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "export": "roundtrip UTF8 LF summary repeat pilot comparison leave_one checks.json, NA unavailable",
+    "failure": "pilot zero A_i or V: affected task b falls back to B. missing, drift, nonfinite or undefined scores incomplete. no redraw",
+    "history": {
+      "reports/028/TASK.md": "ee39274fd12f3928def6a5c940788b428594f5eeabdadb4d44deb0aa067a17e3",
+      "reports/028/checks.json": "10de776e4a68f2207fb19a176d982b3752e1c9d9174e19de9c82556540952699",
+      "reports/028/forecast.json": "24d9d72ed48dc24315171dbfbb3eabd90f13e1acf92101523097a4150c84f5a9",
+      "reports/028/repeat.csv": "0c3d5987b151d63090ba120afed8cc7a68df001c7f020a205cdfef4a7c4993a4",
+      "reports/028/summary.csv": "006debd9f9be3aa4fb27198bb2c04328315e26e015d4a6b00591554a932e4510",
+      "tools/forecast028.py": "5def1e472b1751907e19695316a0ab774dec48cbb1df6f58920a68dc4c6a80e2",
+      "tools/predict028.py": "bb2122071ed4685fe37e0f55ca66b539b510b5b3c89d1f9d60af7f79b258a163"
+    },
+    "inputs": {
+      "report015/cifar10/pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+      "report015/cifar10/pool_tda_ekfac.npz": "596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3",
+      "report016/pool_tda_trak10.npz": "f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c",
+      "report017/pool_tda_source_L3.npz": "eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2"
+    },
+    "methods": [
+      "T"
+    ],
+    "pilot": "five folds j%5. within fold sample covariance ddof=1. unordered pairs grouped by 0/1/2 shared positions. retain negatives. Ap iff v2/225 < (.3v0+.6v1+.1v2)/100 else B. first two copies for Ap",
+    "plan": "065ede4b4e7374057caf97f0fdb2d5525d5a69316c59df28edaa3e689f017ba4",
+    "prior": "known 028 and appendix, existing Y and whole TDA banks. tracked loaders use unit 0. no unit 1 results found, no 029 results seen",
+    "rng": "int64 default_rng([29,b,0]) 250 subsets, [29,b,1] 250x5 copies. replacement. shared Q S E P",
+    "rule": "J vs A B H(A for G, B for P), R=(G+P)/2. J minus each paired MSE. all upper<0 retain, any lower>0 stop, else insufficient. 3 sample SE",
+    "scripts": {
+      "evaluate029.py": "f483d598c733c534927e42c88b3c97b3ce449ed2ce41cdf80db9aaf5b7296df8",
+      "freeze029.py": "ed0cad19eec704c81628f036f2c467674cac67f70dfc04bb770bea1d4eff17f3",
+      "metrics029.py": "56c64b878dc1b08b8077ff0c1fdf069ba84928552beee29018f49c0170bb866c",
+      "pilot029.py": "5cde2a5f60c2432ba7b0bf6b98318ec85af66c199302585c667f3e463519ac3f",
+      "predict029.py": "0a66e2dadc8f76bb5ab2d6ba738892b8c906daf1784019c4aec14564beac684d",
+      "summarize029.py": "34892e91773ab04c5daf32a886d0752edadcc7af76165f8f851b8cb6f499637f",
+      "test_shared029.py": "21af62a46cf68c8c28bea6ab21a6ed6c9e2fb4d1d5e1bf1f62e543fb3caa66e4"
+    },
+    "source": "3cccdeab679bbcd5597ddecfb5be3ec04904e1c7",
+    "stamps": {
+      "cifar10": {
+        "M": 300,
+        "Q": 2000,
+        "R": 40,
+        "alpha": 0.5,
+        "code_version": "corrected-lds-0.1.0",
+        "dataset": "cifar10",
+        "n": 50000,
+        "query_hash": "72eeeba5111be6e3",
+        "train_hash": "0c79d6744e51f344"
+      }
+    },
+    "target": "Pearson(X1, conditional mean Y over 40 copies) across 300 subsets then mean over Q",
+    "task_sha256": "76f026df580a4308154529fb5e8695c66a88eb41cd4fca6a9cb0372625212e43",
+    "tests_sha256": "09ab450972a8d418a6eda193cce4505bdd868a787a81e618c4b4e2500264a52e",
+    "unit": 1,
+    "upstream": {
+      "banks-manifest.json": "9f658c27a202ce8ee4628ce3de186cdcb1ef2193cd9698d982a690e10e9fc34c",
+      "docs/hf-dataset-card.md": "de06acdea12c5eb48c20654e33c6f63bebe270c334f7bd0810496fd6b71a4cc1",
+      "paper/plotdata/fig2.json": "b1db508db29dd10253ce697e343e4e8d92e065891c9eb8c3c5392e80361ecc85"
+    }
+  },
+  "inputs": {
+    "available": [
+      "S",
+      "E",
+      "P"
+    ],
+    "dtype": "float64",
+    "failed": {},
+    "files": {
+      "report015/cifar10/pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+      "report015/cifar10/pool_tda_ekfac.npz": "596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3",
+      "report016/pool_tda_trak10.npz": "f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c",
+      "report017/pool_tda_source_L3.npz": "eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2"
+    },
+    "finite": true,
+    "lock": "a661146f99a533422a1fd9456ae08442a56936fe95a36b1cd2b16895dd21d933",
+    "matched": true,
+    "member": 1,
+    "seed_mode": "nested",
+    "shape": [
+      40,
+      300,
+      2000
+    ],
+    "stamp": {
+      "M": 300,
+      "Q": 2000,
+      "R": 40,
+      "alpha": 0.5,
+      "code_version": "corrected-lds-0.1.0",
+      "dataset": "cifar10",
+      "n": 50000,
+      "query_hash": "72eeeba5111be6e3",
+      "train_hash": "0c79d6744e51f344"
+    },
+    "subset_sha16": "5a80022843ba3099",
+    "units": {
+      "E": [
+        "ekfac",
+        "single-member",
+        1,
+        30
+      ],
+      "P": [
+        "trak10",
+        "separated-avg-eq15",
+        10,
+        50
+      ],
+      "S": [
+        "source_L3",
+        "single-trajectory",
+        1,
+        30
+      ]
+    }
+  },
+  "lock_sha256": "a661146f99a533422a1fd9456ae08442a56936fe95a36b1cd2b16895dd21d933",
+  "predict": {
+    "peak_bytes": 731302114
+  },
+  "public": {
+    "changes": 0,
+    "max_abs": 8.803721640582296e-17,
+    "max_pct": 2.220446049250313e-14,
+    "tests": 479167,
+    "verdict": "stop"
+  },
+  "result": {
+    "audits": {
+      "A": [
+        {
+          "E": 2.55351295663786e-15,
+          "P": 1.9984014443252818e-15,
+          "S": 2.9976021664879227e-15
+        },
+        {
+          "E": 1.8041124150158794e-15,
+          "P": 3.552713678800501e-15,
+          "S": 2.275957200481571e-15
+        }
+      ],
+      "Ap": [
+        {
+          "E": 1.887379141862766e-15,
+          "P": 1.942890293094024e-15,
+          "S": 2.220446049250313e-15
+        },
+        {
+          "E": 1.1657341758564144e-15,
+          "P": 4.6074255521944e-15,
+          "S": 1.3322676295501878e-15
+        }
+      ],
+      "B": [
+        {
+          "E": 5.551115123125783e-16,
+          "P": 6.661338147750939e-16,
+          "S": 5.551115123125783e-16
+        },
+        {
+          "E": 6.661338147750939e-16,
+          "P": 7.771561172376096e-16,
+          "S": 5.551115123125783e-16
+        }
+      ]
+    },
+    "changes": 0,
+    "disagree": 1338,
+    "lines": {
+      "A": {
+        "G": 3.0012526994876826e-06,
+        "P": -1.4488963999718187e-05,
+        "root": 0.8284039156802471,
+        "slope": 1.749021669920587e-05
+      },
+      "B": {
+        "G": -3.0490727762521986e-06,
+        "P": 3.345053105278892e-07,
+        "root": 0.09886141296245783,
+        "slope": -3.3835780867800877e-06
+      },
+      "H": {
+        "G": 3.0012526994876826e-06,
+        "P": 3.345053105278892e-07,
+        "root": -0.12543569440162394,
+        "slope": 2.6667473889597935e-06
+      }
+    },
+    "target": {
+      "sha256": "c38ddff99a2df5f931fa444cd90547d25902f9b2924b48971e1ad3e2eb8bb268",
+      "truth": {
+        "E": {
+          "max_abs": 5.551115123125783e-16,
+          "mean": 0.13284779487902962
+        },
+        "P": {
+          "max_abs": 6.106226635438361e-16,
+          "mean": 0.2542726191597919
+        },
+        "S": {
+          "max_abs": 6.106226635438361e-16,
+          "mean": 0.18659252897979056
+        }
+      },
+      "upstream": "e4dacd759cee9da8789afd38c31296dbf35da42a5cfa3ea74a70a3b32a35d0b4"
+    },
+    "verdict": "stop"
+  },
+  "sealed": {
+    "binding": {
+      "attrs": [
+        "S",
+        "E",
+        "P"
+      ],
+      "choices": "1c939daea5b9d9122ab35917d4645b84d9850d498821df4ae722e0344cef56b0",
+      "inputs": "ff9a0cc6b5c2b8b0d874ad4ddfe2ff59a5c237ada8715f0ff8cffcf8a63d033d",
+      "lock": "a661146f99a533422a1fd9456ae08442a56936fe95a36b1cd2b16895dd21d933",
+      "q": 2000,
+      "shape": [
+        40,
+        300,
+        2000
+      ],
+      "unit": 1
+    },
+    "done": {
+      "A": {
+        "chunks": "bdb1096e386ff43f34c16b9fdb5dc31584d9d108d523a5cb6f1db9cd783b812e",
+        "seconds": 41.12498299975414
+      },
+      "Ap": {
+        "chunks": "42840413e08eb60bd3d7eb6a457cfcfe844ae6b54b89ad06a3ba4522c3887eb9",
+        "seconds": 39.461614999803714
+      },
+      "B": {
+        "chunks": "4f4d985a26caea2bd29860360f60b4336c957faa6953f2cf8402e72b07ed0128",
+        "seconds": 30.85522189945914
+      }
+    },
+    "failed": {}
+  },
+  "tests": {
+    "passed": [
+      "test_brute",
+      "test_end_to_end",
+      "test_fallback_identical",
+      "test_floor_clip",
+      "test_population",
+      "test_reuse_and_isolation",
+      "test_thresholds"
+    ],
+    "scripts": {
+      "evaluate029.py": "f483d598c733c534927e42c88b3c97b3ce449ed2ce41cdf80db9aaf5b7296df8",
+      "freeze029.py": "ed0cad19eec704c81628f036f2c467674cac67f70dfc04bb770bea1d4eff17f3",
+      "metrics029.py": "56c64b878dc1b08b8077ff0c1fdf069ba84928552beee29018f49c0170bb866c",
+      "pilot029.py": "5cde2a5f60c2432ba7b0bf6b98318ec85af66c199302585c667f3e463519ac3f",
+      "predict029.py": "0a66e2dadc8f76bb5ab2d6ba738892b8c906daf1784019c4aec14564beac684d",
+      "summarize029.py": "34892e91773ab04c5daf32a886d0752edadcc7af76165f8f851b8cb6f499637f",
+      "test_shared029.py": "21af62a46cf68c8c28bea6ab21a6ed6c9e2fb4d1d5e1bf1f62e543fb3caa66e4"
+    }
+  }
+}
