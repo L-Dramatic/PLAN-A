@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-22 完成[第 039 轮](CODEX_NEXT.md)。[报告](reports/039/REPORT.md) · [主表](reports/039/summary.csv) · [预报与误差](reports/039/forecast.csv) · [分解](reports/039/risk.csv) · [逐重复清单](reports/039/REPORT.md#公开数据与复算) · [去块与去单元](reports/039/leave_one.csv) · [配对比较](reports/039/comparison.csv) · [核验](reports/039/checks.json)
+- 2026-12-22 完成[第 040 轮](CODEX_NEXT.md)。[报告](reports/040/REPORT.md) · [主表](reports/040/summary.csv) · [参考分解](reports/040/movement.csv) · [预测](reports/040/forecast.csv) · [MAE](reports/040/mae.csv) · [方法比较](reports/040/comparison.csv) · [公开矩表](reports/040/REPORT.md#公开数据与复算) · [核验](reports/040/checks.json)
+- **唯一主判确认。** CIFAR-10 / ResNet-9 / TRAK-10，64 行，原完整 Spearman LDS。参考排除候选的全部 64 行后，由两份增至三份时，随机 64 查询的 RMSE 下降 6.4654%，2,000 查询上升 45.3902%。三减二 ΔMSE 分别为 −97.9820 [−107.9190, −88.0450] 与 +34.7148 [30.1983, 39.2314]，单位 10⁻⁶。512 对中 402 对指定方向、0 对反向，47 对都受损、63 对都受益。32 次去块、两次去单元均未改判。
+- 三种参考点估计均在 192–256 变号，256 含零，384 明确为正。Hout 的查询组方差差七点 MAE 从旧斜率 5.4072 降至 0.3517，主线总差的曲率项未带来额外改善。Hout 同档 Ratio 对 Plug 为 9 胜、61 负、58 未分清。EK-FAC 全量方向未分清，QNLI 原分均受益。训练子集编号互斥仍是同库互补选行，未验证独立训练库。
+- 事前锁 `7974d614c2d12db361e211d758425fc7e2c94f3bdd371aba87913b87108c34ef`。039 的 131,072 个键全部核对，2,048 个新参考面板。65,536 行精简矩表和 24,576 行配对系数表，后者按任务书唯一键计数，副本已作差，详见报告。6 项测试、112 条端点、两次 22 文件导出和 757,374 项字段检查通过。先运行 `python -I -S -B tools/summarize040.py`。保留 runs/report039、runs/report040 与 runs/rebuild040。新增训练、归因重算、实验下载和付费均为零。已停止，未启动 041。
+
+## 第 039 轮
+
+- 2026-12-22 完成[第 039 轮](reports/039/TASK.md)。[报告](reports/039/REPORT.md) · [主表](reports/039/summary.csv) · [预报与误差](reports/039/forecast.csv) · [分解](reports/039/risk.csv) · [逐重复清单](reports/039/REPORT.md#公开数据与复算) · [去块与去单元](reports/039/leave_one.csv) · [配对比较](reports/039/comparison.csv) · [核验](reports/039/checks.json)
 - **唯一主判确认。** CIFAR-10 / ResNet-9 / TRAK-10，单元 24、25，64 行。128 份增加到 192 份时，Orig 的 RMSE 在随机 64 查询上下降 7.6112%，全部 2,000 查询上升 49.9597%。三减二 ΔMSE 分别为 −98.962743 [−108.153585, −89.771901] 和 +34.584181 [30.437116, 38.731246]，单位 10⁻⁶。仍有 42 和 55 次反例。32 次去块与两次去单元均未改判。
 - 事前预报根 214.19 与点估计的 192–256 变号网格一致，256 区间含零，明确负到明确正为 192–384，未确认精确阈值。七点预报 MAE 4.5273×10⁻⁶。小组内波动收益随查询增加而减弱，偏差平方代价仍在。Ratio 和 Plug 的三减二在全部网格均明确改善，Ratio 在部分同档比较输给简单方法。EK-FAC 的 Orig 全量方向不明，QNLI 复用单元 18、19，Orig 全网格受益。同库互斥参考仍有误差。
 - 锁 `075602cf351e51f09a352e1bc2c0e88f6f606527ba2ef930a6a86bced91550bd`。保留 runs/report039 与 runs/rebuild039，先执行 `python -I -S -B tools/summarize039.py` 复核。7 项测试、240 次作者评分对照、131,072 行重复表、两次 18 文件导出与 1,549,038 项公开字段核验通过。正式计算无失败，测试与汇总草稿修正见报告。训练、归因重算、下载与付费均为零。已停止，等待安排，未启动 040。
