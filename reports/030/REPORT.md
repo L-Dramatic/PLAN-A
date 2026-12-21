@@ -2,7 +2,7 @@
 
 **跨库预报优势证据不足。实测 250×2 更准。CIFAR 的目标反转和查询数反转都未复现，完整公式也未胜过两条简式。** 在 QNLI / BERT-base 的 2,000 个查询上，250×2（A）相对 100×5（B）的三对合并分差 RMSE 从 0.012750061 降至 0.008202479，降低 **35.6671%**。事前预报方向正确，对零变化通过，对忽略方法间协方差的预测未过 3SE 门槛。仅按子集数缩放五副本一阶风险的简式最接近实测变化，和完整公式的差异未过线。
 
-2026-12-21 · [任务书](../../CODEX_NEXT.md) · [事前预报](forecast.json) · [主表](summary.csv) · [逐重复](repeat.csv) · [比较](comparison.csv) · [共享与排序](pairing.csv) · [去一块](leave_one.csv) · [核验](checks.json)
+2026-12-21 · [任务书](TASK.md) · [事前预报](forecast.json) · [主表](summary.csv) · [逐重复](repeat.csv) · [比较](comparison.csv) · [共享与排序](pairing.csv) · [去一块](leave_one.csv) · [核验](checks.json)
 
 ## 主判与强对照
 

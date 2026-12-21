@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-21 完成[第 030 轮](CODEX_NEXT.md)。见[报告](reports/030/REPORT.md)、[预报](reports/030/forecast.json)、[主表](reports/030/summary.csv)、[逐重复](reports/030/repeat.csv)、[比较](reports/030/comparison.csv)、[配对](reports/030/pairing.csv)、[去块](reports/030/leave_one.csv)和[核验](reports/030/checks.json)。
+- 2026-12-21 完成[第 031 轮](CODEX_NEXT.md)。[报告](reports/031/REPORT.md) · [预报](reports/031/forecast.json) · [主表](reports/031/summary.csv) · [逐重复](reports/031/repeat.csv) · [比较](reports/031/comparison.csv) · [去块](reports/031/leave_one.csv) · [旧表诊断](reports/031/history.json) · [核验](reports/031/checks.json)
+- **CIFAR 单元 0 的 TRAK-10 仅方差翻转，主判通过。** 500 份读出，A=250×2，B=100×5。A−B 方差差从独立有放回 W 的 +8.336533 降到平衡重复模式 L 的 −1.925276，单位均为 10⁻⁶。J 预报 +10.634978，实测 +10.261809，优于零预报。64 次去块没有改判。
+- L 下 A 的偏差平方仍多 6.461003×10⁻⁶，MSE 多 4.535726×10⁻⁶。W、L、位置内无放回修正 N 的全查询 TRAK 总误差均在 CIFAR 选 B、QNLI 选 A。CIFAR 的目标和查询数反转都保留，QNLI 都没有。N0 复用 N 的观测，未修正时 CIFAR 误差大增，QNLI 的 B 档反而改善。L 的风险不能替代 W。
+- 8 组合成验收、7 文件双导出、1,384,805 项公开复算通过。执行 `python -I -S -B tools/summarize031.py` 复核。保留 runs/report031、runs/rebuild031 和旧锁。新增训练、归因重算、下载与付费均为零。020、024、029 仍为 stop，027、030 仍证据不足。按要求停止，未启动 032。
+
+## 第 030 轮
+
+- 2026-12-21 完成[第 030 轮](reports/030/TASK.md)。见[报告](reports/030/REPORT.md)、[预报](reports/030/forecast.json)、[主表](reports/030/summary.csv)、[逐重复](reports/030/repeat.csv)、[比较](reports/030/comparison.csv)、[配对](reports/030/pairing.csv)、[去块](reports/030/leave_one.csv)和[核验](reports/030/checks.json)。
 - **跨库预报优势证据不足。** QNLI / BERT-base，G(2000) 的 A−B MSE 变化预报 −88.103183×10⁻⁶，实测 −95.283379×10⁻⁶。方向与零变化两项过线，对忽略协方差的 h1 未过线。也未胜过 h_short 或 h_scale，后者点估计最接近实测。64 次同步去块均未改判。
 - 同样 500 份读出，A（250×2）比 B（100×5）合并分差 RMSE 低 35.6671%。G 与 TRAK-5 均分在 k=100、2000 均由理论和实测支持 A，CIFAR 两种反转均未复现。排名没有区分度。029 错配诊断仅作事后复核。020、024、029 仍为 stop，027 仍证据不足。
 - 仅补齐 QNLI 的 EK-FAC 与 TracIn 公开缓存，训练、归因重算和付费均为零。6 组合成验收、双导出、298,713 项复算通过。执行 `python -I -S -B tools/summarize030.py` 复核。保留 runs/report030、runs/rebuild030 和旧锁。已停止，未启动 031。

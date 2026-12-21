@@ -1,0 +1,434 @@
+{
+  "audits": {
+    "cifar10_A": {
+      "max_abs": 6.994405055138486e-15,
+      "n": 48000
+    },
+    "cifar10_B": {
+      "max_abs": 1.887379141862766e-15,
+      "n": 48000
+    },
+    "qnli_A": {
+      "max_abs": 1.6653345369377348e-15,
+      "n": 48000
+    },
+    "qnli_B": {
+      "max_abs": 9.992007221626409e-16,
+      "n": 48000
+    }
+  },
+  "evaluation": {
+    "cpu": 33.5,
+    "peak_bytes": 851387674,
+    "seconds": 34.04976409999654
+  },
+  "files": {
+    "comparison.csv": "11f5de80ba1fca2b412b1a885b7e221131fe4464f2e05ba778a19c5e497e75b7",
+    "forecast.json": "b22acab4fd2ad58bcebecd4ddd912a46c691c6f10d1544fdd627c5011fefd382",
+    "history.json": "bfc08f08d23985609de0a25d9be70e3ec8e0bfdd3326fe105091ef6530d60526",
+    "leave_one.csv": "dbde36be0ae637441d4e220b577dcfb7fa3f71cab9f610d9c42a9bf77d46fcd1",
+    "repeat.csv": "1b04b46c88acc92661ad95bb319194a2f68a272e8e3621f6478a22cc0ccf23ea",
+    "summary.csv": "f399118fdf2c0ce3d50f53750c8b5be31c115a61243e928b19bb8e5cf604b209"
+  },
+  "frozen": {
+    "budget": {
+      "B": 2048,
+      "Q": 2000,
+      "attribution": 0,
+      "chunk": 32,
+      "config": {
+        "A": [
+          250,
+          2
+        ],
+        "B": [
+          100,
+          5
+        ]
+      },
+      "downloads": 0,
+      "draws": 24576,
+      "paid": 0,
+      "reads": 500,
+      "training": 0
+    },
+    "code": "3cccdeab679bbcd5597ddecfb5be3ec04904e1c7",
+    "data": "8aabc7644540c272f5c10d88df608de6774a0657",
+    "dependencies": {
+      "freeze029.py": "ed0cad19eec704c81628f036f2c467674cac67f70dfc04bb770bea1d4eff17f3"
+    },
+    "environment": {
+      "device": "CPU",
+      "numpy": "2.3.5",
+      "python": "3.13.4",
+      "scipy": "1.16.3",
+      "system": "Windows",
+      "threads": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "failure": "missing or invalid affected data incomplete. no deletion, redraw or substitution",
+    "forecast": "section 4. full bank Pearson, W to L variance via beta squared times Var(D) change vs zero. no N/N0 forecast",
+    "history": {
+      "reports/028/forecast.json": "24d9d72ed48dc24315171dbfbb3eabd90f13e1acf92101523097a4150c84f5a9",
+      "reports/028/repeat.csv": "0c3d5987b151d63090ba120afed8cc7a68df001c7f020a205cdfef4a7c4993a4",
+      "reports/029/repeat.csv": "7e0f33f30d6d032a6591708f3bd515b8d61849a25b38d96e5f8c1d6d90e6fd5a",
+      "reports/030/TASK.md": "9ff47f4f640f7f18666b47519c823551a320e284b8adf92a462a5a1ec739b402",
+      "reports/030/checks.json": "8e5071d4a41cc37ee08783dbff5cf4380ae48d873a1f2b2b0a6fa60b2103d952",
+      "reports/030/forecast.json": "c2bbddc0d02908b4b2827a82f1ce3aee641f5c1bf7144566161e74afbb6ef424",
+      "reports/030/repeat.csv": "21688de28a4522a1f59e90df72a79ce95001a7123d4ea81a77f3d7bc01e6ddd5",
+      "tools/forecast030.py": "62775ed0d85bf224fae884b1decc0cebc14a1fc484654bda938d754beef7b2a8",
+      "tools/freeze028.py": "d40641690b0477e04f50a3f216119bdb7843782420702acc0429225aa3fdf5b5",
+      "tools/freeze030.py": "877005a6f83ae9090677aa0b89c3e3c7e400dd0eb19c569b6c5d17d048a51d7b",
+      "tools/predict030.py": "a387acf9bfa78e2ed506426220396d97ab8e11d8b51ab03d594c0f1918042975"
+    },
+    "inputs": {
+      "cifar10": {
+        "dimensions": [
+          40,
+          300,
+          2000
+        ],
+        "files": {
+          "report015/cifar10/pool.npz": "28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1",
+          "report015/cifar10/pool_tda_ekfac.npz": "596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3",
+          "report016/pool_tda_trak10.npz": "f7ad32146e22b06c07af39d33944c6dc2e15ac3c5fd3754920cf5296943dd49c",
+          "report017/pool_tda_source_L3.npz": "eda5c100d21479c53153e96a52626a11e319b03822013dc6823e13b0e8eff9b2"
+        },
+        "methods": [
+          "S",
+          "E",
+          "P"
+        ],
+        "plan": "ea3492d3cea7a31e870bae5086655ee5a86769b0fc7ea397cc40687db370229f",
+        "source": {
+          "banks-manifest.json": "9f658c27a202ce8ee4628ce3de186cdcb1ef2193cd9698d982a690e10e9fc34c",
+          "docs/hf-dataset-card.md": "de06acdea12c5eb48c20654e33c6f63bebe270c334f7bd0810496fd6b71a4cc1",
+          "paper/plotdata/fig2.json": "b1db508db29dd10253ce697e343e4e8d92e065891c9eb8c3c5392e80361ecc85"
+        },
+        "stamp": {
+          "M": 300,
+          "Q": 2000,
+          "R": 40,
+          "alpha": 0.5,
+          "code_version": "corrected-lds-0.1.0",
+          "dataset": "cifar10",
+          "n": 50000,
+          "query_hash": "72eeeba5111be6e3",
+          "train_hash": "0c79d6744e51f344"
+        },
+        "unit": 0
+      },
+      "qnli": {
+        "dimensions": [
+          20,
+          400,
+          2000
+        ],
+        "files": {
+          "report023/qnli/pool.npz": "28af92131ebbbe4f6de719785944b018ef009e56266f849c730cd49e8fb96502",
+          "report023/qnli/pool_tda_trak5.npz": "94bd4d098131d29f3fb472bc567bd05de21ab1047cfa0e4c906a879c11cd81dd",
+          "report030/qnli/pool_tda_ekfac.npz": "b071423edf9c06bf62099d69126af1e75092c9a19511b2341c18497a0b8f3161",
+          "report030/qnli/pool_tda_tracin.npz": "adf89927909b119cd92e6ad25eb36ae024a44c0c3b2f99a69415b4a6dd1d3fd3"
+        },
+        "methods": [
+          "E",
+          "Tn",
+          "P"
+        ],
+        "plan": "8cd1a7da258e64fb844f456f1c9288b0b79b5f77864fee85d9c00b9ef373fad0",
+        "source": {
+          "banks-manifest.json": "9f658c27a202ce8ee4628ce3de186cdcb1ef2193cd9698d982a690e10e9fc34c",
+          "docs/hf-dataset-card.md": "de06acdea12c5eb48c20654e33c6f63bebe270c334f7bd0810496fd6b71a4cc1",
+          "paper/plotdata/fig2.json": "b1db508db29dd10253ce697e343e4e8d92e065891c9eb8c3c5392e80361ecc85"
+        },
+        "stamp": {
+          "M": 400,
+          "Q": 2000,
+          "R": 20,
+          "alpha": 0.5,
+          "code_version": "corrected-lds-7a1a04f",
+          "dataset": "qnli",
+          "n": 50000,
+          "query_hash": "c6a11dfc0feaeb7f",
+          "train_hash": "1615f1b2274e6f81"
+        },
+        "unit": 0
+      }
+    },
+    "prior": "028-030 results and retrospective regressions known. 031 plan hashes known. no new scores seen",
+    "rule": "CIFAR P k2000. variance A-B W lower>0 and L upper<0 retain; W upper<0 or L lower>0 stop; else insufficient. missing incomplete. +/-3 synchronized jackknife SE, 64 omissions",
+    "sampling": "task section 3. W independent, L balanced, N distinct per position, N0 same N statistics. shared indices and methods; c=1/r except N subtract 1/R",
+    "scripts": {
+      "evaluate031.py": "bd161ed5836411227e03aafa450a1e54c5e64de4ea0d5f65f7d18f6e09be6fa2",
+      "forecast031.py": "2726f16f05643d4d203240d38b9e7e060f932cbdcb341cd5b3eee4d46e1dbc55",
+      "freeze031.py": "5dee67c67cb97fd8e8c7291093d6e5d334fbbcc9dc7f70af1b6dbfc5712754fe",
+      "history031.py": "7fe447325267cee53df046a7f09f9660d8e5e437cda9ba666a0b76041f59116c",
+      "metrics031.py": "d4f8f24d71b95d18937fff97c8d1f7cfc0c766e2dfb4f2fb4c0073c26ecb0e3c",
+      "predict031.py": "fa832bab70a760f8fd26c6df1b310674ecbc81cfa44dd1a85f966a70226e3f3e",
+      "test_shared031.py": "4d18ab4def35b16fe3cabbd3eb560c70f1660bbe3552fe1b87b6f38f44dc2329"
+    },
+    "secondary": "J and forecast vs zero, slope, MSE and variance contrasts, P/G k100, QNLI. No rescue",
+    "task": "789239235006985bf8a87fe50f9f02237460f44b9a1667cc249587cba97ca228",
+    "tests": "97bb9d40e262e00ff1f49a7244bd6644f74f4e54b6d8b35bb9f691cf04866bed"
+  },
+  "inputs": {
+    "cifar10": {
+      "bank": "cifar10",
+      "dtype": "float64",
+      "finite": true,
+      "lock": "64043aff5fcb1f8104176fa50712bff087123f69781b50f49e7694b2d9f1e83a",
+      "matched": true,
+      "nested": true,
+      "subset_sha16": "5a80022843ba3099",
+      "units": {
+        "E": [
+          "ekfac",
+          "single-member",
+          1,
+          30
+        ],
+        "P": [
+          "trak10",
+          "separated-avg-eq15",
+          10,
+          50
+        ],
+        "S": [
+          "source_L3",
+          "single-trajectory",
+          1,
+          30
+        ]
+      }
+    },
+    "qnli": {
+      "bank": "qnli",
+      "dtype": "float64",
+      "finite": true,
+      "lock": "64043aff5fcb1f8104176fa50712bff087123f69781b50f49e7694b2d9f1e83a",
+      "matched": true,
+      "nested": true,
+      "subset_sha16": "e1af8c170d91a981",
+      "units": {
+        "E": [
+          "ekfac",
+          "single-member",
+          1,
+          20
+        ],
+        "P": [
+          "trak5",
+          "separated-avg-eq15",
+          5,
+          20
+        ],
+        "Tn": [
+          "tracin",
+          "single-trajectory",
+          1,
+          20
+        ]
+      }
+    }
+  },
+  "lock_sha256": "64043aff5fcb1f8104176fa50712bff087123f69781b50f49e7694b2d9f1e83a",
+  "results": {
+    "cifar10": {
+      "changes": 0,
+      "gate": {
+        "J": {
+          "lower": 8.459929928717233e-06,
+          "max_b": 1422,
+          "maximum": 0.00028231565249738874,
+          "mean": 1.0261809282910367e-05,
+          "min_b": 1765,
+          "minimum": -8.938185305912727e-05,
+          "n": 2048,
+          "negative": 751,
+          "positive": 1297,
+          "se": 6.00626451397711e-07,
+          "sign": "positive",
+          "ties": 0,
+          "upper": 1.20636886371035e-05
+        },
+        "L": {
+          "lower": -2.7520422416512166e-06,
+          "max_b": 1662,
+          "maximum": 6.209867884026609e-05,
+          "mean": -1.9252764559708724e-06,
+          "min_b": 1294,
+          "minimum": -8.122448359216578e-05,
+          "n": 2048,
+          "negative": 1111,
+          "positive": 937,
+          "se": 2.755885952267814e-07,
+          "sign": "negative",
+          "ties": 0,
+          "upper": -1.0985106702905282e-06
+        },
+        "W": {
+          "lower": 6.401617422908236e-06,
+          "max_b": 1422,
+          "maximum": 0.00028068964309401926,
+          "mean": 8.336532826939494e-06,
+          "min_b": 1765,
+          "minimum": -0.00010848503251170772,
+          "n": 2048,
+          "negative": 824,
+          "positive": 1224,
+          "se": 6.449718013437526e-07,
+          "sign": "positive",
+          "ties": 0,
+          "upper": 1.0271448230970753e-05
+        },
+        "loss": {
+          "lower": -1.4349136999110092e-10,
+          "max_b": 1765,
+          "maximum": 2.0142508768178258e-09,
+          "mean": -1.0516547472566345e-10,
+          "min_b": 1422,
+          "minimum": -5.89173885286775e-09,
+          "n": 2048,
+          "negative": 979,
+          "positive": 1069,
+          "se": 1.2775298421812488e-11,
+          "sign": "negative",
+          "ties": 0,
+          "upper": -6.683957946022598e-11
+        }
+      },
+      "primary": true,
+      "verdict": "retain"
+    },
+    "qnli": {
+      "changes": 0,
+      "gate": {
+        "J": {
+          "lower": 1.730102699346798e-07,
+          "max_b": 1353,
+          "maximum": 1.9914340545458426e-05,
+          "mean": 3.8108322574093537e-07,
+          "min_b": 1784,
+          "minimum": -1.5203517265418866e-05,
+          "n": 2048,
+          "negative": 932,
+          "positive": 1116,
+          "se": 6.935765193541853e-08,
+          "sign": "positive",
+          "ties": 0,
+          "upper": 5.891561815471909e-07
+        },
+        "L": {
+          "lower": -4.84991976853271e-06,
+          "max_b": 1297,
+          "maximum": 2.3516282716449694e-05,
+          "mean": -4.166935291798683e-06,
+          "min_b": 1255,
+          "minimum": -8.879487235813505e-05,
+          "n": 2048,
+          "negative": 1335,
+          "positive": 713,
+          "se": 2.2766149224467553e-07,
+          "sign": "negative",
+          "ties": 0,
+          "upper": -3.483950815064656e-06
+        },
+        "W": {
+          "lower": -4.468951589689628e-06,
+          "max_b": 1353,
+          "maximum": 3.476544434798218e-05,
+          "mean": -3.7858520660577473e-06,
+          "min_b": 1255,
+          "minimum": -8.746328746026735e-05,
+          "n": 2048,
+          "negative": 1286,
+          "positive": 762,
+          "se": 2.2769984121062714e-07,
+          "sign": "negative",
+          "ties": 0,
+          "upper": -3.102752542425866e-06
+        },
+        "loss": {
+          "lower": -2.501482513022204e-13,
+          "max_b": 1784,
+          "maximum": 8.52354681250868e-12,
+          "mean": -1.3455232820532378e-13,
+          "min_b": 1353,
+          "minimum": -1.0986346604941743e-11,
+          "n": 2048,
+          "negative": 1043,
+          "positive": 1005,
+          "se": 3.853197436563219e-14,
+          "sign": "negative",
+          "ties": 0,
+          "upper": -1.8956405108427214e-14
+        }
+      },
+      "primary": false,
+      "verdict": "stop"
+    }
+  },
+  "score_seal": {
+    "done": {
+      "cifar10": {
+        "A": {
+          "digest": "b57cc65446c5f67aa62c3ba21bd299735f94815eac702fc139900c26423d8e61",
+          "seconds": 97.4505677993875
+        },
+        "B": {
+          "digest": "2538299fb9ef9e33492e4658404f7648a9176c68926fa3d682879752ffcd2966",
+          "seconds": 70.03482410078868
+        }
+      },
+      "qnli": {
+        "A": {
+          "digest": "353b560dacf3ac690b9c592a04e344864df39602f59266c0faaccb8df20f6040",
+          "seconds": 95.7958021000959
+        },
+        "B": {
+          "digest": "3059e83e62d7cd3958e2766c9182f7dde9220981252b31606e662715f092c35f",
+          "seconds": 74.35944360028952
+        }
+      }
+    },
+    "failed": {},
+    "pin": {
+      "forecast": "b22acab4fd2ad58bcebecd4ddd912a46c691c6f10d1544fdd627c5011fefd382",
+      "inputs": {
+        "cifar10": "57c875d45a46764b2561af43dd601a3ecd9f6d098c5e34adcc963ba1139f3721",
+        "qnli": "d7f6fb366489468be11ed15c045c28747e186644f7a5b0497c51e2361f954ae5"
+      },
+      "lock": "64043aff5fcb1f8104176fa50712bff087123f69781b50f49e7694b2d9f1e83a"
+    }
+  },
+  "score_sha256": "a2fce60db1df82f39c29c6434f58feb99eebccd51b761dfdf5e42df6cc6e43c0",
+  "scoring": {
+    "cpu": 347.65625,
+    "peak_bytes": 785353382,
+    "seconds": 353.2370362000074
+  },
+  "tests": {
+    "passed": [
+      "test_damage",
+      "test_exact_D",
+      "test_exhaustive",
+      "test_finite",
+      "test_gate",
+      "test_isolation",
+      "test_patterns",
+      "test_signs"
+    ],
+    "scripts": {
+      "evaluate031.py": "bd161ed5836411227e03aafa450a1e54c5e64de4ea0d5f65f7d18f6e09be6fa2",
+      "forecast031.py": "2726f16f05643d4d203240d38b9e7e060f932cbdcb341cd5b3eee4d46e1dbc55",
+      "freeze031.py": "5dee67c67cb97fd8e8c7291093d6e5d334fbbcc9dc7f70af1b6dbfc5712754fe",
+      "history031.py": "7fe447325267cee53df046a7f09f9660d8e5e437cda9ba666a0b76041f59116c",
+      "metrics031.py": "d4f8f24d71b95d18937fff97c8d1f7cfc0c766e2dfb4f2fb4c0073c26ecb0e3c",
+      "predict031.py": "fa832bab70a760f8fd26c6df1b310674ecbc81cfa44dd1a85f966a70226e3f3e",
+      "test_shared031.py": "4d18ab4def35b16fe3cabbd3eb560c70f1660bbe3552fe1b87b6f38f44dc2329"
+    }
+  }
+}

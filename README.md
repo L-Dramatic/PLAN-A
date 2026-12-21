@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 031 轮 平衡重复模式后，CIFAR 的 TRAK 仅方差翻转](reports/031/REPORT.md) · [预报](reports/031/forecast.json) · [主表](reports/031/summary.csv) · [逐重复](reports/031/repeat.csv) · [比较](reports/031/comparison.csv) · [去块](reports/031/leave_one.csv) · [旧表诊断](reports/031/history.json) · [核验](reports/031/checks.json)
 - [第 030 轮 预算分配预报迁移到 QNLI](reports/030/REPORT.md) · [封存预报](reports/030/forecast.json) · [主表](reports/030/summary.csv) · [逐重复](reports/030/repeat.csv) · [比较](reports/030/comparison.csv) · [配对](reports/030/pairing.csv) · [去块](reports/030/leave_one.csv) · [核验](reports/030/checks.json)
 - [第 029 轮 先试跑再分配是否值得](reports/029/REPORT.md) · [主表](reports/029/summary.csv) · [试跑](reports/029/pilot.csv) · [逐重复](reports/029/repeat.csv) · [配对比较](reports/029/comparison.csv) · [去一块](reports/029/leave_one.csv) · [核验](reports/029/checks.json)
 - [第 028 轮 500 份读出怎样分配](reports/028/REPORT.md) · [事前预报](reports/028/forecast.json) · [主表](reports/028/summary.csv) · [逐重复](reports/028/repeat.csv) · [配对比较](reports/028/comparison.csv) · [共享诊断](reports/028/pairing.csv) · [去一块](reports/028/leave_one.csv) · [核验](reports/028/checks.json)
