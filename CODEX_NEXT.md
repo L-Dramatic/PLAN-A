@@ -1,63 +1,80 @@
-# PLAN-A 第 040 轮 · 不让评测和参考共用训练子集，反转还在吗？
+# PLAN-A 第 041 轮 · 同样追加 32 份训练读出，扩展子集还是增加副本？
 
-给本地 Codex。只执行 040，完成后停止。原仓库、原授权、仅本地 CPU。复用 039 同一批候选分数和同一组查询，新增训练、重算归因、实验数据下载、付费均为零。不得读取 MNIST、201 个留出目标、GPT-2 或别的实验库。旧轮的锁、数据和结论保留。本文件是任务设计，未执行。
+给本地 Codex。只执行 041，完成或记录阻塞后停止。复用已有 CIFAR-10 和 QNLI 训练输出及归因缓存。单机 CPU，新增训练、归因重算、下载、付费均为零。不得触碰 MNIST、201 个留出目标、GPT-2 或其他库。此文件是事前计划。
 
-## 1. 本轮要消除的疑点
+## 1. 要解决的研究问题
 
-[039 报告](https://github.com/L-Dramatic/PLAN-A/blob/23e5971f19c7446bc78f1da978d45941d22c7778/reports/039/REPORT.md)表明，CIFAR-10 / ResNet-9 / TRAK-10，固定 64 个训练子集，副本数从 2 变 3，原论文完整 Spearman LDS 的 RMSE 对随机 64 个目标的组内参考下降 7.6112%，对全部 2,000 个目标的参考上升 49.9597%。两档各用 128、192 份训练读出，均复用前两份。原参考 H0 与候选用不同物理训练读出，但同一个训练子集的不同训练副本可能同时出现在两边。比较的是给定经验库下对有限参考的均方误差。不能表述成普遍训练规律、独立模型训练次数或已知真值。
+[040 实验提交](https://github.com/L-Dramatic/PLAN-A/commit/2010b23090cab5adbb77c6f5233255c72a1db0a8)中，参考剔除候选训练子集后，CIFAR-10 / ResNet-9 / TRAK-10 的完整 Spearman LDS 仍存在反转。固定 64 个子集，将两份增至三份，64 个目标的 RMSE 下降 6.4654%，2,000 个目标的 RMSE 上升 45.3902%。这回答了多一次训练是否有帮助。实践中研究者还需要知道，同样一笔追加预算花在哪里。
 
-**唯一主判**　只换参考为 Hout，删除参考中候选使用的全部 64 个训练子集，不改候选。原式在 64 个目标上仍受益、在 2,000 个目标上仍受损吗？
+### 唯一主判
 
-这是一项同库、预先规定的参考敏感性检验。训练子集编号互斥仍可能共享底层样本、任务、查询和归因源。Hout 与候选由互补抽样形成，并非独立抽样。Hout 也是带噪声的参考。单独设同尺寸随机参考 Hrand 观察减少行数的影响，禁止看完后换主判。
+固定 CIFAR-10 / ResNet-9 / TRAK-10，原论文完整评分 Orig，互斥参考 Hout。起点为 32 个子集各两份。我们预测，在 64 个和全部 2,000 个评价目标这两个端点，策略 A 的风险均低于同预算策略 B。
 
-以下均为次要问题，分别作答。
+| 代号 | 配置 | 已用读出 | 相对起点的行动 |
+|---|---|---:|---|
+| O | 32×2 | 64 | 沿用原有两份 |
+| A | 48×2 | 96 | 新增 16 个子集，每个取两份 |
+| B | 32×3 | 96 | 在已有 32 个子集各增加一份 |
+| C | 48×3 | 144 | 只做新行数的理论检验 |
+| F | 64×3 | 192 | 只做固定组合与历史的对照 |
 
-1. 同一组候选对 H0、Hrand、Hout 的风险差移动，能否用参考均值和相关性的改变解释？
-2. 从完整评分的非线性表达式，能否在不拟合小组结果的条件下，更准确地预测第三份读出减少了多少查询抽样方差？只对 Orig 做这一项。先封存全量预测，再算新参考的小组误差。
-3. Ratio 和更简单的 Plug 带来的效果能否保留？须分开报告同一种规则增加副本的效果和同一预算更换规则的效果。任何次要结果不影响主判。
+A、B 追加的都是 32 份，且与起点完全复用同一批 64 份。比较的预算是训练读出数，尚未计入新子集构建开销、归因计算及不等单次训练成本。任何关于实际耗时与金钱节省的结论均不在本轮内。不能把 O、C、F 放进 96 份的同预算比较。
 
-## 2. 为什么选这个实验
+**先把三件事分开。** A 能否胜 B 是主判。B 是否比不追加更差，以及 A 能否改善起点，是预设次要对比。新行数 m=48 的曲线预测是独立次要检验。即使 A 在两端都获胜，也不能声称应该按目标数切换 A、B。若完整指标和校准规则给出不同选择，必须分别报告。
 
-以下是 **看完 039 后的探索**。不改 039 判定，不算 040 的未见证据。先运行附录 A 复算。
+### 预设的更强次要预测
 
-- 按 039 每次模拟 b 的两单元、各自查询组的平均平方损失差，512 对中有 415 对在 64 个目标受益、全量受损，反向 0 对，两端都受益 55 对，两端都受损 42 对。它们是模拟配对，非独立训练库。
-- 对同一 b、归因单元 u、目标数 k，记误差 e=S−H。在 k<Q 时有 J=64 个独立生成的随机排列，排列之间允许抽到相同查询。令 Vq=J/(J−1)·[mean_j(e²)−mean_j(e)²]，C=mean_j(e²)−Vq。k=Q 时 Vq=0，C=e²。这样 Vq 无偏估计给定 b,u 的查询组方差，C 无偏估计条件均值的平方。C 可因抽样为负，不能截零，也不能把它直接叫作总体偏差平方。逐项三减二，再对单元、b 平均。
-- 在 039 主线上，八档 ΔC 在 +33.344 到 +34.584，ΔVq 从 −132.963 变为 0，单位 10⁻⁶。Ratio 的 ΔC 在 −6.287 到 −5.017。Orig 的 ΔVq/(1/k−1/Q) 在七个非全量点约为 −0.008932 至 −0.008694，038 的旧近似为 −0.00765449。旧预报低估小组方差收益。逐点看，Δ(k)−Δ(Q) 与旧斜率预测的差在七档都为负且各自的 ±3 MCSE 区间不含零，七个点高度相关。
-- 旧预报在原 16 条曲线的 112 个非全量点与点估计同号，普通秩近似 111 个。两者在 108 个方向明确的点都同号。七档等权 MAE 再对曲线等权为 5.6543 与 6.9910（×10⁻⁶）。主预报 14/16 条 MAE 更小。应研究量级误差，不能把 112 格当作 112 个独立试验。
-- 对左减右的风险差 Δ，所有组参考统一平移 δ 后，Δ′=Δ−2δ·mean(S左−S右)。主线 64 与 2,000 的点估计变号所需 δ 约 −0.0122294、+0.0042523，192、256 仅需 −0.0009820、+0.0004970。这个压力测试不说明参考实际存在偏移。点估计原先在 192 至 256 间变号，256 的区间含零，不能宣称精确定位到 214。
-- 039 两种校准各自的三减二在 64/64 格明确改善。128 个同档 Ratio 对 Plug 的比较中，Ratio 明确胜 11、负 61、未分清 56。11 次胜利都来自 CIFAR P，其中 32 行 2 次，64 行 9 次。不可只拿最好的主点当通用收益，也不可由此推导 Plug 在每个条件都更好。
+- k=64 预计风险 A < B < O。小组上加副本有帮助，扩展子集的收益更高。
+- k=2000 预计 A < O < B。全量时增加副本可能得不偿失，扩展子集仍有帮助。
+- 与新 m=48 关联的 C−A（三减二），在 64 个目标为负，在 2,000 个目标为正。来自 040 的事前预测根为 195.48，点估计预期在 192 至 224 之间变号。192 的预报很接近零，慎言精确位置。
+- 无论主次，遇到反例和区间跨零都保留。不要根据任何实际新结果重新挑选比较对象、分档、单位、种子或阈值。
 
-## 3. 先核对旧任务和输入
+## 2. 040 的事后复核与选题取舍
 
-查 git status、分支、远端与断点，读 AGENTS.md、HANDOFF.md、根任务、039 报告。实验提交 `23e5971f19c7446bc78f1da978d45941d22c7778`。其后 `12aaeffdfb31f5de92860883c0db71bac7062347`、`89dfd95fc040561de6bbce0f011e89e0f1f13d74` 是脱敏对话同步。保留后续用户修改。按实验提交中 CODEX_NEXT.md 的 Git 原字节归档 `reports/039/TASK.md`，已有则核对。以本文原文为根 CODEX_NEXT.md，维护旧链接。039 的 REPORT.md 需改归档链接时先核原字节，在 040 清单记录链接修改。若 040 已完成，核验收据不重跑。只复用读出，不向旧 runs 追加或修复。
+以下是研究设计所用的历史观察，已看过数据，不得归入新验证。先运行附录 A。
 
-| 039 锚点文件 | SHA-256 |
+1. 在 040 的 512 次主配置配对中，H0、Hrand、Hout 各有 415、412、402 次出现 64 受益而全量受损，三参考的交集有 389 次。H0 的 415 次里 395 次换 Hout 后仍成立。三参考共享候选、查询、库，不能拼成 1,536 次试验。
+2. Hout 主线预测查询组方差差的七档 MAE，旧斜率 5.4072、候选梯度 1.3789、加候选与参考协方差 0.3517，单位 10⁻⁶。三参考全部 24 条曲线中新方差公式都优于旧斜率。但总风险差 MAE 用候选项 0.7701、加协方差 1.1625、加曲率 1.1819，最复杂的公式未必最准。040 使用当轮全量信息。041 的预报只允许用历史信息。
+3. 040 三参考下均出现同一描述性结构。在两个库的 TRAK 上，两档 m 与两档 r 共 8 条 Ratio−Plug 风险差曲线点估计都从 k=64 的正值到全量的负值。EK-FAC 与 TracIn 的另 8 条曲线八档都为正。Hout 的 TRAK 仅 3 条曲线两端都方向明确。与数据集、归因分数尺度、方法等因素可能混杂，不能声称 TRAK 必有此效应。
+4. 040 CIFAR P 64×3 的 Hout 同组评分令 R=Ratio，P=Plug，G=E[(R−P)²]。权重 w 表示两个规则的最终分数作凸组合。精确恒等式为
+~~~text
+MSE(w) = MSE(P) + w [MSE(R)−MSE(P)] − w(1−w) G
+~~~
+   对八个 k 的 MSE 等权，在同批数据上逐 k 偷看哪条纯规则更优再选择，得到 184.15383，而简单半半平均为 183.30119，单位 10⁻⁶。每个 k 可单独选最优连续权重时，相对最佳固定权重的合并 RMSE 也只低约 0.158%。因此只补固定半半平均作为强基线，不投入搜权重。那一结果为事后诊断，不保证新数据同向。
+
+## 3. 版本、权限和旧实验
+
+先查 git status、分支、远端、断点，读 AGENTS.md、HANDOFF.md、根任务与 040 报告。实验提交 `2010b23090cab5adbb77c6f5233255c72a1db0a8`。后续 `8fe4894`、`a69c977`、`d9a6880` 为对话同步。保留用户及后续改动。只操作本项目。若已完成先验收，不重跑。使用旧提交中 CODEX_NEXT.md 的 Git 原字节归档 `reports/040/TASK.md`，已有则比较。将本文原文作为根任务 CODEX_NEXT.md，维护链接。旧报告如需改归档链接，先验原摘要并留原始提交验证入口，不能修改历史结果和锁。
+
+| 040 锚点文件 | SHA-256 |
 |---|---|
-| `CODEX_NEXT.md` | `77d3769e687d9c7ffaa66ce50cdf1e8863b6bc6fd660e3d5a1fa3d96343742ef` |
-| `reports/039/REPORT.md` | `68378d89bb80134d872b8817f4fd3082882c7d4dd8760470eaf064303c4f4aa8` |
-| `reports/039/checks.json` | `67a17f2e9345472acc43f0be3c9d938bcf72fb4f2f66feb2561ac0ab25d69fcb` |
-| `reports/039/summary.csv` | `5167d019716cf7f4e97f8e63f7a6a3c249835ae2a645e3662eec5901963d8b3f` |
-| `reports/039/forecast.csv` | `bb4b37e2e0bb63ef7819c28ec8c54a82d85bc2311559a6b3475088d1fbb18374` |
-| `reports/039/components.csv` | `1132a793a17f629a09910cf5b44be8a84c291cab1f27272de3acd83811e7145f` |
-| `reports/039/reference.csv` | `6dfc43389f18d46e4b8102dc90c8bbb2907bc475b8912e1fb36b726ca2435e56` |
-| `reports/039/repeat_cifar10_E.csv` | `e5f0e0a809f37de7140f4b88bea38fd4b0c8677a9319b1cb0b0c68e0172020ce` |
+| `CODEX_NEXT.md` | `7ca002fc00322048a3d65bba74eb531349967549e6722b9e3c65a0af5bb80561` |
+| `reports/040/REPORT.md` | `94403ff7517ebdf2d6ecc67b6d452d18a76507b9b8f510d11521f839ef0ef3a0` |
+| `reports/040/checks.json` | `5d5a46dbe98ec63d978a109bd51dce0400a801cad10543cb0a63d21cfd5ad2d2` |
+| `reports/040/summary.csv` | `4ff160621c3f4be78ba9fa145b57385f9d7ee830e574ca373a9e1b5491ae4c38` |
+| `reports/040/forecast.csv` | `d37667b12dcd66ca21dc1d47acc60cf29d4dc5ed57a577adb5bd8cdd47dabdbf` |
+| `reports/040/mae.csv` | `23b179586f4dff217c21d57f48957cf95549a151e7ec0da0d768c44cf13b6d86` |
+| `reports/040/comparison.csv` | `c246770ca7c6716f2754d00e5ba119c4f383f8b839856b1bf8374cf4468aa29e` |
+| `reports/040/coefficients.csv` | `ad55e0d12535b95f09047cfe9befacee5153b0e084a1ef0f53712d5bb68a2c14` |
+| `reports/040/moment_cifar10_P.csv` | `a33724ae1f78711739e99d4679cbdc6f9ed33c7b28827f5e22f5793cfd195a33` |
 | `reports/039/repeat_cifar10_P.csv` | `334fdbc82587b3810d97c223080b6e19ffea7aee9dd36065a6bfb887a684e220` |
-| `reports/039/repeat_qnli_P.csv` | `ac6f65b10e8a63411c88557e2f248c996ed0d5efbddfd4b4bd733592bc08f28d` |
-| `reports/039/repeat_qnli_Tn.csv` | `b96cfd846a76f7cb2d177a90622bc7536027acd75027054fb5215e1db024a3fd` |
-| `tools/audit039.py` | `c0f58d26ef0966c13d091b50b0cd10f79bdd099ac376360e6dfb525ba6be9f53` |
-| `tools/evaluate039.py` | `de9af868c67545219e597cb9ad51836164e2ed23c694f48055ce910ad5366502` |
-| `tools/freeze039.py` | `1ee86b5e4449ea322cd588837d08d9f9d54ecc29674d538767d3fa686a5b9959` |
-| `tools/history039.py` | `493f249daabe051e410b45bdb071d8164e0fcdcb5bf0c373de79ffacaea78f6c` |
-| `tools/metrics039.py` | `cad4c703c22689fa94fc1e070812709c66780f7e972960d138a2bf46241bbb81` |
-| `tools/predict039.py` | `e474a22b80e7a79dc52acbacf675dc43970cee5afa97b5925ee3ce4dd384b02e` |
-| `tools/rank039.py` | `145beb9941ef244df152db7233d5e904cfbc1eb887b100429c90c25e174cd782` |
-| `tools/reference039.py` | `4efc98d9999f521c8123ffc03c7aca218003ddeae7b560b4e625af795024d18b` |
+| `reports/039/forecast.csv` | `bb4b37e2e0bb63ef7819c28ec8c54a82d85bc2311559a6b3475088d1fbb18374` |
+| `tools/source040.py` | `77915fe7fda448670bf195327cd78fe23f45269a089788eb3571f8e480fee518` |
+| `tools/panel040.py` | `aea7e07f118f402ebd9720376d9be01f90400240fbcda61e2bf7de8f02314101` |
+| `tools/metrics040.py` | `73289ad54dcf2a0074c3eb0f6fa149f549af683c3bb2b7d60bea9f1ed52fc152` |
+| `tools/appendix040.py` | `6ff4f3d1e2289d9e3049d5329795921ae652ae13bedd624b2bfa7d5e70b888fe` |
 | `tools/score039.py` | `8d2d249d44962bfd3b198fb293918ca7061d611c29b642aa7b6fb0d6157005ba` |
-| `tools/summarize039.py` | `67530e4b0b8369f4095769ed0dab7c288fae507de2abae93a444428f9b17d382` |
-| `tools/test_shared039.py` | `1507595fdad08a53b4a3ca5bee8116b6645b334fd0d15199122b2d948b9e7c44` |
+| `tools/rank040.py` | `f493a7eb6dffcfe1dac487b5a041add77add3215fa9b0050ea5dea1c7eeca3b9` |
+| `tools/freeze039.py` | `1ee86b5e4449ea322cd588837d08d9f9d54ecc29674d538767d3fa686a5b9959` |
+| `tools/audit039.py` | `c0f58d26ef0966c13d091b50b0cd10f79bdd099ac376360e6dfb525ba6be9f53` |
+| `tools/model037.py` | `91a18a8d5dd8663895a884a83522d50b0943e1e066479a5ece69302581e2e3e5` |
+| `tools/model038.py` | `c3124a345f0719515c971cab3b613a7f49fc9f64b1bf5c6a88c3cc8790f58cc0` |
+| `tools/audit038.py` | `bbcfd8ce7505fe244d7fb4dc1885f69bf930e51b91cbd6b1701c380a79b87928` |
+| `tools/freeze028.py` | `d40641690b0477e04f50a3f216119bdb7843782420702acc0429225aa3fdf5b5` |
+| `tools/freeze030.py` | `877005a6f83ae9090677aa0b89c3e3c7e400dd0eb19c569b6c5d17d048a51d7b` |
 | `tools/rank038.cpp` | `b6c8cc56143d60c053834f6f5ffb0f5fc778a16120ed08a8540bfd79feee4585` |
 
-| 已有只读缓存 | SHA-256 |
+| 已有本地只读输入 | SHA-256 |
 |---|---|
 | `runs/report015/cifar10/pool.npz` | `28f4eabb9fca617ec9d45bd32fd3e95d8217acb66ec1df2ee555096fb1b620b1` |
 | `runs/report015/cifar10/pool_tda_ekfac.npz` | `596cb9ceeb6aab0692d6a11db556c81f7008789af5ef181d6fd0e7a9afba83c3` |
@@ -66,291 +83,297 @@
 | `runs/report023/qnli/pool_tda_trak5.npz` | `94bd4d098131d29f3fb472bc567bd05de21ab1047cfa0e4c906a879c11cd81dd` |
 | `runs/report030/qnli/pool_tda_tracin.npz` | `adf89927909b119cd92e6ad25eb36ae024a44c0c3b2f99a69415b4a6dd1d3fd3` |
 
-- 先运行 `python -I -S -B tools/summarize039.py`、`python -B tools/history039.py`、`python -B -m unittest discover -s tools -p "test_*039.py"`。历史回放在不同平台可能有末位浮点差，核对数值和判定。不得为通过而覆盖原收据。固定上游代码 `3cccdeab679bbcd5597ddecfb5be3ec04904e1c7`，数据 `8aabc7644540c272f5c10d88df608de6774a0657`。沿用 039 已验收环境及单线程 BLAS，秩核最多 6 线程。独立新构建仅写入 runs/report040。
-- `reports/039/checks.json` 的 lock、candidate、reference 三个 sha256 依次为
-~~~text
-075602cf351e51f09a352e1bc2c0e88f6f606527ba2ef930a6a86bced91550bd
-c451a33341672e702d07ab996e044917f283f442a135b16c454aae637169aa23
-4e73aa91808d3cd2ec9d60cc9e5e6186126a05e5c247ecc1298e86c23c6e4f19
-~~~
-- 读取并核验原候选和 H0 的 `runs/report039` 本地块，检查 JSON、块哈希、列序、单元、dtype、计划和内容追溯到上面三项。可复用 `predict039.chunks` 的只读路径和 `evaluate039.aggregate`，不可重写旧块。逐 b、单元、m、r、k 对比公开的 score、H、误差、平方误差和有效组数，核准全部 131,072 键。若仅缺旧中间块，可用摘要匹配的六个缓存、旧代码和附录 B 原方案在 040 新目录重建同一评分，和公开表核对再用，注明路径，绝不重训。对已有哈希或数据不符先定位，保留坏块，不默默替换。无法核验的受影响格记未完成，独立可做部分继续。
-- 核对 Y、预测库、X=predictions_tda(...,[u])、各库单位和查询顺序，仍用 039 的归因单元，不能重新选。顺序不按字典猜，读取 receipt.attrs、units。跑历史回放和合成检查后，用新文件固定 040 任务原文、工具和依赖、上游、本地缓存、旧块、抽样摘要、规则、预算、软件版本与失败处理，回读通过再算真实新参考。旧数据已经可见，040 的新增结果只在锁定后查看。
+- 040 锁摘要 `7974d614c2d12db361e211d758425fc7e2c94f3bdd371aba87913b87108c34ef`。切换根任务前重放 `python -I -S -B tools/summarize040.py`、`python -B tools/appendix040.py` 和 `python -B -m unittest discover -s tools -p "test_*040.py"`。旧工具如需新编译，独立目录操作，不覆盖原收据。公开复算应有 757,374 项。040 的 coefficients.csv 正确唯一键数为 24,576，r 已作差，不可以 49,152 为准。
+- 上游 corrected-lds 代码 `3cccdeab679bbcd5597ddecfb5be3ec04904e1c7`，数据 `8aabc7644540c272f5c10d88df608de6774a0657`。保留上游版本、子集与查询顺序、X 与 Y 对齐、nested、bank_stamp、训练与查询摘要及逐单元 `predictions_tda` 与 g[u] 相等的检查。来自 040 的缓存仅只读，041 的工具、代码、结果及断点写入各自新位置。
+- 依次完成旧轮回放、附录、合成测试、预测封存和回读，才准读入 041 真实评测数组。文件存在性与 SHA-256 可先核对。将新任务原文、脚本、环境、依赖、编译选项、输入摘要、抽样摘要、预算、完整预报、门槛与判据封存。不能使用 041 结果再更新预报。预报不作为任何候选计算的输入。
 
-## 4. 锁定配对与参考
+## 4. 只改变计划中的维度
 
-### 4.1 计划与预算
+| 数据库 | Y 形状 R×M×Q | 方法与单元（零基） | Hout 行数×副本数 |
+|---|---|---|---|
+| CIFAR-10 / ResNet-9 | 40×300×2000 | P=TRAK-10、E=EK-FAC，各取 26、27 | 236×35 |
+| QNLI / BERT-base | 20×400×2000 | P=TRAK-5、Tn=TracIn，各取 18、19 | 336×15 |
 
-| 库 | R × M × Q | 归因单元 | 方法 | H0 行×副本 | Hout 和 Hrand 各自行×副本 |
-|---|---|---|---|---|---|
-| CIFAR-10 / ResNet-9 | 40×300×2000 | 24、25 | P=TRAK-10，E=EK-FAC | 300×35 | 236×35 |
-| QNLI / BERT-base | 20×400×2000 | 18、19 | P=TRAK-5，Tn=TracIn | 400×15 | 336×15 |
+- CIFAR 换 26、27 单元并换模拟流，核对其历史使用情况，若旧分析曾涉及则如实列出，不重选。QNLI 复用归因单元，仅换模拟流。归因单元、训练副本和查询的编号互相独立。全程先对每个单元单独算分，再合并误差。不要把 TRAK 内部 10/5 成员维当预算。
+- 每库 B=512，b=0…511。每次的训练行排列 mask、物理行内副本排列 ix 和 J=64 组查询排列 ids 按附录 B。所有配置共用。训练子集取 mask[:m]，每个物理行 i 取 ix[i,:r] 排升序。不放回、前缀嵌套。严格核验 O=A∩B、A∪B 的大小为 128、A∪B⊂C⊂F。按 (物理行,物理副本) 核验。各库每 b 五候选并集 192 份，额外的 C、F 绝不用于 A、B 的评分。
+- 全部配置共用 Hout。行取 sort(mask[64:])，每行用 sort(ix[i,5:])，与全部候选训练行及物理读出互斥。复用 040 成员矩阵相等检查，保留交集数和摘要。部分底层训练样本、任务、查询与归因源可以共享。Hout 与候选互补，仍是同库的有限参考，不能称真值或外部独立复现。
+- k∈{64,128,160,192,224,256,384,512,1024,2000}。非全量用各自 ids[j,:k]，组间可重叠。全量用原序一次。每项 9×64+1=577 个组分。160、224 是未在 040 直接评测的两个网格位置。每个 k 对应该组自身的参考，不用小组去估全体均分。
+- 先封存候选并回读，再按同计划封存参考，最后配对。每个阶段分库、每 16 个 b 一个块，共 32 块/库，checkpoint 绑定代码、配置、输入和计划切片、编译环境、内容与上阶段收据，逐块可续跑。出错不增补 b，不改变流。若某库缺失只标相关任务未测，继续独立部分。先报告首个错误、影响和修正，不动已验收锁。
 
-- 复用两库每库 b=0…511，每 b 的 mask、ix、ids 与 039 完全一致，附录 B 复现。seed 数组以十进制整数传入 NumPy default_rng。m∈{32,64}，r∈{2,3}，k∈{64,128,192,256,384,512,1024,2000}。k<Q 用 ids 各行前 k 个，k=Q 用原顺序一次。所有待比较项在同一 (b,u,k,j) 上配对，H 的 k 和目标组也必须相同。
-- 每个物理训练子集 i，H 的训练副本始终是 ix[i,5:] 按副本号升序。候选只来自 ix[i,:r]。所有参考都复用这份互斥读出。与 039 相同，先按物理行选出 r 份，再在行内取均值。H0 沿用全部 M 行。**Hout** 取 `np.sort(mask[64:])`。**Hrand** 用独立的 `np.random.default_rng([40,R,b,0]).permutation(M)`，去掉最前 64 行后对剩余行排序。Hrand 允许和候选重叠物理行，不允许训练读出重叠。不按重叠率筛选、重抽或改变 b。
-- m=32 和 64 公用同一对新参考。前者额外排除第 33–64 行，使两档参考大小、查询和配对保持相同。每 b 验证候选和 Hout 训练子集编号交集为零。若有现成成员矩阵，按既有子集清单核对有无内容完全相同的重复子集，若无则该项写未核验。若发现不同编号却内容相同，记录具体影响数量和判定范围，不改抽样。部分底层训练样本交叠允许。Hrand 分别统计 m=32、64 的行交集，汇总对附录 B。H0 与 Hrand 不是第二次和第三次独立试验。
-- 新参考每库每 b 只做两个行选择，合计 2,048 个参考面板，各面板共用两种归因方法、两个单元、两档 m、全部 k。不多抽任何候选、单元、目标或重复。附录 C 的逐查询分量可从已有数组重算，仅用于计算统计量，不重新生成归因。
-- 一次选出参考行后，重新计算相应子矩阵上的所有均值、方差、相关、并列和秩。不能从 H0 的全行秩或已算好的逐查询相关中裁切。可用 `reference039.remaining(y,first)[:,rows,:]` 和 `x[:,rows,:]`，保证顺序对齐。Hout 和 Hrand 的行集合随 b 变化，禁止跨 b 误用固定 X 秩。
+### 4.1 评分与审计
 
-### 4.2 固定评分
-
-候选四个规则 Orig、Ratio、Plug、P99 逐组从 039 复用。三种 H 始终只用上游的 Orig，不随着候选改变公式。对 H 采用自身行数 n 和副本数 l。对每个目标，y 是每行副本均值，V=Var_rows(y)，S=mean_rows Var_replica(Y)，样本方差 ddof=1，W=S/(lV)。p 为 X、y 在行上的 Pearson，θ=clip(p/√max(1−W,1/4),−1,1)。s=[(n+1)·Spearman(X,y)−3·Kendall_τa(X,y)]/(n−2)，平均秩，并列对贡献 0，保留全部行对分母。
-
-每一查询组取 s,p,θ 的组平均，再用 F=θ/p，|p|≤10⁻¹² 时 F=1。最后得分为
+保留 039 完整 Spearman LDS 原公式。按物理行对 X 和该行副本均值 y 计算每个查询的平均秩 Spearman N、Kendall τ-a K（并列对贡献 0，保留全部行对分母）和 Pearson p。s=[(m+1)N−3K]/(m−2)。V 为行均值跨行样本方差，S 为各行副本样本方差的均值，均 ddof=1。W=S/(rV)，θ=clip[p/√max(1−W,1/4)]。对每组先分别平均 s、p、θ、未经剪裁的 W。以下符号表示这些均值，clip 为 [−1,1]。
 
 ~~~text
-L(s,p,θ) = 6/π · asin( clip[ F · 2 sin(π · clip[s]/6) ] / 2 )
+L(f) = (6/π) asin( clip[ f·2sin(π·clip[s]/6) ] / 2 )
+f = θ/p   (|p|≤1e−12 时 f=1)
+c = (m−3) W / (m−1)
+Orig = L(f)
+Ratio = L(f · G(0)/G(c))
+Plug = L(1/√(1−c))
+P99 = 0.99 Orig
+Half = (Ratio + Plug)/2
 ~~~
 
-clip 未标上下限时用 [−1,1]。不得先算逐查询最终分再平均。新参考用 039 的 reference=True 分支，勿调用只支持候选 m、r 的 scale39。留存裁剪、并列、小分母、触底、回退和极值。遇到非有限、常数列或退化按旧规则定位记录，不用删点后结果判定。
+- G 是 `tools/model037.py::coefficients(m,r,c,cap=2.)[0]`。Ratio、Plug 遇小分母或 c 不在 [0,1) 则回退 Orig，与 039 一致。Half 在最终分数上平均，不能平均倍率或损失。Hout 只用自身 m、r 的 Orig。Hout 对选取后 X、Y 重新求秩，不跨 b 套用全库排序缓存。
+- **实现注意**　`tools/score039.py` 的 scale39 将 m 写死为 32 和 64，prefix 与 audit039 还绑定旧 Ks。新建 041 文件，允许 32、48、64，保留原 G 公式，按新 K 顺序重建前缀与独立端点检查。不能原样导入旧前缀后假定 160、224 已计算。`tools/freeze039.py` 中的 CONFIG、UNITS、交集公式也不能直接套用。不要改旧工具。相同输入下旧两档的数值与 039 保持一致。
+- 在 m=32,48,64 和 r=2,3 上，合成 c∈{0,.01,.15,.4,.65,.75,.9,.99} 核对快速积分相对独立标量 G(0)/G(c)。旧历史合成、零噪声、负相关、常数、并列、保护裁剪、异常分母、回退、半半恒等式、无效输入、端点判定与断点损坏都要覆盖。
+- 端点 b=0,511 对所有配置含 Hout，以固定上游实现独立核对 k=64,256,2000 的 j=0 原评分，另外直接切片核对其他 k 的至少一组及标量权重。按实际子集行数校验物理配对、组重复、rank、方差、方向、保护与并列计数。普通数值容差 10⁻¹¹，积分 10⁻⁹，原始大尺度矩沿用 10⁻¹¹+10⁻¹²·max(|x|,|y|)，计数精确。导出异常和所有反例，不删点、不截尾。
 
-### 4.3 顺序
+## 5. 推断与停止规则
 
-1. 读回旧候选、H0 和计划，验收配对。以 16 个 b 为一块，后续分块分别封存。旧任务可用 `freeze039.get_plan`，不可通过新任务覆盖 `runs/report039` 下任何锁或旧历史回放。
-2. 完成所有合法候选和参考的全量 Q 分量、全量分数及附录 C 预测阶段。使用单独预测函数，只读每个 b,u 的全量逐查询三元组、固定旧系数，不读新小组损失。先写计划、各级预测和摘要并回读，再计算新参考 k<Q 误差。可以暂存逐查询分量于 040 私有目录，或按相同输入重算。节省空间时可先保存未评价的参考查询组分数，隔离至读回预测锁之后。不能称作未见训练库的盲预测。
-3. 读回 Hout、Hrand，各自按原查询组与原候选逐组配对，求平方损失和下述矩。封存评测收据后离线生成公开结果。缺次要导数预测不应吞掉完整有效的主判。缺主端点则主判未完成。只补缺失的原计划块，不增预算。
+### 5.1 只用两个主端点
 
-## 5. 统计与判断
-
-### 5.1 唯一主判
-
-固定 CIFAR P、m=64、Orig、Hout。对每个 b 计算
+令 L_z(b,u,j,k)=(S_z−Hout)²。先逐单元、逐组平方再求均值。对有向比较 X−Y 定义
 
 ~~~text
-d_b(k,H) = mean_u mean_j [ (S₃−H)² − (S₂−H)² ]
-Δ(k,H) = mean_b d_b(k,H)
-I(k,H) = Δ ± 3 · sd_b(d_b,ddof=1)/√512
+d_b(k) = mean_u mean_j [L_X − L_Y]
+Δ(k) = mean_b d_b(k)
+I = Δ ± 3 · sd_b(d_b,ddof=1)/√512
 ~~~
 
-负数表示第三份读出改善。先在组内相减，再平均。RMSE 按先平方、平均 j,u,b、最后开方。所有判定用未舍入值，计算按原尺度，报告 Δ、三项分解和误差量级时统一 ×10⁶，RMSE 用原尺度。只以 512 个 b 估计固定库的模拟标准误。不要将 k、j、单元或多种参考当作额外独立试验。
+负值表示左方案误差更小。报告按原尺度计算再将 MSE 差、MCSE、区间和 MAE 乘 10⁶。RMSE 最后开方，百分比为 100·(RMSE左/RMSE右−1)，分母 0 标 NA。只以 b 作为固定经验库中的模拟重复。网格、单元和查询组不计作新独立试验。
 
-- **确认**　I(64,Hout) 上端 < 0 且 I(2000,Hout) 下端 > 0。
-- **反驳指定方向**　I(64,Hout) 下端 > 0 或 I(2000,Hout) 上端 < 0。
-- 其他完整情况含触零为证据不足。若主数据或关键配对、输入、秩和计分核验缺失为未完成。分别保留每个端点结论，不以 Hrand 或 m=32 的结果顶替。
-- 主线逐单元和同步去掉每块连续 16 个 b 重算范围，报告各自判定变化。两端 d_b 符号交叉表含平局，记录最大反例 b 和分母。列全部 k 的点估计变号网格、最后一个明确负值及之后首个明确正值，区间含零和多次交叉原样列出。不加新 k，不声称整数阈值。另列 100·(RMSE₃/RMSE₂−1)，分母为零记 NA。
+主判固定 CIFAR P，Orig，**B−A**，正值支持扩展训练子集。
 
-### 5.2 参考变化的精确分解
+- 若 I(64) 与 I(2000) 的下端都严格为正，确认预报。
+- 任一个上端严格为负，反驳预报的两端共同优势，并保留各端结果。
+- 其余完整情形含触零为证据不足。缺关键数据或核验未通过则主判未完成。
+- 用未舍入数值判定。分别给单元、同步去掉每个连续 16 次块、去单元的范围和是否改判。报告正、负、平、两端同 b 的符号交叉、极值与 b，以及同步配对的端点差。主表同时列 A 相对 B 的直观 RMSE 百分比，列名区分方向。
 
-在完全相同的每个 (b,u,k,j) 定义左方案 A、右方案 B、g=A−B、t=Hnew−Hold。先核对逐项恒等式，再汇总。
+### 5.2 预设次要比较
 
-~~~text
-d(Hnew) − d(Hold) = −2 g t
-mean[d(Hnew)−d(Hold)] = −2 mean(g)mean(t) − 2 Cov(g,t)
-~~~
+1. 对各库、方法、规则给 A−O、B−O、B−A、C−A 四组配对和全部 k。第 1 节完整排序逐端按相邻两项区间分别判定，在小组 A−B、B−O 上端都 <0 才支持，在全量 A−O 上端 <0 且 B−O 下端 >0 才支持。另逐 b 验证 B−A=(B−O)−(A−O)。不得把增副本和更换评分叠在同一个主对比里。
+2. C−A 是固定 m=48 的副本效应，按 040 相同端点反转规则判读。复核 ΔVq 和 ΔC，其中 k<Q 时 Vq=64/63·[mean_j(e²)−mean_j(e)²]，e=S−Hout，k=Q 时 Vq=0，C项=mean_j(e²)−Vq。两项三减二合计为总差。C项为条件均值平方的估计，与配置代号 C 不同。另给 B−A 同样分解，检查查询抽样方差和剩余误差相互抵消或同向。每条曲线列所有点估计变号区间、最后明确负值和之后首个明确正值。不要把预报根写成实测值。
+3. 同档逐一比较 Ratio、Plug、P99、Half 对 Orig，以及 Ratio−Plug、Half−Ratio、Half−Plug。额外记录 A 用 Orig 对 B 用 Plug、A 用 Plug 对 B 用 Orig，以区分预算效应与评分效应，均不得替代同规则比较。观察 TRAK 端点是否再度出现 Ratio−Plug 从正到负，逐条标出明确方向与未分清。不要以高度相关的格数当作独立胜率证据。
+4. F=64×3 是历史固定平均的直接诊断。固定 CIFAR P 的原八档 k，先对每个 b 的各档 MSE 等权平均，再按 b 计算 Half 对 Ratio、Plug 及硬切换（k≤192 用 Plug，k≥256 用 Ratio）的配对区间。该历史硬切换在原八档均有定义。另列原八档每项结果。不得把新数据上的事后逐档赢家称为可用算法。若半半只在特定条件有效，按范围报告。
 
-协方差分母为总体大小，权重同主判。整体分解时用 b,u,j 全体矩或等价全协方差公式，避免漏掉单元间、b 间的均值配对。对参考变化也逐 b 成对求区间，不能用两条独立标准误。对 Orig 三减二做 Hout−H0、Hrand−H0、Hout−Hrand，核对三者加法。再做 r=3 时 Ratio−Orig、Ratio−Plug。Hrand−H0 是改变参考尺寸与构成的对照，Hout−Hrand 是固定尺寸改变行选择的对照。禁止把后者完全归因于共享行，互补抽样的相关性也可能改变。
+## 6. 040 → 041 的事前量级预报
 
-对每个对比报告参考变化 RMS、mean(g)、RMS(g)、mean(t)、mean(gt)，并核验 |Δ移动|≤2·RMS(g)·RMS(t)。报告以 Hold 为起点、任意扰动令点估计到达零所需的最小 RMS 为 |Δ|/(2 RMS(g))，统一平移临界值为 Δ/(2 mean(g))，分母退化标 NA。前者允许任意实值扰动且不加得分范围限制，不能解释为参考的实际偏差。以风险差移动及其区间作为主解释，避免仅据 RMSE 百分比会随参考噪声变化而下结论。
+先从 040 的公开表执行附录 C。只用 Hout，正式评分前保存 40 行全精度数值和摘要，完整记录假设。本轮要验证的是历史到新流、新 m 及部分新 k 的迁移。不同于 040 用同批全量分量预测小组的任务，不用 041 的 H、候选或全量误差调预报。
 
-### 5.3 机制与方法
+- 令 T=1/k−1/2000。对 040 每个 m 的全量 D、候选梯度方差项 As、候选与 H 的交叉项 Ax、曲率 Ac 在单元和 b 等权平均。在 1/m 上从 32、64 插值到 48，得权重 1/3、2/3。核心 C−A 预报为插值后的 D+T(As+Ax)。把 1/m 插值作为待检验经验假设，非已证明的尺度律。
+- 同步比较常数 D、D+TAs、用 m 线性等权插值的 D+T(As+Ax)、加入曲率、直接插值旧轮 C−A 对应实际两档风险差。直接插值也按 1/m，160、224 只在相邻旧 k 的 1/k 上插值。若直接插值与理论预测接近，诚实报告，不能因方向命中而宣称理论优于邻近网格。
+- A−O、B−O、B−A 的历史预报由各规则的旧 RMSE 平方得到，分别比较实际方向和误差。附录中 Orig_BA 一律为 B 减 A。新增两档 160、224 和其余八档分开汇总，C−A 另报 k<2000 九点等权 MAE 及全量 D 误差，逐条件分列，不事后挑最好模型。所有曲线报告实际值、预报值、配对实际值减固定预报的区间、方向匹配数与有效分母。这里只量化新流模拟误差，历史系数当已给定，未计入其抽样不确定性。
+- 在同一套新输入的条件下，若要展示实际全量 D 与预报 D 的差对曲线的贡献，可另列 [实际(k)−实际(Q)]−[预报(k)−预报(Q)] 的逐 b 配对结果。不能回填全量锚点后声称事前预报。
 
-- 每种参考、两库、两种方法、两个 m、四条规则和八个 k，复算第 2 节的 ΔVq、ΔC 和总 Δ。将 ΔC(k)−ΔC(Q) 及 ΔVq(k)/(1/k−1/Q) 逐 b 配对，不在 k=Q 除零。对主线观察参考变化主要移动哪一项。ΔC 和 ΔVq 各自可以正负，恒等式不是因果证明。
-- 各参考同档比较 Ratio−Orig、Plug−Orig、Ratio−Plug、Ratio−P99，逐 m,r,k 给 Δ、区间、RMSE 变化、负正平和胜负未分清计数。另列同规则加副本结果。检查 039 的方法赢家变化，保留所有反例。不事后选择最优规则来替代冻结规则。主文候选图同时展示 Orig、Ratio 和 Plug。
-- 若 Hout 确认，说结论经受了同库行互斥参考检验。若 Hrand 保留而 Hout 改变，重点讨论互补选择与协方差。若两者都改变，重点检查参考尺寸、偏移及相关项。若区间跨零，区分移动幅度与精度变差。结果不论正负均保留 039 原结论的条件范围。
+## 7. 公开交付与验收
 
-## 6. 复核、输出与停止
+- `reports/041/REPORT.md` 先写主判、端点、反例和计算预算，再写完整排序、新行数预测、跨任务边界、校准和组合基线。列命令、环境、时间、版本、第一次失败与修复、未测项和复算范围。`summary.csv` 以配置、规则、k 和明确的左右侧命名。提供预报、实际曲线、历史回放、误差分解、去块、单元、配对符号、规则比较、校准异常和检查清单。画同预算问题和新 m 预报对照，勿将历史预报画成实测。
+- 每个 (bank,attr,unit,b,配置,k) 在公开重复表中一行，按库与方法拆分。完整行数 2×2×2×512×5×10=204,800。每文件 51,200 行。每行含组数、mean_j(Hout)，每种评分的 mean_j(score)、mean_j(e)、mean_j(e²)，以及 mean_j[(Ratio−Plug)²]、异常和回退计数。保留必要精度以复核所有比较和方差分解。Hout 每 (bank,attr,unit,b,k) 唯一，完整 40,960 键。可从前述表核对，避免发布重复表。k=Q 保留必要的聚合分量以核算评分。不要公开逐目标数组、实际排列或私有索引。
+- 另写 `python -I -S -B tools/summarize041.py`，只用公开表和标准库从逐 b 数据独立重建所有主次判定、历史预报和误差，验证唯一键、配对、样本数、半半平均恒等式、去块和预报锁。附录 C 已是标准库版本。核对预测锁先于新数组评分，两次离线构建公开数值结果字节相同。若有差异报告定位和处理，不以重跑挑结果。
+- 明确区分同库模拟、归因单元迁移与独立新训练库，说明物理行互斥仍可能共享底层样本。引用 Simon Vary、Alireza Mousavi-Hosseini、Roger Grosse 的 [corrected-lds](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7) 和固定数据版本，标明本轮变更。原代码 MIT，保留上游第三方说明，派生数据和图表沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
+- 更新 HANDOFF.md 与索引，逐个检查暂存文件。按 AGENTS.md 和已有授权提交、推送至原仓库并核对远端。不要动无关文件，不强推，不上传模型、原始缓存、样本编号、逐查询分数、聊天原文、私有路径和令牌。完成后停止，不启动 042。
 
-### 6.1 必做核验
+## 附录 A · 复算 040 的事后发现
 
-- 先跑附录 A、B、C 及合成单测。含互斥与有交叠、已知均值平移和协方差、互补选行、参考变化恒等式、J 校正、两种符号顺序和零差、恒等参考、并列、常数、裁剪、负值、p 接近零、异常不漏计、断点损坏和判定所有分支。计算预测时验证附录 C 的导数和恒等式，核对线性情形采样方差，核对曲率项。
-- 抽样端点 b=0、511，在两库各方法和单元对 Hout、Hrand 的全量和 j=0 的 k=64、256 由上游 `_estimate` 或相同固定原始实现直接重算。其余 k 用独立直接切片复核，含 39 的 H0 与历史端点。校验逐列矩、保护计数、秩、符号、整组最终分、物理交集及分母。取 b=0、511 时各组另用标量函数与独立向量化路径核对导数和采样因子。普通得分、参考变化恒等式、公表还原误差绝对容差 10⁻¹¹。原始大尺度矩沿用 039 的 10⁻¹¹+10⁻¹²·max(|x|,|y|)，整数计数精确一致。导数数值测试另见附录 C。临界符号用未舍入值，不用容差挪动门槛。
-- 每 16 次一块，绑定任务、锁、依赖版本、计划、内容、哈希与前序收据。两次离线重建公开数值文件，核对字节一致。记录异常、首轮失败和修复，不修改历史文件，不观察结果调门槛、改 k 或换公式。若历史 DLL 等环境不一致，独立新目录核验并记录原因，不能伪造旧凭据。
-
-### 6.2 让下一次审阅可独立复算
-
-- 在 `reports/040` 提交 REPORT.md、summary.csv、checks.json、计划和预测摘要、误差分解、边界和交叉表、去块结果、跨方法同档比较、代码和测试。记录命令、耗时、软件、样本量、所有缺失与超界。更新 HANDOFF 和索引。保留参考评分工作量与候选评测预算的区别。
-- 推荐公开精简矩表，以 `bank,attr,unit,b,m,k` 为唯一键，完整 2×2×2×512×2×8=65,536 行，按库与方法拆开。每键为同一组 j 的均值，k=Q 仅一组。A 遍历 4 规则×2 档共 8 项。H0 下 A 的均值、原误差、原平方损失从 039 原表按键读取。不要重复上传。对每个 t∈{Hout−H0,Hrand−H0} 至少给 E_j(t)、E_j(t²)、各 A 的 E_j[(A−H0)t]。新误差均值为旧误差均值减 E_j(t)，新损失为旧损失减二倍交叉矩再加 E_j(t²)。额外给 E_j(t_out·t_rand) 以及用于 5.2 的三对 E_j(g²)。即可重建所有参考、三种切换及 RMS。若改用等价表，须验证同样的可复算性。保留 17 位有效数字。每组关键比较直接求损失后再与矩重建比对。
-- Orig 的预测组件另存一张精简表，按 `bank,attr,u,b,m,H类型` 公开 D、四项系数和异常，完整 49,152 行。提供独立 `python -I -S -B tools/summarize040.py` 从公开表、锁和 039 重建主判、配对方向、参考分解、方法对比及附录 C 的系数汇总和预测对比。核对行键完整、唯一、单位、列方向、样本量和哈希，标注本地输入才能复核的步骤。
-- 引用 Vary、Mousavi-Hosseini、Grosse 的 [corrected-lds](https://github.com/simonvary/corrected-lds/tree/3cccdeab679bbcd5597ddecfb5be3ec04904e1c7)，原代码 MIT 和上游第三方说明，派生统计表沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。注明本轮重抽、评估变更与局限。只按 AGENTS.md 和已有用户授权提交、推送原仓库并核对远端。逐文件检查，不传本地中间块、逐查询值、模型、原始缓存、具体索引、私有路径、令牌、原始对话或未发布草稿。不强推。完成或如实记录阻塞后停止，不启动 041。
-
-## 附录 A · 复核 039 事后发现
-
-从仓库根运行。输出依次为两种反转计数。每个 k 的 Orig Δ、ΔVq、ΔC 与 Ratio ΔC（以上四个量均 ×10⁶）、Orig 统一平移临界点（原尺度）。最后是同预算 Ratio 对 Plug 的改善、变差、未分清格数。
+从仓库根目录运行。flip 行依次为 H0、Hrand、Hout、三者交集、H0 与 Hout 交集。MSE 行依次是 Plug、Ratio、事后逐档纯规则最优、Half、最佳固定权重、逐档最佳权重。最后三行给各参考下 TRAK 的曲线数、端点点估计变号数、其余方法曲线数和全档为正的条数。
 
 ~~~python
 import csv
 from pathlib import Path
 import numpy as np
+F=Path("reports")
+def rows(name):
+    with (F/name).open(encoding='utf8',newline='') as f:
+        yield from csv.DictReader(f)
 
 def replay():
-    p=Path('reports/039')
-    ks=[64,128,192,256,384,512,1024,2000]
-    tab=np.full((4,8,2,2,512,2),np.nan)
-    with (p/'repeat_cifar10_P.csv').open(encoding='utf8',newline='') as f:
-        for x in csv.DictReader(f):
-            if x['m']!='64': continue
-            key=(ks.index(int(x['k'])),int(x['r'])-2,int(x['unit'])-24,int(x['b']))
-            assert np.isnan(tab[(0,)+key]).all()
-            for i,s in enumerate(('Orig','Ratio','Plug','P99')):
-                tab[(i,)+key]=float(x['err_'+s]),float(x['loss_'+s])
-    assert np.isfinite(tab).all()
-    avg,loss=tab[...,0],tab[...,1]
-    def d(x):
-        return (x[:,:,1]-x[:,:,0]).mean(2)
-    m=d(loss)
-    v=d(loss-avg**2)*64/63
-    v[:,-1]=0
-    z=m-v
-    t=m[0]
-    print('flip',sum((t[0]<0)&(t[-1]>0)),sum((t[0]>0)&(t[-1]<0)))
-    for i,k in enumerate(ks):
-        shift=t[i].mean()/(2*d(avg)[0,i].mean())
-        print(k, *(f'{x*1e6:.4f}' for x in (t[i].mean(),v[0,i].mean(),
-            z[0,i].mean(),z[1,i].mean())),f'{shift:.7f}')
-    with (p/'comparison.csv').open(encoding='utf8',newline='') as f:
-        rows=[x for x in csv.DictReader(f) if x['right']=='Plug' and
-              x['left_r']==x['right_r'] and x['unit']=='all' and x['score']=='Ratio']
-    print('vs Plug',*[sum(x['verdict']==s for x in rows)
-                        for s in ('improve','harm','uncertain')])
+    klist=[64,128,192,256,384,512,1024,2000]
+    orig=np.full((3,8,2,512),np.nan)
+    rp=np.full((3,8,2,512),np.nan)
+    key=lambda x:(x['unit'],x['b'],x['k'],x['r'])
+    old={key(x):x for x in rows('039/repeat_cifar10_P.csv') if x['m']=='64'}
+    assert len(old)==16384
+    for x in rows('040/moment_cifar10_P.csv'):
+        if x['m']!='64': continue
+        b,u,k=int(x['b']),int(x['unit'])-24,klist.index(int(x['k']))
+        def loss(s,r,h):
+            y=old[x['unit'],x['b'],x['k'],str(r)]
+            l=float(y['loss_'+s])
+            if h:
+                l+=float(x[h+'2'])-2*float(x[h+'_'+s+str(r)])
+            return l
+        for i,h in enumerate(('', 'rand','out')):
+            orig[i,k,u,b]=loss('Orig',3,h)-loss('Orig',2,h)
+        rp[:,k,u,b]=loss('Ratio',3,'out'),loss('Plug',3,'out'),float(x['g2_ratio_plug'])
+    assert np.isfinite(orig).all() and np.isfinite(rp).all()
+    flip=(orig[:,0].mean(1)<0)&(orig[:,-1].mean(1)>0)
+    print("flip",*flip.sum(1),flip.all(0).sum(),(flip[0]&flip[2]).sum())
+    R,P,G=rp.mean((2,3))*1e6
+    d=R-P
+    def L(w): return (P+w*d-w*(1-w)*G).mean()
+    w0=np.clip(.5-d.mean()/(2*G.mean()),0,1)
+    w=np.clip(.5-d/(2*G),0,1)
+    hard=L((d<0).astype(float))
+    print("MSE",*[f"{v:.5f}" for v in [P.mean(),R.mean(),hard,L(.5),L(w0),L(w)]])
+    print("weight",f"{w0:.6f}","gain_pct",f"{100*(1-np.sqrt(L(w)/L(w0))):.5f}")
+    z={}
+    for x in rows('040/comparison.csv'):
+        if not x['right'].startswith('Plug'):continue
+        key0=x['H'],x['bank'],x['attr'],x['m'],x['left']
+        z.setdefault(key0,{})[int(x['k'])]=float(x['delta'])
+    assert len(z)==48
+    for h in ('H0','Hrand','Hout'):
+        t=[v for x,v in z.items() if x[0]==h and x[2]=='P']
+        a=[v for x,v in z.items() if x[0]==h and x[2]!='P']
+        print(h,len(t),sum(v[64]>0>v[2000] for v in t),len(a),sum(min(v.values())>0 for v in a))
 if __name__=='__main__':
     replay()
 ~~~
 
 ~~~text
-flip 415 0
-64 -98.9627 -132.9633 34.0006 -6.1475 -0.0122294
-128 -31.9713 -65.3153 33.3440 -6.2866 -0.0038778
-192 -8.0601 -41.7116 33.6515 -6.1008 -0.0009820
-256 4.0676 -29.6144 33.6820 -5.8933 0.0004970
-384 15.0785 -18.6838 33.7623 -5.6044 0.0018473
-512 21.2489 -12.7252 33.9741 -5.4292 0.0026137
-1024 30.0630 -4.2529 34.3158 -5.1104 0.0036980
-2000 34.5842 0.0000 34.5842 -5.0172 0.0042523
-vs Plug 11 61 56
+flip 415 412 402 389 395
+MSE 186.28534 186.54856 184.15383 183.30119 183.29980 182.72198
+weight 0.489440 gain_pct 0.15774
+H0 8 8 8 8
+Hrand 8 8 8 8
+Hout 8 8 8 8
 ~~~
 
-## 附录 B · 物理行选取和查询计划的独立摘要
+## 附录 B · 生成新流与核对物理预算
 
-每个库第一行给 R、M、Hrand 同 32、64 行的交集数在 512 次上的总和。之后三行依次是原物理计划、原查询排列、新的两组参考行。仅可公开摘要与重叠统计，不公开索引。
+NumPy 2.3.5。每个库三行 SHA-256 依次是物理抽样、查询排列、参考行。仅上传摘要和汇总计数。
 
 ~~~python
 from hashlib import sha256
 import numpy as np
 
-def plan40(R,M):
-    dig=[sha256() for _ in range(3)]
-    totals=np.zeros(2,dtype=np.int64)
-    for b in range(512):
-        mask=np.random.default_rng([39,R,b,0]).permutation(M)
-        src=np.tile(np.arange(R,dtype=np.int64),(M,1))
-        ix=np.random.default_rng([39,R,b,1]).permuted(src,axis=1)
-        q=np.tile(np.arange(2000,dtype=np.int64),(64,1))
-        ids=np.random.default_rng([39,R,b,2]).permuted(q,axis=1)
-        out=np.sort(mask[64:])
-        rnd=np.sort(np.random.default_rng([40,R,b,0]).permutation(M)[64:])
-        assert len(out)==len(rnd)==M-64 and not np.isin(mask[:64],out).any()
-        totals+=[np.isin(mask[:m],rnd).sum() for m in (32,64)]
-        dig[0].update(np.r_[b,mask,ix[:,:5].ravel()].astype('<i8').tobytes())
-        dig[1].update(ids.astype('<i4').tobytes())
-        dig[2].update(np.r_[b,out,rnd].astype('<i8').tobytes())
-    return [h.hexdigest() for h in dig],totals.tolist()
+K=(64,128,160,192,224,256,384,512,1024,2000)
+CFG=((32,2),(48,2),(32,3),(48,3),(64,3))
+B,J,Q=512,64,2000
+
+def plan41(R,M):
+    src=np.tile(np.arange(R,dtype=np.int64),(M,1))
+    qs=np.tile(np.arange(Q,dtype=np.int64),(J,1))
+    h=[sha256() for _ in range(3)]
+    for b in range(B):
+        mask=np.random.default_rng([41,R,b,0]).permutation(M)
+        ix=np.random.default_rng([41,R,b,1]).permuted(src,axis=1)
+        ids=np.random.default_rng([41,R,b,2]).permuted(qs,axis=1)
+        rows=np.sort(mask[64:])
+        h[0].update(np.r_[b,mask,ix[:,:5].ravel()].astype('<i8').tobytes())
+        h[1].update(ids.astype('<i4').tobytes())
+        h[2].update(np.r_[b,rows].astype('<i8').tobytes())
+        ids_of=lambda j,r: (R*j[:,None]+ix[j,:r]).ravel()
+        sets=[set(ids_of(mask[:m],r)) for m,r in CFG]
+        ref=(R*rows[:,None]+ix[rows,5:]).ravel()
+        assert [len(s) for s in sets]==[64,96,96,144,192]
+        assert sets[1]&sets[2]==sets[0]
+        assert sets[1]|sets[2] <= sets[3] <= sets[4]
+        assert len(sets[1]|sets[2])==128 and sets[4].isdisjoint(ref)
+        assert np.unique(ref).size==(M-64)*(R-5)
+        assert not np.isin(rows,mask[:64]).any()
+    return [x.hexdigest() for x in h]
 
 if __name__=='__main__':
     for R,M in [(40,300),(20,400)]:
-        hashes,totals=plan40(R,M)
-        print(R,M,*totals)
-        print(*hashes,sep='\n')
+        print(R,M)
+        print(*plan41(R,M),sep='\n')
 ~~~
 
 ~~~text
-40 300 12851 25808
-01e6957e734f62fd988409ffd4216d52cce3f965e32a760576c92fafc67b7f25
-78f72794451b663badee10efc26e5a8b0b3b855f07f33ce199ea14dec105a262
-c4c7561934e5510ba2f6b30a9da514c5719e06cebd1196770143383fb21f0d79
-20 400 13817 27544
-fbc16c7f76a52ee822e86809c80fccab51dec9a51574659a405b8986855c2227
-80c7f5ca34eeb6f4bf7ea7a1f92564ff62823cb3e38614a816910a08b1abd547
-364559e0184d1440cf7d19f1a0d79f6637115f6cddd8097707725d240c8e054e
+40 300
+bd5cd3bb54b5b63209c115fb75de087d17e425f6f9e7321c3851f01daac3ad86
+c618d79f3d68c12492377ef987788b045745851b52b94b82eb050cd45aee6a10
+39f19731995c0fdbbc2066114b6fb14d7227eef2f098f819174f93ac90476e95
+20 400
+be83bc81c9238037c750e619a900aa44f0a3822dd7231b83ecf0a4374d102316
+0d5f4c493a556c5e4c4e7367804ccfba5dfbfb25d9f922ecb2b890dab4de6e71
+f1e2699f85e1e291b4fe6764f1c3cde5cf1e53cd5271cb7e342420cba318995e
 ~~~
 
-## 附录 C · 只用全量分量的条件预测
+## 附录 C · 生成完整的事前预报
 
-**定位**　这是次要机制检验，使用本库和每种 H 的全量信息。已知 H0 的小组观测。Hout、Hrand 是两项新条件。它能检验从全量分量到小组风险的解释力，并不提供实际部署中无需参考的决策算法。与 039 跨单元历史预报不是同一难度。
-
-给定 b,u,m,r，对齐同一个查询 q 的三元组 z=(s,p,θ)，参考同样处理。只在每个查询的秩和扣噪都完成以后，展开组均到最终分 L 的函数。对 Q 个向量作均值中心化。在全量均值处，记 g_q 是沿第 q 个中心化向量的一阶方向导数，h_q 是同方向二阶导数。e_r=L_r−L_H 为该次全量误差。T(k)=1/k−1/Q，取样为组内无放回。固定 b,u 后，组均的协方差恰为 T 乘全量样本协方差（分母 Q−1）。因此线性展开的组内方差公式是精确的，对原非线性评分为近似。对齐候选、参考查询，不可独立打乱两边。
-
-~~~text
-D_bu  = e₃² − e₂²
-A_s   = Σ(g₃² − g₂²)/(Q−1)
-A_x   = −2Σ[(g₃−g₂)g_H]/(Q−1)
-A_H   = Σ(g_H² − g_H²)/(Q−1) = 0
-A_v   = A_s + A_x + A_H
-A_c   = Σ[e₃(h₃−h_H) − e₂(h₂−h_H)]/(Q−1)
-预测查询组方差差              T A_v
-预测条件均值平方差            D + T A_c
-预测总差                     D + T(A_v + A_c)
-~~~
-
-主对照为每个 b,u 使用同样 D，只改变斜率。比较零斜率、039 冻结的秩近似 `forecast.csv` 同 bank/attr/m 的 Orig.A、仅候选项 A_s、加协方差 A_v、再加曲率 A_v+A_c 五条总差预报。旧 039 跨单元预报另列原值，不覆盖。Vq 比较 0、旧 A、A_s、A_v，C 比较 D 与 D+T A_c。先平均单元和 b 再比较每个 k 的预报与观测，报七档非全量点等权 MAE 及逐点差，不用相对误差除近零值。每个 b 先求观测减预测再算配对 MCSE，不能把本轮的 D 当常数忽略配对。逐库、方法、m、H 单列。检查 A_s 在三种 H 下相同、A_H=0，Vq 斜率差应只来自 A_x。若梯度法不改善，保留失败并查看小分母、裁剪及大偏离。任何全量均值在裁剪边界、超出边界或 |p|≤10⁻¹² 均标该曲线导数预报不可完整比较，不悄悄删掉相关 b。小组中实际裁剪仍按原评分计入观测。二阶只是局部展开，不保证小组准确。
-
-下例独立验证方向导数、有限总体线性方差及二阶系数。真实计算传入 [2000,3] 数组，行顺序为相同查询，单位为原尺度。断言补充真实组平均与历史组件一致。代码不需要新依赖。
+从仓库根目录运行。正式实现必须以 forecast() 返回的全精度结果为准。打印的主线依次为 k、A−O、B−O、B−A、C−A（主插值），单位为 10⁻⁶。根只报告观测范围内的预测位置。
 
 ~~~python
-import itertools
-import numpy as np
+import csv
+from collections import defaultdict
+from statistics import fmean
+from pathlib import Path
 
-def curve(z):                          # Q x 3, columns s,p,theta
-    n=len(z)
-    s,p,t=z.mean(axis=0)
-    if n<2 or not np.isfinite(z).all() or abs(s)>=1 or abs(p)<=1e-12:
-        raise ValueError("boundary")
-    ds,dp,dt=(z-z.mean(axis=0)).T
-    c=np.pi/6
-    a=np.sin(c*s)
-    a1=c*np.cos(c*s)*ds
-    a2=-c*c*a*ds**2
-    w=t/p
-    w1=(dt-w*dp)/p
-    w2=-2*dp*w1/p
-    x=a*w
-    if abs(x)>=.5:
-        raise ValueError("clip")
-    x1=a1*w+a*w1
-    x2=a2*w+2*a1*w1+a*w2
-    v=1-x*x
-    g=x1/(c*np.sqrt(v))
-    h=(x2+x*x1**2/v)/(c*np.sqrt(v))
-    return np.arcsin(x)/c,g,h
+F=Path('reports/040')
+K=(64,128,160,192,224,256,384,512,1024,2000)
+HIST=(64,128,192,256,384,512,1024,2000)
+def read(name):
+    with (F/(name+'.csv')).open(encoding='utf8',newline='') as f:
+        yield from csv.DictReader(f)
 
-def predict(z2,z3,zh):
-    h,gh,hh=curve(zh)
-    def single(z):
-        f,g,w=curve(z)
-        return np.array([(f-h)**2, g@g, -2*(g@gh), gh@gh, (f-h)*(w-hh).sum()])
-    out=single(z3)-single(z2)
-    out[1:]/=(len(zh)-1)
-    return out    # D, score variance, cross covariance, H variance (0), curvature
-
-def test():
-    rng=np.random.default_rng(40)
-    z2,z3,zh=rng.normal([.18,.19,.25],[.05,.03,.05],(3,9,3))
-    s,p,t=z2.mean(0)
-    f,g,h=curve(z2)
-    def score(z):
-        s,p,t=z
-        return 6/np.pi*np.arcsin(np.sin(np.pi*s/6)*t/p)
-    x=z2.mean(0)
-    eps=.001
-    for i,d in enumerate(z2-x):
-        l,r=score(x-eps*d),score(x+eps*d)
-        assert abs((r-l)/(2*eps)-g[i])<1e-7
-        assert abs((l+r-2*f)/eps**2-h[i])<1e-7
-    y=predict(z2,z3,zh)
-    assert y[3]==0
-    h0,gh,hh=curve(zh)
-    ids=list(itertools.combinations(range(9),3))
-    def linear(z):
-        f,g,_=curve(z)
-        return np.mean((f-h0+(g-gh)[np.asarray(ids)].mean(1))**2)
-    assert abs(linear(z3)-linear(z2)-y[0]-(1/3-1/9)*sum(y[1:4]))<1e-13
-    def exact(z,scale):
-        x=z.mean(0)
-        return np.array([score(x+scale*(z[list(j)].mean(0)-x)) for j in ids])
-    def diff(t):
-        base=exact(zh,t)
-        return np.mean((exact(z3,t)-base)**2-(exact(z2,t)-base)**2)
-    assert abs((diff(eps)+diff(-eps)-2*y[0])/(2*eps**2)-(1/3-1/9)*sum(y[1:]))<1e-7
-    print("directional derivatives, linear sampling and curvature OK")
+def forecast():
+    c=defaultdict(list)
+    l={}
+    for row in read('coefficients'):
+        if row['H']!='Hout': continue
+        assert not int(row['invalid'])
+        a=(row['bank'],row['attr'])
+        for var in ['D','As','Ax','Ac']:
+            c[a,int(row['m']),var].append(float(row[var]))
+    assert len(c)==32 and all(len(v)==1024 for v in c.values())
+    for row in read('summary'):
+        if row['H']!='Hout': continue
+        a=(row['bank'],row['attr'])
+        key=a,int(row['m']),int(row['k'])
+        for pos in ('left','right'):
+            ij=(*key,row[pos])
+            assert ij not in l
+            l[ij]=float(row['rmse_'+pos])**2
+    assert len(l)==512
+    for a in sorted({t[0] for t in c}):
+        def estimate(w,terms):
+            d,s=[sum(wt*sum(fmean(c[a,m,v]) for v in vars_) for wt,m in
+                    [(w,32),(1-w,64)]) for vars_ in [('D',),terms]]
+            return d,s
+        def risk(m,k,label):
+            def r(t): return l[a,m,t,label]
+            if k in HIST: return r(k)
+            i=max(t for t in HIST if t<k)
+            j=min(t for t in HIST if t>k)
+            return r(j)+(r(i)-r(j))*(1/k-1/j)/(1/i-1/j)
+        dm,am=estimate(1/3,('As','Ax'))
+        inv=1/2000-dm/am if am!=0 else -1
+        root=1/inv if 1/2000<inv<1/64 else None
+        for k in K:
+            t=1/k-1/2000
+            scores={}
+            for name,w,terms in [('main',1/3,('As','Ax')),('constant',1/3,()),
+                           ('simple',1/3,('As',)),('linear_m',.5,('As','Ax')),
+                           ('curve',1/3,('As','Ax','Ac'))]:
+                d,s=estimate(w,terms)
+                scores[name]=d+t*s
+            for rule in ['Orig','Ratio','Plug','P99']:
+                l0=risk(32,k,rule+'2')
+                la=(l0+2*risk(64,k,rule+'2'))/3
+                lb=risk(32,k,rule+'3')
+                scores[rule+'_A0']=la-l0
+                scores[rule+'_B0']=lb-l0
+                scores[rule+'_BA']=lb-la
+                scores[rule+'_direct']=(lb-l0+2*(risk(64,k,rule+'3')-risk(64,k,rule+'2')))/3
+            yield dict(bank=a[0],attr=a[1],k=k,D=dm,A=am,root=root,**scores)
 
 if __name__=='__main__':
-    test()
+    rows=list(forecast())
+    assert len(rows)==40
+    for r in rows:
+        if r['k']==64:
+            print(r['bank'],r['attr'],'root',None if r['root'] is None else round(r['root'],2))
+        if r['bank']=='cifar10' and r['attr']=='P':
+            print(r['k'],*(f'{1e6*r[s]:+.3f}' for s in ('Orig_A0','Orig_B0','Orig_BA','main')))
+~~~
+
+~~~text
+cifar10 E root 1256.36
+cifar10 P root 195.48
+64 -493.255 -133.072 +360.183 -110.079
+128 -242.228 -29.371 +212.857 -28.248
+160 -193.552 -7.028 +186.524 -11.882
+192 -161.102 +7.867 +168.969 -0.971
+224 -137.617 +18.830 +156.447 +6.823
+256 -120.004 +27.052 +147.056 +12.668
+384 -78.130 +43.377 +121.508 +26.306
+512 -58.131 +53.146 +111.277 +33.126
+1024 -27.063 +67.814 +94.876 +43.354
+2000 -12.087 +75.609 +87.696 +48.346
+qnli P root None
+qnli Tn root None
 ~~~

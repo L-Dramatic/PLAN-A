@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-22 完成[第 040 轮](CODEX_NEXT.md)。[报告](reports/040/REPORT.md) · [主表](reports/040/summary.csv) · [参考分解](reports/040/movement.csv) · [预测](reports/040/forecast.csv) · [MAE](reports/040/mae.csv) · [方法比较](reports/040/comparison.csv) · [公开矩表](reports/040/REPORT.md#公开数据与复算) · [核验](reports/040/checks.json)
+- 2026-12-22 完成[第 041 轮](CODEX_NEXT.md)。[报告](reports/041/REPORT.md) · [主表](reports/041/summary.csv) · [事前预报](reports/041/predictions.csv) · [实测与误差](reports/041/forecast.csv) · [固定组合](reports/041/fixed.csv) · [逐重复表](reports/041/REPORT.md#公开数据与复算) · [核验](reports/041/checks.json)
+- **唯一主判确认。** CIFAR-10 / ResNet-9 / TRAK-10、Orig、Hout。从 32×2 追加 32 份，A=48×2 相对 B=32×3 的 RMSE 在 64、2,000 查询分别低 13.4463%、44.4511%。B−A 的 ΔMSE 和 ±3MCSE 分别为 +340.306 [315.445,365.167]、+80.510 [69.485,91.535]，单位 10⁻⁶。437 对两端 A 胜，8 对两端 B 胜，去块去单元均未改判。两端排序分别为 A < B < O、A < O < B。
+- 固定 48 行，第三份读出小组有益、全量有害。事前根 195.48，点估计在 192–224 变号，两档区间都含零，160 明确负、256 明确正。b=494 完全反向。主预报九档 MAE 1.2209，直接插值 1.5823，QNLI 两方法直接插值更准。CIFAR E 反转未分清，QNLI 原分均受益。CIFAR P 64×3 原八档合并 Half 明确胜 Ratio、Plug 和硬切换，64 查询输 Plug。仅同库模拟，未测真实成本。
+- 锁 `5d890f70f08134e07e9a4ad79df366e9be2759719d7637ead1e9f49aeed2b1f7`。10 项测试、96 条端点、204,800 行重复表、40,960 个唯一参考键，两次 21 文件导出字节一致。运行 `python -I -S -B tools/summarize041.py` 可从公开表核对 2,286,308 项。保留 runs/report041 和 runs/rebuild041。新增训练、归因重算、实验下载和付费为零。已停止，等待安排，未启动 042。
+
+## 第 040 轮
+
+- 2026-12-22 完成[第 040 轮](reports/040/TASK.md)。[报告](reports/040/REPORT.md) · [主表](reports/040/summary.csv) · [参考分解](reports/040/movement.csv) · [预测](reports/040/forecast.csv) · [MAE](reports/040/mae.csv) · [方法比较](reports/040/comparison.csv) · [公开矩表](reports/040/REPORT.md#公开数据与复算) · [核验](reports/040/checks.json)
 - **唯一主判确认。** CIFAR-10 / ResNet-9 / TRAK-10，64 行，原完整 Spearman LDS。参考排除候选的全部 64 行后，由两份增至三份时，随机 64 查询的 RMSE 下降 6.4654%，2,000 查询上升 45.3902%。三减二 ΔMSE 分别为 −97.9820 [−107.9190, −88.0450] 与 +34.7148 [30.1983, 39.2314]，单位 10⁻⁶。512 对中 402 对指定方向、0 对反向，47 对都受损、63 对都受益。32 次去块、两次去单元均未改判。
 - 三种参考点估计均在 192–256 变号，256 含零，384 明确为正。Hout 的查询组方差差七点 MAE 从旧斜率 5.4072 降至 0.3517，主线总差的曲率项未带来额外改善。Hout 同档 Ratio 对 Plug 为 9 胜、61 负、58 未分清。EK-FAC 全量方向未分清，QNLI 原分均受益。训练子集编号互斥仍是同库互补选行，未验证独立训练库。
 - 事前锁 `7974d614c2d12db361e211d758425fc7e2c94f3bdd371aba87913b87108c34ef`。039 的 131,072 个键全部核对，2,048 个新参考面板。65,536 行精简矩表和 24,576 行配对系数表，后者按任务书唯一键计数，副本已作差，详见报告。6 项测试、112 条端点、两次 22 文件导出和 757,374 项字段检查通过。先运行 `python -I -S -B tools/summarize040.py`。保留 runs/report039、runs/report040 与 runs/rebuild040。新增训练、归因重算、实验下载和付费均为零。已停止，未启动 041。
