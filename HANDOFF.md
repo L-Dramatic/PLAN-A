@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-22 完成[第 042 轮](CODEX_NEXT.md)。[报告](reports/042/REPORT.md) · [主表](reports/042/summary.csv) · [区间图](reports/042/intervals.svg) · [回放](reports/042/replay.csv) · [新配对](reports/042/repeat.csv) · [预测误差](reports/042/forecast.csv) · [校准](reports/042/calibration.csv) · [核验](reports/042/checks.json)
+- 2026-12-22 完成[第 043 轮](CODEX_NEXT.md)公开证据核对。[报告](reports/043/REPORT.md) · [310 行证据索引](reports/043/summary.csv) · [核验记录](reports/043/checks.json) · [复算](tools/evidence043.py)
+- E1–E7、事后 X1 均 PASS。固定子集加副本可反转，039 和 040 复用候选。041 同预算两端均支持扩展子集。042 固定三份换 Plug 在 50 行全量降低 RMSE 25.71%。保留 QNLI 插值胜出、200 行预报低估和 J 含零。
+- 四份旧复算器均通过。运行 `python -I -S -B tools/test_evidence043.py` 可核对干净目录字节一致性及两种故障。公开表无未解决差异。评分层依赖仅静态检查，未读私有缓存、未新增实验、未改历史判据。停止于 043。
+
+## 第 042 轮
+
+- 2026-12-22 完成[第 042 轮](reports/042/TASK.md)。[报告](reports/042/REPORT.md) · [主表](reports/042/summary.csv) · [区间图](reports/042/intervals.svg) · [回放](reports/042/replay.csv) · [新配对](reports/042/repeat.csv) · [预测误差](reports/042/forecast.csv) · [校准](reports/042/calibration.csv) · [核验](reports/042/checks.json)
 - **唯一主判确认。** CIFAR-10 / ResNet-9 / EK-FAC 全 30 集成，原作者式种子分半 Hseed，m=50、Orig。新流 512 对的三减二 ΔMSE（×10⁻⁶，±3MCSE）在 64 查询为 −117.1276 [−138.8713, −95.3840]，全量为 +37.1486 [23.0927, 51.2044]。237 对指定方向、9 对反向。32 次去块均未改判。m=200 两端均明确受益。全量方向来自已知数据，非盲预测。m=200 小组收益被低估 12.4303。
 - 50 行全量 Plug 将副本差转为 −14.4181 [−22.5700, −6.2663]。J 与 P₃ 同时过线，P₂ 含零。200 行两档绝对损失均改善，J 未分清。同库迁移，训练行重合、物理读出互斥。没有同预算新主张。
 - 锁 `173ac135d1f2697d77298cf348a49bd546d5d3d16025202019469eeb61aa8afc`。作者已知四格的 14 项通过，7 项测试、20 项 Orig 与 16 项 Plug 端点核验通过。11 张 CSV 及区间图两次导出一致。运行 `python -I -S -B tools/summarize042.py` 可完成 27,465 项公开比对。保留 runs/report042，新增训练、归因重算、实验下载和付费为零。已停止，未启动 043。

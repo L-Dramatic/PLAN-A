@@ -176,7 +176,7 @@ P₂、P₃ 各自为同一 b 的 Plug 损失减 Orig 损失，负值支持校�
 
 ### 环境、冻结和命令
 
-起点 main 与远端同为 `f988e28`，工作树干净，未发现 042 断点或成果。换任务前复核 041 的 2,286,308 项，最大绝对差 4.98×10⁻¹⁴ 以内。从 [041 实验提交](https://github.com/L-Dramatic/PLAN-A/commit/c9d268cd346a12e53a26d60be90cf63a9296c5ac) 取 Git 原字节[归档旧任务](../041/TASK.md)，旧报告只改任务链接，保留[旧原文](https://github.com/L-Dramatic/PLAN-A/blob/c9d268cd346a12e53a26d60be90cf63a9296c5ac/reports/041/REPORT.md)。[042 任务书](../../CODEX_NEXT.md)以原文入库，摘要与旧锚点均见清单。
+起点 main 与远端同为 `f988e28`，工作树干净，未发现 042 断点或成果。换任务前复核 041 的 2,286,308 项，最大绝对差 4.98×10⁻¹⁴ 以内。从 [041 实验提交](https://github.com/L-Dramatic/PLAN-A/commit/c9d268cd346a12e53a26d60be90cf63a9296c5ac) 取 Git 原字节[归档旧任务](../041/TASK.md)，旧报告只改任务链接，保留[旧原文](https://github.com/L-Dramatic/PLAN-A/blob/c9d268cd346a12e53a26d60be90cf63a9296c5ac/reports/041/REPORT.md)。[042 任务书](TASK.md)以原文入库，摘要与旧锚点均见清单。
 
 Windows 单机 CPU，Python 3.14.0，NumPy 2.3.5，SciPy 1.16.3。g++ 14.2.0 在 042 目录构建 [038 秩核](../../tools/rank038.cpp)，仅查询并行 6 线程。先核对固定上游与输入摘要，再执行附录 A、B 和合成测试。11 个脚本、任务、两份输入、编译、上游版本、计划和 32 块摘要、四个预报、预算、判据及容差一并封存。锁 SHA-256 为 `173ac135d1f2697d77298cf348a49bd546d5d3d16025202019469eeb61aa8afc`。回读后才载入数组。input_checks.gate 与 time_ns 给出本地执行时序，未使用外部时间戳。旧流每 10 次、新流每 16 次保存收据，校验锁、输入、计划和内容。候选、参考分别封存回读，确认 b 与索引计划摘要相同后才配对。
 
