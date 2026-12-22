@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="482.4pt" height="247pt" viewBox="0 0 482.4 247">
+<title>Replica effects and allocation at equal readout counts</title>
+<rect x="0" y="0" width="482.4" height="247" fill="#FFFFFF"/>
+<text x="3" y="12" font-family="DejaVu Sans,Arial,sans-serif" font-size="10.3" font-weight="700" text-anchor="start" fill="#152B41">(a)  Adding a third replica</text>
+<text x="258" y="12" font-family="DejaVu Sans,Arial,sans-serif" font-size="10.3" font-weight="700" text-anchor="start" fill="#152B41">(b)  Allocating 32 more readouts</text>
+<text x="3" y="26" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="400" text-anchor="start" fill="#526476">48 subsets  ·  2 → 3 replicas  ·  96 → 144 readouts</text>
+<text x="258" y="26" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.2" font-weight="700" text-anchor="start" fill="#526476">O  32 × 2</text>
+<text x="326" y="26" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.2" font-weight="700" text-anchor="start" fill="#00796F">A  48 × 2</text>
+<text x="396" y="26" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.2" font-weight="700" text-anchor="start" fill="#153F6B">B  32 × 3</text>
+<polyline points="247,3 247,220" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<text x="31" y="44" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.3" font-weight="700" text-anchor="start" fill="#152B41">ΔMSE (×10⁻⁶)</text>
+<text x="290" y="44" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.3" font-weight="700" text-anchor="start" fill="#152B41">RMSE</text>
+<polyline points="28,169.61904761904762 234,169.61904761904762" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="24" y="172.21904761904761" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">−120</text>
+<polyline points="28,151.04761904761904 234,151.04761904761904" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="24" y="153.64761904761903" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">−90</text>
+<polyline points="28,132.47619047619048 234,132.47619047619048" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="24" y="135.07619047619048" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">−60</text>
+<polyline points="28,113.9047619047619 234,113.9047619047619" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="24" y="116.50476190476189" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">−30</text>
+<polyline points="28,95.33333333333334 234,95.33333333333334" fill="none" stroke="#526476" stroke-width="0.85"/>
+<text x="24" y="97.93333333333334" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">0</text>
+<polyline points="28,76.76190476190476 234,76.76190476190476" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="24" y="79.36190476190475" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">30</text>
+<polyline points="28,58.19047619047619 234,58.19047619047619" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="24" y="60.79047619047619" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">60</text>
+<polyline points="28,182 234,182" fill="none" stroke="#526476" stroke-width="0.55"/>
+<polyline points="34.0,182 34.0,185" fill="none" stroke="#526476" stroke-width="0.55"/>
+<text x="34.0" y="195" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.6" font-weight="400" text-anchor="middle" fill="#526476">64</text>
+<polyline points="73.06734342029546,182 73.06734342029546,185" fill="none" stroke="#526476" stroke-width="0.55"/>
+<text x="73.06734342029546" y="195" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.6" font-weight="400" text-anchor="middle" fill="#526476">128</text>
+<polyline points="112.13468684059092,182 112.13468684059092,185" fill="none" stroke="#526476" stroke-width="0.55"/>
+<text x="112.13468684059092" y="195" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.6" font-weight="400" text-anchor="middle" fill="#526476">256</text>
+<polyline points="151.20203026088637,182 151.20203026088637,185" fill="none" stroke="#526476" stroke-width="0.55"/>
+<text x="151.20203026088637" y="195" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.6" font-weight="400" text-anchor="middle" fill="#526476">512</text>
+<polyline points="190.26937368118183,182 190.26937368118183,185" fill="none" stroke="#526476" stroke-width="0.55"/>
+<text x="190.26937368118183" y="195" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.6" font-weight="400" text-anchor="middle" fill="#526476">1024</text>
+<polyline points="228.0,182 228.0,185" fill="none" stroke="#526476" stroke-width="0.55"/>
+<text x="228.0" y="195" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.6" font-weight="400" text-anchor="middle" fill="#526476">2000</text>
+<text x="131" y="209" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="700" text-anchor="middle" fill="#152B41">Queries (log scale)</text>
+<text x="131" y="219" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="middle" fill="#526476">Intervals include zero at 192 and 224.</text>
+<path d="M34.0,163.47749619589518 L36.19849604840823,160.62677433553534 M37.66416008068038,158.72629309529546 L39.862656129088606,155.87557123493565 M41.328320161360764,153.97508999469576 L43.52681620976899,151.12436813433592 M44.99248024204114,149.22388689409604 L47.19097629044937,146.3731650337362 M48.65664032272152,144.47268379349632 L50.855136371129745,141.6219619331365 M52.320800403401904,139.72148069289662 L54.519296451810135,136.87075883253678 M55.98496048408228,134.9702775922969 L58.18345653249051,132.11955573193706 M59.64912056476266,130.21907449169717 L61.84761661317089,127.36835263133734 M63.313280645443044,125.46787139109747 L65.51177669385127,122.61714953073763 M66.97744072612343,120.71666829049775 L69.17593677453166,117.86594643013792 M70.64160080680381,115.96546518989803 L72.84009685521204,113.11474332953821 M74.64656198405267,111.54791745706976 L77.4500639242139,109.28951605972867 M79.31906521765472,107.78391512816793 L82.12256715781595,105.52551373082683 M83.99156845125677,104.01991279926611 L85.64421885990151,102.68859644141654 M85.64421885990151,102.68859644141654 L86.87915747296019,101.87688680120057 M88.88471753168064,100.55865736333125 L91.89305761976128,98.58131320652726 M93.89861767848171,97.26308376865792 L95.92027432396371,95.93427424647447 M95.92027432396371,95.93427424647447 L96.9525410682179,95.3610668172592 M99.05075500679281,94.19594954077157 L102.19807591465518,92.44827362604013 M104.2962898532301,91.2831563495525 L104.60855542238576,91.10975839294441 M104.60855542238576,91.10975839294441 L107.53114770327174,89.70464479516377 M109.69414740800549,88.66472543419304 L112.13468684059092,87.49137150279688 M112.13468684059092,87.49137150279688 L112.97145769615659,87.18223063232976 M115.22273242773589,86.35050827303397 L118.59964452510482,85.10292473409027 M120.85091925668414,84.27120237479446 L124.22783135405307,83.02361883585077 M126.47910608563237,82.19189647655496 L129.8560181830013,80.94431293761127 M132.1072929145806,80.11259057831546 L134.98761774425918,79.04846875911929 M134.98761774425918,79.04846875911929 L135.49993243854414,78.91508670986005 M137.82250734310188,78.31040016898234 L141.30636969993847,77.40337035766576 M143.6289446044962,76.79868381678806 L147.1128069613328,75.8916540054715 M149.43538186589052,75.28696746459379 L151.20203026088637,74.8270173872805 M151.20203026088637,74.8270173872805 L152.9536300035829,74.54311173273538 M155.32271253821116,74.15912222230669 L158.87633634015359,73.58313795666365 M161.24541887478188,73.19914844623496 L164.79904267672427,72.62316418059193 M167.16812521135256,72.23917467016324 L170.72174901329495,71.6631904045202 M173.09083154792324,71.2792008940915 L176.64445534986567,70.70321662844847 M179.01353788449393,70.31922711801978 L182.56716168643635,69.74324285237674 M184.9362442210646,69.35925334194805 L188.48986802300703,68.783269076305 M190.86465170585072,68.4460876255612 L194.45263868722895,68.15223490486531 M196.84463000814776,67.95633309106803 L200.432616989526,67.66248037037214 M202.8246083104448,67.46657855657487 L206.41259529182304,67.17272583587898 M208.80458661274184,66.97682402208171 L212.39257359412008,66.68297130138582 M214.78456491503889,66.48706948758856 L218.37255189641712,66.19321676689266 M220.76454321733593,65.9973149530954 L224.35253019871413,65.7034622323995 M226.74452151963297,65.50756041860224 L228.0,65.4047379253363" fill="none" stroke="#BC4C12" stroke-width="1.15"/>
+<polyline points="34.0,173.90747478889676 34.0,154.95264843041252" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="31.75,173.90747478889676 36.25,173.90747478889676" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="31.75,154.95264843041252 36.25,154.95264843041252" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="34.0" cy="164.43006160965462" r="2.45" fill="#153F6B"/>
+<polyline points="73.06734342029546,120.8035902520666 73.06734342029546,108.16167701859104" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="70.81734342029546,120.8035902520666 75.31734342029546,120.8035902520666" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="70.81734342029546,108.16167701859104 75.31734342029546,108.16167701859104" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="73.06734342029546" cy="114.48263363532881" r="2.45" fill="#153F6B"/>
+<polyline points="85.64421885990151,109.0864377244186 85.64421885990151,97.79340575793054" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="83.39421885990151,109.0864377244186 87.89421885990151,109.0864377244186" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="83.39421885990151,97.79340575793054 87.89421885990151,97.79340575793054" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="85.64421885990151" cy="103.43992174117457" r="2.45" fill="#153F6B"/>
+<polyline points="95.92027432396371,101.50168495002919 95.92027432396371,90.79179471252456" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="93.67027432396371,101.50168495002919 98.17027432396371,101.50168495002919" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="93.67027432396371,90.79179471252456 98.17027432396371,90.79179471252456" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="95.92027432396371" cy="96.14673983127688" r="2.45" fill="#153F6B"/>
+<polyline points="104.60855542238576,96.09688695049392 104.60855542238576,85.69835231261825" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="102.35855542238576,96.09688695049392 106.85855542238576,96.09688695049392" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="102.35855542238576,85.69835231261825 106.85855542238576,85.69835231261825" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="104.60855542238576" cy="90.8976196315561" r="2.45" fill="#153F6B"/>
+<polyline points="112.13468684059092,92.59260153677536 112.13468684059092,82.43887842738005" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="109.88468684059092,92.59260153677536 114.38468684059092,92.59260153677536" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="109.88468684059092,82.43887842738005 114.38468684059092,82.43887842738005" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="112.13468684059092" cy="87.5157399820777" r="2.45" fill="#153F6B"/>
+<polyline points="134.98761774425918,82.91092733022946 134.98761774425918,73.2190356514422" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="132.73761774425918,82.91092733022946 137.23761774425918,82.91092733022946" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="132.73761774425918,73.2190356514422 137.23761774425918,73.2190356514422" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="134.98761774425918" cy="78.06498149083583" r="2.45" fill="#153F6B"/>
+<polyline points="151.20203026088637,78.53517353387176 151.20203026088637,69.09682053046926" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="148.95203026088637,78.53517353387176 153.45203026088637,78.53517353387176" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="148.95203026088637,69.09682053046926 153.45203026088637,69.09682053046926" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="151.20203026088637" cy="73.81599703217051" r="2.45" fill="#153F6B"/>
+<polyline points="190.26937368118183,72.0674010232403 190.26937368118183,62.93785511520947" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="188.01937368118183,72.0674010232403 192.51937368118183,72.0674010232403" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="188.01937368118183,62.93785511520947 192.51937368118183,62.93785511520947" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="190.26937368118183" cy="67.50262806922488" r="2.45" fill="#153F6B"/>
+<polyline points="228.0,68.93377408929729 228.0,59.868343391386354" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="225.75,68.93377408929729 230.25,68.93377408929729" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="225.75,59.868343391386354 230.25,59.868343391386354" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="228.0" cy="64.40105874034182" r="2.45" fill="#153F6B"/>
+<rect x="94" y="129" width="124" height="43" fill="#FFFFFF"/>
+<circle cx="105" cy="137" r="2.45" fill="#153F6B"/>
+<text x="118" y="139.7" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="400" text-anchor="start" fill="#153F6B">Observed ± 3 MCSE</text>
+<path d="M98.0,151.0 L101.6,151.0 M104.0,151.0 L107.6,151.0 M110.0,151.0 L113.0,151.0" fill="none" stroke="#BC4C12" stroke-width="1.15"/>
+<text x="118" y="153.7" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="400" text-anchor="start" fill="#BC4C12">Frozen forecast</text>
+<text x="118" y="167.5" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="400" text-anchor="start" fill="#526476">Forecast root ≈ 195.48</text>
+<polyline points="286,182.0 479,182.0" fill="none" stroke="#526476" stroke-width="0.55"/>
+<text x="281" y="184.6" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">0.00</text>
+<polyline points="286,153.11111111111111 479,153.11111111111111" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<text x="281" y="155.7111111111111" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">0.01</text>
+<polyline points="286,124.22222222222223 479,124.22222222222223" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<text x="281" y="126.82222222222222" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">0.02</text>
+<polyline points="286,95.33333333333333 479,95.33333333333333" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<text x="281" y="97.93333333333332" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">0.03</text>
+<polyline points="286,66.44444444444444 479,66.44444444444444" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<text x="281" y="69.04444444444444" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.7" font-weight="400" text-anchor="end" fill="#526476">0.04</text>
+<rect x="294" y="69.95067650019557" width="18" height="112.04932349980443" fill="#758390"/>
+<rect x="290" y="58.95067650019557" width="26" height="9" fill="#FFFFFF"/>
+<text x="303" y="65.95067650019557" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.35" font-weight="400" text-anchor="middle" fill="#152B41">0.0388</text>
+<text x="303" y="194" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="#152B41">O</text>
+<rect x="324" y="89.9025112257746" width="18" height="92.0974887742254" fill="#00796F"/>
+<rect x="320" y="78.9025112257746" width="26" height="9" fill="#FFFFFF"/>
+<text x="333" y="85.9025112257746" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.35" font-weight="400" text-anchor="middle" fill="#152B41">0.0319</text>
+<text x="333" y="194" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="#152B41">A</text>
+<rect x="354" y="75.59496296105462" width="18" height="106.40503703894538" fill="#153F6B"/>
+<rect x="350" y="64.59496296105462" width="26" height="9" fill="#FFFFFF"/>
+<text x="363" y="71.59496296105462" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.35" font-weight="400" text-anchor="middle" fill="#152B41">0.0368</text>
+<text x="363" y="194" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="#152B41">B</text>
+<text x="333" y="207" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="700" text-anchor="middle" fill="#152B41">64 queries</text>
+<text x="333" y="219" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="middle" fill="#00796F">A vs. B  −13.45%</text>
+<rect x="394" y="161.3010242323339" width="18" height="20.6989757676661" fill="#758390"/>
+<rect x="390" y="150.3010242323339" width="26" height="9" fill="#FFFFFF"/>
+<text x="403" y="157.3010242323339" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.35" font-weight="400" text-anchor="middle" fill="#152B41">0.0072</text>
+<text x="403" y="194" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="#152B41">O</text>
+<rect x="424" y="164.68365706905186" width="18" height="17.31634293094814" fill="#00796F"/>
+<rect x="420" y="153.68365706905186" width="26" height="9" fill="#FFFFFF"/>
+<text x="433" y="160.68365706905186" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.35" font-weight="400" text-anchor="middle" fill="#152B41">0.0060</text>
+<text x="433" y="194" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="#152B41">A</text>
+<rect x="454" y="150.8268204757601" width="18" height="31.173179524239913" fill="#153F6B"/>
+<rect x="450" y="139.8268204757601" width="26" height="9" fill="#FFFFFF"/>
+<text x="463" y="146.8268204757601" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.35" font-weight="400" text-anchor="middle" fill="#152B41">0.0108</text>
+<text x="463" y="194" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="#152B41">B</text>
+<text x="433" y="207" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="700" text-anchor="middle" fill="#152B41">2,000 queries</text>
+<text x="433" y="219" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="middle" fill="#00796F">A vs. B  −44.45%</text>
+<polyline points="3,226 479,226" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<text x="3" y="239" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.6" font-weight="400" text-anchor="start" fill="#526476">CIFAR-10 / ResNet-9  ·  TRAK-10  ·  Hout  ·  Orig</text>
+<text x="479" y="239" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.6" font-weight="400" text-anchor="end" fill="#526476">512 paired draws  ·  Lower error is better</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="482.4pt" height="233pt" viewBox="0 0 482.4 233">
+<title>MSE change from two to three replicas at two query counts</title>
+<rect x="0" y="0" width="482.4" height="233" fill="#FFFFFF"/>
+<text x="3" y="12" font-family="DejaVu Sans,Arial,sans-serif" font-size="10.3" font-weight="700" text-anchor="start" fill="#152B41">(a)  64 queries</text>
+<text x="297" y="12" font-family="DejaVu Sans,Arial,sans-serif" font-size="10.3" font-weight="700" text-anchor="start" fill="#152B41">(b)  2,000 queries</text>
+<text x="3" y="26" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" font-weight="400" text-anchor="start" fill="#526476">MSE change from 2 to 3 replicas per subset</text>
+<text x="297" y="26" font-family="DejaVu Sans,Arial,sans-serif" font-size="8" font-weight="400" text-anchor="start" fill="#526476">Query variance is zero by design</text>
+<polyline points="1,41 11,41" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="6" cy="41" r="2.45" fill="#153F6B"/>
+<text x="15" y="43.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.2" font-weight="400" text-anchor="start" fill="#152B41">Total ± 3 MCSE</text>
+<polygon points="109,39 113,39 113,43 109,43 109,39" fill="#FFFFFF" stroke="#00796F" stroke-width="1.05"/>
+<text x="120" y="43.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.2" font-weight="400" text-anchor="start" fill="#152B41">Query variance</text>
+<polygon points="218.35,43 223.65,43 221,38.4 218.35,43" fill="#BC4C12" stroke="#BC4C12" stroke-width="0.55"/>
+<text x="230" y="43.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.2" font-weight="400" text-anchor="start" fill="#152B41">Squared conditional mean error</text>
+<rect x="379" y="35" width="100" height="12" fill="#F3F6F8"/>
+<text x="429" y="43.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="700" text-anchor="middle" fill="#526476">200 subsets (control)</text>
+<polyline points="3,51 479,51" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<rect x="3" y="119" width="476" height="66" fill="#F3F6F8"/>
+<polyline points="290,53 290,207" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<polyline points="68.0,55 68.0,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="68.0" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">−250</text>
+<polyline points="95.03125,55 95.03125,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="95.03125" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">−200</text>
+<polyline points="122.0625,55 122.0625,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="122.0625" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">−150</text>
+<polyline points="149.09375,55 149.09375,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="149.09375" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">−100</text>
+<polyline points="176.125,55 176.125,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="176.125" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">−50</text>
+<polyline points="203.15625,55 203.15625,185" fill="none" stroke="#526476" stroke-width="0.85"/>
+<text x="203.15625" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">0</text>
+<polyline points="230.1875,55 230.1875,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="230.1875" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">50</text>
+<text x="154.5" y="208" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="700" text-anchor="middle" fill="#152B41">ΔMSE (×10⁻⁶)</text>
+<text x="6" y="69" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.55" font-weight="700" text-anchor="start" fill="#152B41">50 subsets</text>
+<text x="6" y="79" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="400" text-anchor="start" fill="#526476">Orig</text>
+<polyline points="128.07897583359016,68 151.58929748854206,68" fill="none" stroke="#153F6B" stroke-width="1.05"/>
+<polyline points="128.07897583359016,65.2 128.07897583359016,70.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="151.58929748854206,65.2 151.58929748854206,70.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="139.8341366610661" cy="68" r="2.45" fill="#153F6B"/>
+<text x="284" y="70.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#153F6B">−117.13</text>
+<polygon points="117.3407412895821,74 121.3407412895821,74 121.3407412895821,78 117.3407412895821,78 117.3407412895821,74" fill="#FFFFFF" stroke="#00796F" stroke-width="1.05"/>
+<polygon points="220.99964537148404,78 226.29964537148405,78 223.64964537148404,73.4 220.99964537148404,78" fill="#BC4C12" stroke="#BC4C12" stroke-width="0.55"/>
+<text x="6" y="102" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.55" font-weight="700" text-anchor="start" fill="#152B41">50 subsets</text>
+<text x="6" y="112" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="400" text-anchor="start" fill="#526476">Plug</text>
+<polyline points="76.55481941671285,101 95.24288116271228,101" fill="none" stroke="#153F6B" stroke-width="1.05"/>
+<polyline points="76.55481941671285,98.2 76.55481941671285,103.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="95.24288116271228,98.2 95.24288116271228,103.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="85.89885028971256" cy="101" r="2.45" fill="#153F6B"/>
+<text x="284" y="103.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#153F6B">−216.89</text>
+<polygon points="91.76200560274926,107 95.76200560274926,107 95.76200560274926,111 91.76200560274926,111 91.76200560274926,107" fill="#FFFFFF" stroke="#00796F" stroke-width="1.05"/>
+<polygon points="192.6430946869633,111 197.94309468696332,111 195.29309468696331,106.4 192.6430946869633,111" fill="#BC4C12" stroke="#BC4C12" stroke-width="0.55"/>
+<text x="6" y="135" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.55" font-weight="700" text-anchor="start" fill="#152B41">200 subsets</text>
+<text x="6" y="145" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="400" text-anchor="start" fill="#526476">Orig</text>
+<polyline points="171.0150852785815,134 175.61574586993856,134" fill="none" stroke="#153F6B" stroke-width="1.05"/>
+<polyline points="171.0150852785815,131.2 171.0150852785815,136.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="175.61574586993856,131.2 175.61574586993856,136.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="173.31541557426004" cy="134" r="2.45" fill="#153F6B"/>
+<text x="284" y="136.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#153F6B">−55.20</text>
+<polygon points="174.6684990710335,140 178.6684990710335,140 178.6684990710335,144 174.6684990710335,144 174.6684990710335,140" fill="#FFFFFF" stroke="#00796F" stroke-width="1.05"/>
+<polygon points="197.15316650322652,144 202.45316650322653,144 199.80316650322652,139.4 197.15316650322652,144" fill="#BC4C12" stroke="#BC4C12" stroke-width="0.55"/>
+<text x="6" y="168" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.55" font-weight="700" text-anchor="start" fill="#152B41">200 subsets</text>
+<text x="6" y="178" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="400" text-anchor="start" fill="#526476">Plug</text>
+<polyline points="171.71417829789203,167 175.86399112917,167" fill="none" stroke="#153F6B" stroke-width="1.05"/>
+<polyline points="171.71417829789203,164.2 171.71417829789203,169.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="175.86399112917,164.2 175.86399112917,169.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="173.789084713531" cy="167" r="2.45" fill="#153F6B"/>
+<text x="284" y="169.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#153F6B">−54.32</text>
+<polygon points="175.21307959279267,173 179.21307959279267,173 179.21307959279267,177 175.21307959279267,177 175.21307959279267,173" fill="#FFFFFF" stroke="#00796F" stroke-width="1.05"/>
+<polygon points="197.08225512073832,177 202.38225512073834,177 199.73225512073833,172.4 197.08225512073832,177" fill="#BC4C12" stroke="#BC4C12" stroke-width="0.55"/>
+<polyline points="306.0,55 306.0,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="306.0" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">−30</text>
+<polyline points="328.8333333333333,55 328.8333333333333,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="328.8333333333333" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">−15</text>
+<polyline points="351.6666666666667,55 351.6666666666667,185" fill="none" stroke="#526476" stroke-width="0.85"/>
+<text x="351.6666666666667" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">0</text>
+<polyline points="374.5,55 374.5,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="374.5" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">15</text>
+<polyline points="397.3333333333333,55 397.3333333333333,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="397.3333333333333" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">30</text>
+<polyline points="420.1666666666667,55 420.1666666666667,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="420.1666666666667" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">45</text>
+<polyline points="443.0,55 443.0,185" fill="none" stroke="#D9E1E7" stroke-width="0.5"/>
+<text x="443.0" y="196" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.65" font-weight="400" text-anchor="middle" fill="#526476">60</text>
+<text x="374.5" y="208" font-family="DejaVu Sans,Arial,sans-serif" font-size="8.1" font-weight="700" text-anchor="middle" fill="#152B41">ΔMSE (×10⁻⁶)</text>
+<polyline points="386.8189597146156,68 429.6111134993388,68" fill="none" stroke="#153F6B" stroke-width="1.05"/>
+<polyline points="386.8189597146156,65.2 386.8189597146156,70.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="429.6111134993388,65.2 429.6111134993388,70.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="408.21503660697715" cy="68" r="2.45" fill="#153F6B"/>
+<text x="479" y="70.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#153F6B">+37.15</text>
+<polyline points="317.31004964161343,101 342.12802735832514,101" fill="none" stroke="#153F6B" stroke-width="1.05"/>
+<polyline points="317.31004964161343,98.2 317.31004964161343,103.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="342.12802735832514,98.2 342.12802735832514,103.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="329.7190384999693" cy="101" r="2.45" fill="#153F6B"/>
+<text x="479" y="103.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#153F6B">−14.42</text>
+<polyline points="339.0951044866473,134 347.0794173654676,134" fill="none" stroke="#153F6B" stroke-width="1.05"/>
+<polyline points="339.0951044866473,131.2 339.0951044866473,136.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="347.0794173654676,131.2 347.0794173654676,136.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="343.08726092605747" cy="134" r="2.45" fill="#153F6B"/>
+<text x="479" y="136.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#153F6B">−5.64</text>
+<polyline points="339.42066902127374,167 346.5020006027397,167" fill="none" stroke="#153F6B" stroke-width="1.05"/>
+<polyline points="339.42066902127374,164.2 339.42066902127374,169.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<polyline points="346.5020006027397,164.2 346.5020006027397,169.8" fill="none" stroke="#153F6B" stroke-width="1"/>
+<circle cx="342.9613348120067" cy="167" r="2.45" fill="#153F6B"/>
+<text x="479" y="169.8" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.9" font-weight="700" text-anchor="end" fill="#153F6B">−5.72</text>
+<polyline points="3,214 479,214" fill="none" stroke="#D9E1E7" stroke-width="0.55"/>
+<text x="3" y="226" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.55" font-weight="400" text-anchor="start" fill="#526476">CIFAR-10 / ResNet-9  ·  EK-FAC (30-model mean)  ·  Hseed</text>
+<text x="479" y="226" font-family="DejaVu Sans,Arial,sans-serif" font-size="7.55" font-weight="400" text-anchor="end" fill="#526476">512 paired draws  ·  Negative favors three</text>
+</svg>

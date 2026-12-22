@@ -65,7 +65,7 @@
 
 ## 复算与异常记录
 
-**公开表层**　起点 main 与远端同为 `28d32fa`，无已有 043 成果。由 [042 科学提交](https://github.com/L-Dramatic/PLAN-A/blob/4dd04c64b313c53d5e832ba131a01e3dbd053fd3/reports/042/REPORT.md) 的根任务原字节[归档](../042/TASK.md)，SHA-256 为 `f294fefcffec9deae86ba2db0fa64339efb2c49c182fa09ea50ba1fa7a5de532`，旧报告仅改任务链接。[本轮任务](../../CODEX_NEXT.md)与历史任务留存、本地锁均不代表外部注册。未改历史数表、程序、锁和判据。
+**公开表层**　起点 main 与远端同为 `28d32fa`，无已有 043 成果。由 [042 科学提交](https://github.com/L-Dramatic/PLAN-A/blob/4dd04c64b313c53d5e832ba131a01e3dbd053fd3/reports/042/REPORT.md) 的根任务原字节[归档](../042/TASK.md)，SHA-256 为 `f294fefcffec9deae86ba2db0fa64339efb2c49c182fa09ea50ba1fa7a5de532`，旧报告仅改任务链接。[本轮任务](TASK.md)与历史任务留存、本地锁均不代表外部注册。未改历史数表、程序、锁和判据。
 
 Windows、Python 3.14.0，仅标准库。从仓库根执行，保留 Git 原字节，输出目录须尚不存在。最后一条自动建立干净临时目录，只复制[独立脚本](../../tools/evidence043.py)和所列输入，比较索引并测试异常，结束清理临时目录。
 

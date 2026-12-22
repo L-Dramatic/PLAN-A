@@ -1,6 +1,12 @@
 # 当前进度
 
-- 2026-12-22 完成[第 043 轮](CODEX_NEXT.md)公开证据核对。[报告](reports/043/REPORT.md) · [310 行证据索引](reports/043/summary.csv) · [核验记录](reports/043/checks.json) · [复算](tools/evidence043.py)
+- 2026-12-22 完成[第 044 轮](CODEX_NEXT.md)英文图表。[报告](reports/044/REPORT.md) · [图 1](reports/044/fig1.pdf) · [图 2](reports/044/fig2.pdf) · [表 1](reports/044/table1.tex) · [取数](reports/044/summary.csv) · [核验](reports/044/checks.json)
+- 图 1 拆开固定子集加副本和等读出分配，图 2 区分副本差与固定三份换评分。保留 200 行、QNLI 和含零区间。043 索引复算一致，独立核对坐标、字体和表格通过。运行 `python -B tools/test_figures044.py` 可复查，两份公开输入在干净目录重建的七个文件均字节一致。
+- 仅排版已有数值，未新增实验、读取私有缓存或更改历史结果。停止于 044。
+
+## 第 043 轮
+
+- 2026-12-22 完成[第 043 轮](reports/043/TASK.md)公开证据核对。[报告](reports/043/REPORT.md) · [310 行证据索引](reports/043/summary.csv) · [核验记录](reports/043/checks.json) · [复算](tools/evidence043.py)
 - E1–E7、事后 X1 均 PASS。固定子集加副本可反转，039 和 040 复用候选。041 同预算两端均支持扩展子集。042 固定三份换 Plug 在 50 行全量降低 RMSE 25.71%。保留 QNLI 插值胜出、200 行预报低估和 J 含零。
 - 四份旧复算器均通过。运行 `python -I -S -B tools/test_evidence043.py` 可核对干净目录字节一致性及两种故障。公开表无未解决差异。评分层依赖仅静态检查，未读私有缓存、未新增实验、未改历史判据。停止于 043。
 

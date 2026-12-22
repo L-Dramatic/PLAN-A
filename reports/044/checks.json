@@ -1,0 +1,119 @@
+{
+  "inputs": {
+    "043/summary.csv": "36adb61cc310c89a3b2693a258a4c3b5f022d1601f38d233940176a30383a8e2",
+    "041/predictions.csv": "2524615c8f10cbf16e98a8df731d0854d02b6f074edc412b74f2128fb04532e8"
+  },
+  "records": 310,
+  "shared_E5_E6": 16,
+  "max_index_error": 4.263256414560601e-14,
+  "max_cross_error": 1.0658141036401503e-14,
+  "forecast_pairs": 10,
+  "absolute_RMSE": 6,
+  "decompositions": 8,
+  "fixed_three_pct": -25.70742812426319,
+  "extra_replica_Plug_pct": -9.84299548048101,
+  "table_rows": 4,
+  "series": {
+    "1a": {
+      "Forecast root": 1,
+      "Observed": 10,
+      "Frozen forecast": 10
+    },
+    "1b": {
+      "O": 2,
+      "A": 2,
+      "B": 2,
+      "A vs. B": 2
+    },
+    "2a": {
+      "Total": 4,
+      "Query variance": 4,
+      "Squared conditional mean error": 4
+    },
+    "2b": {
+      "Total": 4
+    },
+    "T1": {
+      "CIFAR-10 TRAK-10": 4,
+      "CIFAR-10 EK-FAC": 4,
+      "QNLI TRAK-5": 4,
+      "QNLI TracIn": 4
+    }
+  },
+  "python": "3.14.0",
+  "reportlab": "4.5.1",
+  "matplotlib": "3.10.7",
+  "summary_rows": 61,
+  "width_pt": 482.4,
+  "errors": [],
+  "independent": {
+    "max_coordinate_error_pt": 4.432182068114798e-05,
+    "geometry": "PASS",
+    "table": "PASS",
+    "embedded_fonts": [
+      "AAAAAA+DejaVuSans",
+      "AAAAAA+DejaVuSans-Bold"
+    ],
+    "pymupdf": "1.26.7"
+  },
+  "clean": {
+    "byte_equal": {
+      "summary.csv": true,
+      "table1.tex": true,
+      "table1.csv": true,
+      "fig1.svg": true,
+      "fig2.svg": true,
+      "fig1.pdf": true,
+      "fig2.pdf": true
+    },
+    "duplicate_rejected": true,
+    "duplicate_exit": 1
+  },
+  "base": "972eba4f50aa135bf7d52c7548612d28a60454b5",
+  "evidence043": {
+    "exit": 0,
+    "rows": 310,
+    "byte_equal": true
+  },
+  "sha256": {
+    "CODEX_NEXT.md": "d21bcb67053f692482ce4cc9756e9783fc992dcee827ea9e7624ad5ad5c60b90",
+    "reports/043/TASK.md": "9b47c865ec8b9b3de69d5138c3c618c4c14cae1ae0507e9ad62479fe115cf873",
+    "tools/figures044.py": "a3c4feb14c13cafebae5c29483339880a40f38ab2e5131bda2aaba30fe542bf1",
+    "tools/test_figures044.py": "a29b0cc27346fa1ec4414ac1ab41054cdbe18f06e159bf0d0312957de1c9d8e8",
+    "reports/044/summary.csv": "9a82ac39934dd4c283a27e9d4e3dbce864a6a33a137195d84ee17e0d8d7fbd88",
+    "reports/044/table1.tex": "d5780c2ea2dc569ed3b90c523af8af911379d827e144c395d7499e3e12e2784c",
+    "reports/044/table1.csv": "1e0c2edb5e03d9ab1f8b8ce979e161d4b5e9f556b40f74b0d5975f9651963a32",
+    "reports/044/fig1.svg": "72a63de468d858c3eb1e3d6c6a2e6c069ff3c2ce697c55133e1c450686b1f5f6",
+    "reports/044/fig2.svg": "a3cbbf3695f7982a6a2d32ae6d3fafa0d3384d37ec583f9d679e2f15dbdcd725",
+    "reports/044/fig1.pdf": "218221ec4b70072e34a871468bdc38d3199f1f00c849e54503bf8cd3b36290a7",
+    "reports/044/fig2.pdf": "66a0d2d63abf405a7a5069fa12b7faebe10403ac833a08ce39c3ccf1c2f56938"
+  },
+  "visual": {
+    "poppler": "24.04.0",
+    "pdf_dpi": [
+      144,
+      96
+    ],
+    "grayscale_dpi": 96,
+    "svg_preview": "PyMuPDF",
+    "color_checks": [
+      "protanopia approximation",
+      "deuteranopia approximation"
+    ],
+    "type3": 0,
+    "embedded_images": 0,
+    "svg_text": true,
+    "tex": "MiKTeX pdfTeX 4.23, booktabs, 6.7 in",
+    "tex_pages": 1,
+    "overfull": 0,
+    "underfull": 0
+  },
+  "resolved": [
+    "ReportLab needs normal user site here",
+    "Cairo unavailable; previewed SVG with PyMuPDF",
+    "SVG explicit dashes and closed markers",
+    "legend grid masked",
+    "LaTeX test harness path and page margins corrected"
+  ],
+  "unresolved": []
+}

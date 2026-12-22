@@ -1,0 +1,19 @@
+% Requires booktabs. Use inside a full-width table or table*.
+\begingroup\footnotesize
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{$\Delta$MSE [mean $\pm\,3$ MCSE]} & \multicolumn{2}{c}{Forecast MAE} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Dataset and method & 64 queries & 2,000 queries & Main & Direct \\
+\midrule
+CIFAR-10 TRAK-10 & $-111.62\;[-126.93, -96.31]$ & $49.97\;[42.65, 57.29]$ & \textbf{1.2209} & 1.5823 \\
+CIFAR-10 EK-FAC & $-154.82\;[-169.47, -140.18]$ & $3.84\;[-4.62, 12.30]$ & \textbf{1.3245} & 2.1058 \\
+QNLI TRAK-5 & $-12.95\;[-15.51, -10.39]$ & $-2.24\;[-3.91, -0.58]$ & 0.1389 & \textbf{0.1153} \\
+QNLI TracIn & $-61.60\;[-100.62, -22.57]$ & $-48.72\;[-87.56, -9.88]$ & 5.5478 & \textbf{4.9603} \\
+\bottomrule
+\end{tabular*}\par\smallskip\raggedright
+\noindent All entries in $10^{-6}$. Orig, 48 subsets, three minus two replicas. Intervals use 512 paired draws.\par
+\noindent MAE averages absolute forecast errors over nine query counts below 2,000. Direct interpolates earlier observations.\par
+\noindent Bold marks the smaller MAE in each row. CIFAR-10 EK-FAC scores each attribution unit separately.\par
+\endgroup
