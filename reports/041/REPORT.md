@@ -201,7 +201,7 @@ TRAK 的十条曲线点估计均从正到负，但仅 CIFAR P 的 A、F 两条�
 
 ### 事前冻结与历史核验
 
-从 main 的 `d9a6880` 开始，工作树干净，与 origin/main 和远端 main 一致。未发现 041 断点或成果。核验 [040 实验提交](https://github.com/L-Dramatic/PLAN-A/commit/2010b23090cab5adbb77c6f5233255c72a1db0a8)、25 个 Git 文件锚点、六个缓存和旧锁 `7974d614c2d12db361e211d758425fc7e2c94f3bdd371aba87913b87108c34ef`。重放 040 的 757,374 项检查，最大绝对差 1.78×10⁻¹³，附录与 6 项测试通过。[旧任务](../040/TASK.md)按 Git 原字节归档。[040 报告](../040/REPORT.md)仅改任务链接，原文仍可通过[固定提交](https://github.com/L-Dramatic/PLAN-A/blob/2010b23090cab5adbb77c6f5233255c72a1db0a8/reports/040/REPORT.md)核验。根目录是[041 任务书](../../CODEX_NEXT.md)原文。
+从 main 的 `d9a6880` 开始，工作树干净，与 origin/main 和远端 main 一致。未发现 041 断点或成果。核验 [040 实验提交](https://github.com/L-Dramatic/PLAN-A/commit/2010b23090cab5adbb77c6f5233255c72a1db0a8)、25 个 Git 文件锚点、六个缓存和旧锁 `7974d614c2d12db361e211d758425fc7e2c94f3bdd371aba87913b87108c34ef`。重放 040 的 757,374 项检查，最大绝对差 1.78×10⁻¹³，附录与 6 项测试通过。[旧任务](../040/TASK.md)按 Git 原字节归档。[040 报告](../040/REPORT.md)仅改任务链接，原文仍可通过[固定提交](https://github.com/L-Dramatic/PLAN-A/blob/2010b23090cab5adbb77c6f5233255c72a1db0a8/reports/040/REPORT.md)核验。根目录是[041 任务书](TASK.md)原文。
 
 [附录 A 回放](history.txt)是历史选题依据。H0、Hrand、Hout 的指定反转为 415、412、402，三者共同 389，H0 与 Hout 共同 395。三个参考下 TRAK 每次都是 8 条曲线点估计从正到负，其他方法 8 条全正。040 的 64×3 在八档等权下 Half 的 MSE 为 183.30119，事后逐档选纯规则为 184.15383，逐档最优连续权重相对固定最优的 RMSE 收益 0.15774%。未在 041 搜权重。
 

@@ -1,6 +1,13 @@
 # 当前进度
 
-- 2026-12-22 完成[第 041 轮](CODEX_NEXT.md)。[报告](reports/041/REPORT.md) · [主表](reports/041/summary.csv) · [事前预报](reports/041/predictions.csv) · [实测与误差](reports/041/forecast.csv) · [固定组合](reports/041/fixed.csv) · [逐重复表](reports/041/REPORT.md#公开数据与复算) · [核验](reports/041/checks.json)
+- 2026-12-22 完成[第 042 轮](CODEX_NEXT.md)。[报告](reports/042/REPORT.md) · [主表](reports/042/summary.csv) · [区间图](reports/042/intervals.svg) · [回放](reports/042/replay.csv) · [新配对](reports/042/repeat.csv) · [预测误差](reports/042/forecast.csv) · [校准](reports/042/calibration.csv) · [核验](reports/042/checks.json)
+- **唯一主判确认。** CIFAR-10 / ResNet-9 / EK-FAC 全 30 集成，原作者式种子分半 Hseed，m=50、Orig。新流 512 对的三减二 ΔMSE（×10⁻⁶，±3MCSE）在 64 查询为 −117.1276 [−138.8713, −95.3840]，全量为 +37.1486 [23.0927, 51.2044]。237 对指定方向、9 对反向。32 次去块均未改判。m=200 两端均明确受益。全量方向来自已知数据，非盲预测。m=200 小组收益被低估 12.4303。
+- 50 行全量 Plug 将副本差转为 −14.4181 [−22.5700, −6.2663]。J 与 P₃ 同时过线，P₂ 含零。200 行两档绝对损失均改善，J 未分清。同库迁移，训练行重合、物理读出互斥。没有同预算新主张。
+- 锁 `173ac135d1f2697d77298cf348a49bd546d5d3d16025202019469eeb61aa8afc`。作者已知四格的 14 项通过，7 项测试、20 项 Orig 与 16 项 Plug 端点核验通过。11 张 CSV 及区间图两次导出一致。运行 `python -I -S -B tools/summarize042.py` 可完成 27,465 项公开比对。保留 runs/report042，新增训练、归因重算、实验下载和付费为零。已停止，未启动 043。
+
+## 第 041 轮
+
+- 2026-12-22 完成[第 041 轮](reports/041/TASK.md)。[报告](reports/041/REPORT.md) · [主表](reports/041/summary.csv) · [事前预报](reports/041/predictions.csv) · [实测与误差](reports/041/forecast.csv) · [固定组合](reports/041/fixed.csv) · [逐重复表](reports/041/REPORT.md#公开数据与复算) · [核验](reports/041/checks.json)
 - **唯一主判确认。** CIFAR-10 / ResNet-9 / TRAK-10、Orig、Hout。从 32×2 追加 32 份，A=48×2 相对 B=32×3 的 RMSE 在 64、2,000 查询分别低 13.4463%、44.4511%。B−A 的 ΔMSE 和 ±3MCSE 分别为 +340.306 [315.445,365.167]、+80.510 [69.485,91.535]，单位 10⁻⁶。437 对两端 A 胜，8 对两端 B 胜，去块去单元均未改判。两端排序分别为 A < B < O、A < O < B。
 - 固定 48 行，第三份读出小组有益、全量有害。事前根 195.48，点估计在 192–224 变号，两档区间都含零，160 明确负、256 明确正。b=494 完全反向。主预报九档 MAE 1.2209，直接插值 1.5823，QNLI 两方法直接插值更准。CIFAR E 反转未分清，QNLI 原分均受益。CIFAR P 64×3 原八档合并 Half 明确胜 Ratio、Plug 和硬切换，64 查询输 Plug。仅同库模拟，未测真实成本。
 - 锁 `5d890f70f08134e07e9a4ad79df366e9be2759719d7637ead1e9f49aeed2b1f7`。10 项测试、96 条端点、204,800 行重复表、40,960 个唯一参考键，两次 21 文件导出字节一致。运行 `python -I -S -B tools/summarize041.py` 可从公开表核对 2,286,308 项。保留 runs/report041 和 runs/rebuild041。新增训练、归因重算、实验下载和付费为零。已停止，等待安排，未启动 042。

@@ -4,6 +4,7 @@
 
 ## 从这里开始
 
+- [第 042 轮 EK-FAC 全 30 集成下的副本效应与 Plug 干预](reports/042/REPORT.md) · [主表](reports/042/summary.csv) · [区间图](reports/042/intervals.svg) · [作者回放](reports/042/replay.csv) · [新流重复表](reports/042/repeat.csv) · [预报](reports/042/forecast.csv) · [核验](reports/042/checks.json)
 - [第 041 轮 同追加预算、48 行事前预报与固定组合](reports/041/REPORT.md) · [主表](reports/041/summary.csv) · [曲线图](reports/041/budget.svg) · [预报](reports/041/predictions.csv) · [误差](reports/041/forecast.csv) · [Half](reports/041/fixed.csv) · [逐重复表](reports/041/REPORT.md#公开数据与复算) · [核验](reports/041/checks.json)
 - [第 040 轮 训练子集互斥参考下的风险反转与条件预测](reports/040/REPORT.md) · [主表](reports/040/summary.csv) · [参考分解](reports/040/movement.csv) · [预测](reports/040/forecast.csv) · [MAE](reports/040/mae.csv) · [方法比较](reports/040/comparison.csv) · [公开矩表](reports/040/REPORT.md#公开数据与复算) · [核验](reports/040/checks.json)
 - [第 039 轮 查询规模与第三份训练读出的风险反转](reports/039/REPORT.md) · [主表](reports/039/summary.csv) · [预报与误差](reports/039/forecast.csv) · [分解](reports/039/risk.csv) · [逐重复清单](reports/039/REPORT.md#公开数据与复算) · [去块与去单元](reports/039/leave_one.csv) · [配对比较](reports/039/comparison.csv) · [核验](reports/039/checks.json)

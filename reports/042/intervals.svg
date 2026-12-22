@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" font-family="sans-serif" fill="#152f46">
+<rect width="1040" height="560" fill="#fff"/>
+<text x="28" y="37" text-anchor="start" font-size="24" fill="#152f46">EK-FAC  /  30-model ensemble     ·     Third readout vs two</text>
+<text x="28" y="68" text-anchor="start" font-size="17" fill="#152f46">Paired ΔMSE × 10⁻⁶   (±3 MCSE)      Negative favors three readouts</text>
+<line x1="255.0" y1="105" x2="255.0" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="255.0" y="530" text-anchor="middle" font-size="13" fill="#152f46">-260</text>
+<line x1="309.11764705882354" y1="105" x2="309.11764705882354" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="309.11764705882354" y="530" text-anchor="middle" font-size="13" fill="#152f46">-220</text>
+<line x1="363.2352941176471" y1="105" x2="363.2352941176471" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="363.2352941176471" y="530" text-anchor="middle" font-size="13" fill="#152f46">-180</text>
+<line x1="417.3529411764706" y1="105" x2="417.3529411764706" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="417.3529411764706" y="530" text-anchor="middle" font-size="13" fill="#152f46">-140</text>
+<line x1="471.47058823529414" y1="105" x2="471.47058823529414" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="471.47058823529414" y="530" text-anchor="middle" font-size="13" fill="#152f46">-100</text>
+<line x1="525.5882352941176" y1="105" x2="525.5882352941176" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="525.5882352941176" y="530" text-anchor="middle" font-size="13" fill="#152f46">-60</text>
+<line x1="579.7058823529412" y1="105" x2="579.7058823529412" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="579.7058823529412" y="530" text-anchor="middle" font-size="13" fill="#152f46">-20</text>
+<line x1="633.8235294117646" y1="105" x2="633.8235294117646" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="633.8235294117646" y="530" text-anchor="middle" font-size="13" fill="#152f46">20</text>
+<line x1="687.9411764705883" y1="105" x2="687.9411764705883" y2="500" stroke="#dbe2ee" stroke-width="1"/>
+<text x="687.9411764705883" y="530" text-anchor="middle" font-size="13" fill="#152f46">60</text>
+<line x1="606.7647058823529" y1="105" x2="606.7647058823529" y2="500" stroke="#273c59" stroke-width="2"/>
+<text x="28" y="99" text-anchor="start" font-size="15" fill="#152f46">Rows       Queries      Rule</text>
+<text x="755" y="99" text-anchor="start" font-size="15" fill="#152f46">Difference  [interval]</text>
+<text x="33" y="160" text-anchor="start" font-size="16" fill="#152f46">50</text>
+<text x="112" y="160" text-anchor="start" font-size="16" fill="#152f46">64</text>
+<text x="198" y="139" text-anchor="middle" font-size="15" fill="#17478b">Orig</text>
+<line x1="418.8800619296918" y1="134" x2="477.71582098458674" y2="134" stroke="#17478b" stroke-width="3"/>
+<line x1="418.8800619296918" y1="128" x2="418.8800619296918" y2="140" stroke="#17478b" stroke-width="2"/>
+<line x1="477.71582098458674" y1="128" x2="477.71582098458674" y2="140" stroke="#17478b" stroke-width="2"/>
+<circle cx="448.29794145713925" cy="134" r="5" fill="#17478b"/>
+<text x="755" y="139" text-anchor="start" font-size="16" fill="#17478b">-117.13  [-138.87, -95.38]</text>
+<text x="198" y="187" text-anchor="middle" font-size="15" fill="#b64c16">Plug</text>
+<line x1="289.93827640496653" y1="182" x2="336.7060881868624" y2="182" stroke="#b64c16" stroke-width="3"/>
+<line x1="289.93827640496653" y1="176" x2="289.93827640496653" y2="188" stroke="#b64c16" stroke-width="2"/>
+<line x1="336.7060881868624" y1="176" x2="336.7060881868624" y2="188" stroke="#b64c16" stroke-width="2"/>
+<circle cx="313.3221822959145" cy="182" r="5" fill="#b64c16"/>
+<text x="755" y="187" text-anchor="start" font-size="16" fill="#b64c16">-216.89  [-234.18, -199.61]</text>
+<text x="33" y="256" text-anchor="start" font-size="16" fill="#152f46">50</text>
+<text x="112" y="256" text-anchor="start" font-size="16" fill="#152f46">2000</text>
+<line x1="23" y1="205" x2="1015" y2="205" stroke="#dde4ec" stroke-width="1"/>
+<text x="198" y="235" text-anchor="middle" font-size="15" fill="#17478b">Orig</text>
+<line x1="638.0078345252273" y1="230" x2="676.0412215301121" y2="230" stroke="#17478b" stroke-width="3"/>
+<line x1="638.0078345252273" y1="224" x2="638.0078345252273" y2="236" stroke="#17478b" stroke-width="2"/>
+<line x1="676.0412215301121" y1="224" x2="676.0412215301121" y2="236" stroke="#17478b" stroke-width="2"/>
+<circle cx="657.0245280276697" cy="230" r="5" fill="#17478b"/>
+<text x="755" y="235" text-anchor="start" font-size="16" fill="#17478b">+37.15  [+23.09, +51.20]</text>
+<text x="198" y="283" text-anchor="middle" font-size="15" fill="#b64c16">Plug</text>
+<line x1="576.2287688957233" y1="278" x2="598.2868255181336" y2="278" stroke="#b64c16" stroke-width="3"/>
+<line x1="576.2287688957233" y1="272" x2="576.2287688957233" y2="284" stroke="#b64c16" stroke-width="2"/>
+<line x1="598.2868255181336" y1="272" x2="598.2868255181336" y2="284" stroke="#b64c16" stroke-width="2"/>
+<circle cx="587.2577972069284" cy="278" r="5" fill="#b64c16"/>
+<text x="755" y="283" text-anchor="start" font-size="16" fill="#b64c16">-14.42  [-22.57, -6.27]</text>
+<text x="33" y="352" text-anchor="start" font-size="16" fill="#152f46">200</text>
+<text x="112" y="352" text-anchor="start" font-size="16" fill="#152f46">64</text>
+<line x1="23" y1="301" x2="1015" y2="301" stroke="#dde4ec" stroke-width="1"/>
+<text x="198" y="331" text-anchor="middle" font-size="15" fill="#17478b">Orig</text>
+<line x1="526.3298291908739" y1="326" x2="537.8432130577178" y2="326" stroke="#17478b" stroke-width="3"/>
+<line x1="526.3298291908739" y1="320" x2="526.3298291908739" y2="332" stroke="#17478b" stroke-width="2"/>
+<line x1="537.8432130577178" y1="320" x2="537.8432130577178" y2="332" stroke="#17478b" stroke-width="2"/>
+<circle cx="532.0865211242958" cy="326" r="5" fill="#17478b"/>
+<text x="755" y="331" text-anchor="start" font-size="16" fill="#17478b">-55.20  [-59.45, -50.94]</text>
+<text x="198" y="379" text-anchor="middle" font-size="15" fill="#b64c16">Plug</text>
+<line x1="528.079344533317" y1="374" x2="538.4644592691911" y2="374" stroke="#b64c16" stroke-width="3"/>
+<line x1="528.079344533317" y1="368" x2="528.079344533317" y2="380" stroke="#b64c16" stroke-width="2"/>
+<line x1="538.4644592691911" y1="368" x2="538.4644592691911" y2="380" stroke="#b64c16" stroke-width="2"/>
+<circle cx="533.2719019012541" cy="374" r="5" fill="#b64c16"/>
+<text x="755" y="379" text-anchor="start" font-size="16" fill="#b64c16">-54.32  [-58.16, -50.48]</text>
+<text x="33" y="448" text-anchor="start" font-size="16" fill="#152f46">200</text>
+<text x="112" y="448" text-anchor="start" font-size="16" fill="#152f46">2000</text>
+<line x1="23" y1="397" x2="1015" y2="397" stroke="#dde4ec" stroke-width="1"/>
+<text x="198" y="427" text-anchor="middle" font-size="15" fill="#17478b">Orig</text>
+<line x1="595.591183463873" y1="422" x2="602.6875886416994" y2="422" stroke="#17478b" stroke-width="3"/>
+<line x1="595.591183463873" y1="416" x2="595.591183463873" y2="428" stroke="#17478b" stroke-width="2"/>
+<line x1="602.6875886416994" y1="416" x2="602.6875886416994" y2="428" stroke="#17478b" stroke-width="2"/>
+<circle cx="599.1393860527862" cy="422" r="5" fill="#17478b"/>
+<text x="755" y="427" text-anchor="start" font-size="16" fill="#17478b">-5.64  [-8.26, -3.01]</text>
+<text x="198" y="475" text-anchor="middle" font-size="15" fill="#b64c16">Plug</text>
+<line x1="595.8805430974824" y1="470" x2="602.1743843914433" y2="470" stroke="#b64c16" stroke-width="3"/>
+<line x1="595.8805430974824" y1="464" x2="595.8805430974824" y2="476" stroke="#b64c16" stroke-width="2"/>
+<line x1="602.1743843914433" y1="464" x2="602.1743843914433" y2="476" stroke="#b64c16" stroke-width="2"/>
+<circle cx="599.0274637444628" cy="470" r="5" fill="#b64c16"/>
+<text x="755" y="475" text-anchor="start" font-size="16" fill="#b64c16">-5.72  [-8.04, -3.39]</text>
+</svg>
